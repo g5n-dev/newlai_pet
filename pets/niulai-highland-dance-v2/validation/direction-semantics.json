@@ -1,0 +1,151 @@
+{
+  "directions": [
+    {
+      "degree": "000",
+      "expected": "up",
+      "horizontal_evidence": "双角等宽鼻尖居中",
+      "observed": "双角等宽鼻尖居中，露出下巴双瞳在上",
+      "reason": "双角等宽鼻尖居中，露出下巴双瞳在上",
+      "verdict": "pass",
+      "vertical_evidence": "露出下巴双瞳在上"
+    },
+    {
+      "degree": "022.5",
+      "expected": "up-right",
+      "horizontal_evidence": "鼻头微微偏右",
+      "observed": "鼻头微微偏右，眼睛和鼻孔仍朝上抬",
+      "reason": "鼻头微微偏右，眼睛和鼻孔仍朝上抬",
+      "verdict": "pass",
+      "vertical_evidence": "眼睛和鼻孔仍朝上抬"
+    },
+    {
+      "degree": "045",
+      "expected": "up-right",
+      "horizontal_evidence": "左颊展开鼻口朝右",
+      "observed": "左颊展开鼻口朝右，眼珠靠上鼻尖上仰",
+      "reason": "左颊展开鼻口朝右，眼珠靠上鼻尖上仰",
+      "verdict": "pass",
+      "vertical_evidence": "眼珠靠上鼻尖上仰"
+    },
+    {
+      "degree": "067.5",
+      "expected": "up-right",
+      "horizontal_evidence": "右向侧转角度更大",
+      "observed": "右向侧转角度更大，瞳孔位于右上方",
+      "reason": "右向侧转角度更大，瞳孔位于右上方",
+      "verdict": "pass",
+      "vertical_evidence": "瞳孔位于右上方"
+    },
+    {
+      "degree": "090",
+      "expected": "right",
+      "horizontal_evidence": "鼻尖向右越过头中心",
+      "observed": "鼻尖向右越过头中心，双眼近水平",
+      "reason": "鼻尖向右越过头中心，双眼近水平",
+      "verdict": "pass",
+      "vertical_evidence": "双眼近水平"
+    },
+    {
+      "degree": "112.5",
+      "expected": "down-right",
+      "horizontal_evidence": "鼻尖仍指右边",
+      "observed": "鼻尖仍指右边，刘海倾下且视线开始压低",
+      "reason": "鼻尖仍指右边，刘海倾下且视线开始压低",
+      "verdict": "pass",
+      "vertical_evidence": "刘海倾下且视线开始压低"
+    },
+    {
+      "degree": "135",
+      "expected": "down-right",
+      "horizontal_evidence": "牛鼻从右收回",
+      "observed": "牛鼻从右收回，鼻孔和双眼朝下",
+      "reason": "牛鼻从右收回，鼻孔和双眼朝下",
+      "verdict": "pass",
+      "vertical_evidence": "鼻孔和双眼朝下"
+    },
+    {
+      "degree": "157.5",
+      "expected": "down-right",
+      "horizontal_evidence": "双眼与鼻尖轻偏右",
+      "observed": "双眼与鼻尖轻偏右，头顶露出两眼低垂",
+      "reason": "双眼与鼻尖轻偏右，头顶露出两眼低垂",
+      "verdict": "pass",
+      "vertical_evidence": "头顶露出两眼低垂"
+    },
+    {
+      "degree": "180",
+      "expected": "down",
+      "horizontal_evidence": "鼻尖居中双角等宽",
+      "observed": "鼻尖居中双角等宽，额毛低垂低头看两蹄",
+      "reason": "鼻尖居中双角等宽，额毛低垂低头看两蹄",
+      "verdict": "pass",
+      "vertical_evidence": "额毛低垂低头看两蹄"
+    },
+    {
+      "degree": "202.5",
+      "expected": "down-left",
+      "horizontal_evidence": "双眼轻微左偏",
+      "observed": "双眼轻微左偏，鼻尖下压头顶清晰",
+      "reason": "双眼轻微左偏，鼻尖下压头顶清晰",
+      "verdict": "pass",
+      "vertical_evidence": "鼻尖下压头顶清晰"
+    },
+    {
+      "degree": "225",
+      "expected": "down-left",
+      "horizontal_evidence": "左移露出右脸",
+      "observed": "左移露出右脸，目光仍下探",
+      "reason": "左移露出右脸，目光仍下探",
+      "verdict": "pass",
+      "vertical_evidence": "目光仍下探"
+    },
+    {
+      "degree": "247.5",
+      "expected": "down-left",
+      "horizontal_evidence": "鼻尖向左出外轮廓",
+      "observed": "鼻尖向左出外轮廓，目光略低额发朝前",
+      "reason": "鼻尖向左出外轮廓，目光略低额发朝前",
+      "verdict": "pass",
+      "vertical_evidence": "目光略低额发朝前"
+    },
+    {
+      "degree": "270",
+      "expected": "left",
+      "horizontal_evidence": "鼻尖和两眼正左",
+      "observed": "鼻尖和两眼正左，双瞳水平无俯仰",
+      "reason": "鼻尖和两眼正左，双瞳水平无俯仰",
+      "verdict": "pass",
+      "vertical_evidence": "双瞳水平无俯仰"
+    },
+    {
+      "degree": "292.5",
+      "expected": "up-left",
+      "horizontal_evidence": "保持朝向左侧",
+      "observed": "保持朝向左侧，下巴抬起目光升高",
+      "reason": "保持朝向左侧，下巴抬起目光升高",
+      "verdict": "pass",
+      "vertical_evidence": "下巴抬起目光升高"
+    },
+    {
+      "degree": "315",
+      "expected": "up-left",
+      "horizontal_evidence": "眼珠左移鼻尖朝左",
+      "observed": "眼珠左移鼻尖朝左，露出鼻底下巴上抬",
+      "reason": "眼珠左移鼻尖朝左，露出鼻底下巴上抬",
+      "verdict": "pass",
+      "vertical_evidence": "露出鼻底下巴上抬"
+    },
+    {
+      "degree": "337.5",
+      "expected": "up-left",
+      "horizontal_evidence": "鼻尖离中线略靠左",
+      "observed": "鼻尖离中线略靠左，两瞳上望下颌高",
+      "reason": "鼻尖离中线略靠左，两瞳上望下颌高",
+      "verdict": "pass",
+      "vertical_evidence": "两瞳上望下颌高"
+    }
+  ],
+  "ok": true,
+  "review_notes": "正下、左下、正左、左上和回正上依序清晰。247.5°俯角略弱但跟随鼻尖由低到高。157.5°→180°、337.5°→000°按照颈部绕中轴连续回正。两行蹄底、肩、下腹连续。",
+  "reviewed_by": "两条注视动作逐格复核"
+}

@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "kind": "CodexPetMotionPlan",
+  "projectId": "orbit-scout",
+  "persona": {
+    "core": "precise, curious, and quietly skeptical",
+    "energy": "balanced",
+    "comicTiming": "measured holds followed by one crisp mechanical correction",
+    "signatureReaction": "the antenna notices first, then the shell reluctantly follows",
+    "neverBreak": [
+      "never add human limbs",
+      "never replace the integrated lens with cartoon eyes"
+    ]
+  },
+  "physicalMechanics": {
+    "bodyType": "rigid-object",
+    "mass": "light rigid shell with damped hover inertia",
+    "locomotion": "directional hover lean with alternating side-fin phases",
+    "stableAnchor": "lower shell center and hover baseline",
+    "greetingFeature": "short hinged antenna",
+    "movableParts": ["integrated lens", "antenna", "side fins", "upper shell pitch"],
+    "asymmetricFeatures": [],
+    "attachedProps": [],
+    "intentionalNegativeSpaces": ["one enclosed shell vent; both side fins remain visibly connected"]
+  },
+  "states": {
+    "idle": {
+      "frames": 6,
+      "intent": "quietly monitor while appearing almost still",
+      "motionCarrier": "micro changes in hover height, lens aperture, and antenna angle",
+      "stableAnchor": "shell center and neutral hover baseline",
+      "beats": ["neutral hover", "tiny shell rise", "antenna tips a few degrees", "integrated lens narrows briefly", "shell settles", "return near neutral hover"],
+      "loopClosure": "final hover height and shell pitch nearly match frame 0"
+    },
+    "running-right": {
+      "frames": 8,
+      "intent": "travel screen-right through a clear mechanical hover cadence",
+      "motionCarrier": "alternating fins, rightward shell lean, and compressed hover pulses",
+      "stableAnchor": "consistent shell scale and a repeatable hover baseline beneath the travel arc",
+      "beats": ["right lean with left fin leading", "shell compresses into the lean", "rightward transfer", "small lift with fins passing", "right lean with right fin leading", "second compression", "second rightward transfer", "small lift returning to first phase"],
+      "loopClosure": "frame 7 reconnects to the first rightward contact phase"
+    },
+    "running-left": {
+      "frames": 8,
+      "intent": "travel screen-left through the opposite hover cadence",
+      "motionCarrier": "alternating fins, leftward shell lean, and compressed hover pulses",
+      "stableAnchor": "consistent shell scale and a repeatable hover baseline beneath the travel arc",
+      "beats": ["left lean with right fin leading", "shell compresses into the lean", "leftward transfer", "small lift with fins passing", "left lean with left fin leading", "second compression", "second leftward transfer", "small lift returning to first phase"],
+      "loopClosure": "frame 7 reconnects to the first leftward contact phase"
+    },
+    "waving": {
+      "frames": 4,
+      "intent": "give one restrained mechanical greeting",
+      "motionCarrier": "one hinged antenna performs the greeting while the lens acknowledges it",
+      "stableAnchor": "shell center and hover baseline remain nearly fixed",
+      "beats": ["neutral hover", "antenna hinges upward", "antenna gives one crisp side tilt", "antenna returns while shell stays composed"],
+      "loopClosure": "antenna and shell return to neutral"
+    },
+    "jumping": {
+      "frames": 5,
+      "intent": "react to hover with a compact vertical startle",
+      "motionCarrier": "vertical shell displacement, fin tuck, and damped hover suspension",
+      "stableAnchor": "horizontal shell center and the landing hover baseline",
+      "beats": ["shell dips in anticipation", "fast vertical lift", "peak with fins tucked", "controlled descent", "damped settle at hover baseline"],
+      "loopClosure": "settled baseline matches the starting hover"
+    },
+    "failed": {
+      "frames": 8,
+      "intent": "lose mechanical confidence, then reboot composure",
+      "motionCarrier": "lens aperture, antenna stiffness, shell pitch, and hover height",
+      "stableAnchor": "horizontal shell center while the vertical hover level intentionally droops and recovers",
+      "beats": ["lens freezes", "antenna locks upright", "shell pitch droops", "hover reaches its lowest point", "lens aperture closes in one embarrassed accent", "antenna tests one small movement", "shell regains level", "lens reopens with a skeptical angle"],
+      "loopClosure": "final level shell can return to the initial alert pose"
+    },
+    "waiting": {
+      "frames": 6,
+      "intent": "ask for input through scanning attention",
+      "motionCarrier": "lens aim, antenna attention, and one restrained fin tap",
+      "stableAnchor": "shell core and neutral hover height",
+      "beats": ["antenna notices", "lens leans toward the user", "hold expectantly", "one side fin taps inward", "lens asks again with a small tilt", "return to an attentive hover"],
+      "loopClosure": "attention remains active without becoming idle"
+    },
+    "running": {
+      "frames": 6,
+      "intent": "process a task without literal locomotion",
+      "motionCarrier": "lens focus, alternating antenna scan, and attached fin adjustments",
+      "stableAnchor": "shell core and hover baseline stay fixed; no travel",
+      "beats": ["lens focuses", "antenna scans left", "antenna scans right", "both fins make a rapid attached adjustment", "lens performs a quick check", "resume focused processing"],
+      "loopClosure": "processing cadence continues smoothly"
+    },
+    "review": {
+      "frames": 6,
+      "intent": "inspect completed work slowly and precisely",
+      "motionCarrier": "lens scan, small shell lean, and one precise antenna nod",
+      "stableAnchor": "hover center and lower shell baseline",
+      "beats": ["shell leans closer", "lens scans screen-left", "lens scans screen-right", "hold for evaluation", "one precise antenna nod", "return to a measured inspection stance"],
+      "loopClosure": "inspection stance reconnects to the forward lean"
+    }
+  },
+  "look": {
+    "leader": "integrated lens orientation",
+    "stableAnchor": "lower shell center and hover baseline",
+    "followers": ["upper shell pitch", "antenna with slight lag", "side fins with minimal lag"],
+    "propRule": "there are no props; all visible movement stays physically attached to the shell",
+    "motionBudget": "each 22.5-degree step changes lens aim first, then shell pitch/yaw and antenna lag by one even increment",
+    "wholeSpriteRotation": false,
+    "cardinals": {
+      "000": "lens and upper shell aim clearly upward while the lower shell remains centered",
+      "090": "lens surface, antenna, and upper shell yaw unmistakably toward screen-right",
+      "180": "lens and upper shell pitch clearly downward while preserving the hover anchor",
+      "270": "lens surface, antenna, and upper shell yaw unmistakably toward screen-left"
+    }
+  }
+}

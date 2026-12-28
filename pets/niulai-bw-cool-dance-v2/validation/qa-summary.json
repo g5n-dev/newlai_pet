@@ -1,0 +1,32 @@
+{
+  "ok": true,
+  "projectId": "niulai-bw-cool-dance-v2",
+  "atlasSha256": "8410432c7e8e12ddef752354f48354fba32cf7871cf03cef83fd0eca1920d051",
+  "hard_failures": [],
+  "standard_frames": 57,
+  "edition": "dance",
+  "actions": {
+    "idle": "ears",
+    "jumping": "burst",
+    "waiting": "gesture",
+    "running": "roll",
+    "review": "review",
+    "failed": "stomp",
+    "waving": "scuba",
+    "running-right": "slide",
+    "running-left": "slide-left"
+  },
+  "redrawn_frames": 57,
+  "look_directions": 16,
+  "blind_reviewers": 3,
+  "final_visual_qa": "pass",
+  "publicReleaseApproved": true,
+  "accepted_warnings": [
+    "000 has transparent interior hole rows (y=13, y=14, y=15)",
+    "180 has transparent interior hole rows (y=17, y=18, y=19, y=20, +4 more)",
+    "202.5 has transparent interior hole rows (y=18, y=19, y=20, y=21, +3 more)",
+    "225 has transparent interior hole rows (y=23, y=24)",
+    "157.5->180 diff is a local outlier (2451 pixels vs neighbor average 1122)",
+    "337.5->000 diff is a local outlier (2885 pixels vs neighbor average 1110)"
+  ]
+}

@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf8f1">
+  <title>牛来牧场 · Codex 桌宠下载</title>
+  <link rel="icon" href="gallery/brand.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="gallery/styles.css">
+  <script src="gallery/catalog.js" defer></script>
+  <script src="gallery/pack.js" defer></script>
+  <script src="gallery/app.js" defer></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3q0 2 2 2h12q2 0 2-2v-3"/></symbol>
+    <symbol id="box" viewBox="0 0 24 24"><path d="m12 2 9 4.8v10.5l-9 4.8-9-4.8V6.8L12 2Zm0 20V11.5m9-4.7-9 4.7L3 6.8m4.4-2.4 9.2 4.7v4"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6C9 3.9 5.3 4 2 5v14c3.3-1 7-1.1 10 1 3-2.1 6.7-2 10-1V5c-3.3-1-7-1.1-10 1v14"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4.5" d="M8 6v12m8-12v12"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="m7 4 13 8-13 8Z"/></symbol>
+    <symbol id="right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path stroke-width="3" d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="spark" viewBox="0 0 24 24"><path d="M10 4c1.2 5.2 2.8 7.7 8 9-5.2 1.3-6.8 3.8-8 9-1.2-5.2-2.8-7.7-8-9 5.2-1.3 6.8-3.8 8-9ZM19 2v6m-3-3h6"/></symbol>
+    <symbol id="pointer" viewBox="0 0 24 24"><path d="m4 3 6 17 2-7 7-2L4 3Zm8 10 7 7"/></symbol>
+    <symbol id="dance" viewBox="0 0 24 24"><path d="M3 10v4m4-8v12m5-15v18m5-15v12m4-8v4" stroke-width="2.5"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="burst" viewBox="0 0 24 24"><path d="M13 3h8v8M21 3 11 13M9 6H5q-2 0-2 2v11q0 2 2 2h11q2 0 2-2v-4"/></symbol>
+    <symbol id="monitor" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="14" rx="2.2"/><path d="M12 18v3m-4 0h8"/></symbol>
+  </svg>
+  <header class="top">
+    <div class="wrap nav">
+      <div class="brand"><img alt="" width="48" height="42" src="gallery/brand.svg">牛来牧场</div>
+      <nav aria-label="下载与帮助">
+        <button class="help" id="guide-open"><svg><use href="#book"/></svg>安装指南</button>
+        <a class="all" href="downloads/niulai-all.zip" download="niulai-all.zip"><svg><use href="#box"/></svg>下载全部<span class="all-count"></span></a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="intro">
+      <div>
+        <h1>今天，谁陪你<span><span id="verb">上班</span><svg viewBox="0 0 130 16" aria-hidden="true"><path d="M5 12Q53 0 125 8" fill="none" stroke="#f2ad4c" stroke-width="7" stroke-linecap="round"/></svg></span>？</h1>
+        <p id="description">点一下小牛，看它歪着头扑过来。</p>
+      </div>
+      <div id="editions" role="group" aria-label="预览与下载版本" hidden>
+        <button id="daily" aria-pressed="true"><svg><use href="#sun"/></svg>日常版</button>
+        <button id="dance-mode" aria-pressed="false"><svg><use href="#dance"/></svg>舞蹈版</button>
+      </div>
+    </div>
+    <noscript>启用 JavaScript 即可预览动作。也可以直接<a href="downloads/niulai-all.zip">下载全部桌宠</a>。</noscript>
+    <div class="layout" id="picker" hidden>
+      <section class="showcase" aria-label="互动预览">
+        <div class="meadow" id="meadow">
+          <div class="status"><span></span><span id="status"></span></div>
+          <button class="circle playback" id="playback" aria-label="暂停动画" title="暂停动画"><svg><use href="#pause"/></svg></button>
+          <button class="circle prev" type="button" aria-label="上一只"><svg><use href="#right"/></svg></button>
+          <button class="circle next" type="button" aria-label="下一只"><svg><use href="#right"/></svg></button>
+          <div class="toy">
+            <div class="shadow"></div>
+            <div class="sprite" id="main-sprite" role="img"></div>
+          </div>
+          <div id="dance-floor" aria-hidden="true" hidden></div>
+          <div id="pointer-tip" hidden><svg><use href="#pointer"/></svg>移动或轻触草地，试试对视</div>
+          <div id="frames" hidden>
+            <button type="button" id="prev-frame" aria-label="上一帧" title="上一帧"><svg><use href="#right"/></svg></button>
+            <span id="frame-number" aria-live="polite"></span>
+            <button type="button" id="next-frame" aria-label="下一帧" title="下一帧"><svg><use href="#right"/></svg></button>
+          </div>
+        </div>
+        <div class="caption">
+          <div aria-live="polite" aria-atomic="true"><h2 id="pet-name"></h2><p id="pet-line"></p></div>
+          <a id="current" download class="primary"><svg><use href="#download"/></svg><span id="current-text">下载这只</span><span id="size"></span></a>
+        </div>
+        <div class="controls">
+          <div class="control-head" id="daily-head">
+            <h3>试试动作</h3>
+            <button type="button" id="signature"><svg><use href="#spark"/></svg>各自的招牌动作</button>
+          </div>
+          <div id="actions" role="group" aria-label="同步预览动作"></div>
+          <div id="club" hidden>
+            <div class="control-head">
+              <h3>换个舞步</h3>
+              <div id="rate" role="group" aria-label="舞蹈预览速度">
+                <button data-rate="0.75">慢摇</button><button data-rate="1" aria-pressed="true">原速</button><button data-rate="1.5">加速</button>
+              </div>
+            </div>
+            <div id="steps" role="group" aria-label="舞步"></div>
+          </div>
+          <div class="extras">
+            <button id="escape" type="button"><svg><use href="#burst"/></svg>试试扑屏</button>
+            <button id="group" type="button" aria-pressed="false"><svg><use href="#dance"/></svg>全员齐舞</button>
+            <button id="stage-open" type="button"><svg><use href="#monitor"/></svg>怎么触发</button>
+          </div>
+        </div>
+      </section>
+      <section class="roster" aria-labelledby="roster-title">
+        <div class="list-title">
+          <h2 id="roster-title">小牛图鉴<span id="count"></span></h2>
+          <button id="batch-open"><svg><use href="#check"/></svg>多选下载</button>
+        </div>
+        <div class="choices"></div>
+      </section>
+    </div>
+    <p id="error" role="alert" hidden></p>
+  </main>
+  <footer class="wrap">
+    <span>Codex v2<span class="divider">·</span>9 组动作<span class="divider">·</span>16 向注视</span>
+    <span>仅供个人非商业使用<span class="divider">·</span><button id="credits-open">原作署名</button></span>
+  </footer>
+  <dialog id="stage" aria-labelledby="stage-title">
+    <div class="dialog-head">
+      <h2 id="stage-title">在 Codex 里怎么触发？</h2>
+      <form method="dialog"><button class="circle" aria-label="关闭动作说明" autofocus><svg><use href="#close"/></svg></button></form>
+    </div>
+    <p><strong>移到小牛身上</strong>　两版都会蹲下、迎面扑近、歪头再落地。近景的大鼻子和双手直接画进了桌宠的五帧跳跃动作，始终在桌宠画面内。</p>
+    <p><strong>发呆和等待</strong>　七只都会轮流抖耳朵。问号脸等你回应时，身子会原地转一圈，脸上的问号留在原位。爱心鼻会指指鼻尖、双手托脸，接着向你张开双掌。红心从鼻尖鼓起来，最后它会害羞地抱住自己。</p>
+    <p><strong>舞蹈版</strong>　工作时摇花手，复核时摇肩，等你时扭胯、转圈或红鼻子，左右拖动时跳滑步。遇到招手和受挫状态，还有潜水摇和跺脚抱臂。</p>
+    <p>实际播放由客户端状态决定。在图鉴里可以手动选动作、逐帧回看，试试齐舞、串烧和变速。</p>
+  </dialog>
+  <dialog id="batch" aria-labelledby="batch-title">
+    <div class="dialog-head">
+      <h2 id="batch-title">选几只一起带走<span id="batch-version"></span></h2>
+      <form method="dialog"><button class="circle" aria-label="关闭多选" autofocus><svg><use href="#close"/></svg></button></form>
+    </div>
+    <div id="batch-list"></div>
+    <p id="batch-error" role="alert" hidden></p>
+    <div class="batch-actions">
+      <button id="batch-toggle" type="button">全选</button>
+      <button id="batch-download" type="button" class="primary"><svg><use href="#download"/></svg><span></span></button>
+    </div>
+  </dialog>
+  <dialog id="credits" aria-labelledby="credits-title">
+    <div class="dialog-head">
+      <h2 id="credits-title">原作署名</h2>
+      <form method="dialog"><button class="circle" aria-label="关闭署名" autofocus><svg><use href="#close"/></svg></button></form>
+    </div>
+    <p>牛来牧场基于 <a href="https://github.com/sadlywo/niulai-codex-pet" rel="noopener noreferrer" target="_blank">sadlywo 的 NiuLai</a> 制作，属于非官方衍生作品。</p>
+    <p>© 2026 sadlywo。放空牛和问号牛使用经授权分享的素材。每款桌宠仅供个人非商业使用，详见随包的 LICENSE 和 SOURCE_ATTRIBUTION.md。</p>
+  </dialog>
+  <dialog id="guide" aria-labelledby="guide-title">
+    <div class="dialog-head">
+      <h2 id="guide-title">把牛来带回桌面</h2>
+      <form method="dialog"><button class="circle" aria-label="关闭指南" autofocus><svg><use href="#close"/></svg></button></form>
+    </div>
+    <ol>
+      <li><strong>下载并解压 ZIP</strong><p>每只小牛都有独立的文件夹。下载合集后，也可以只选其中几只。</p></li>
+      <li><strong>把小牛的文件夹放进宠物目录</strong>
+        <dl>
+          <dt>macOS / Linux</dt><dd><code>~/.codex/pets/</code></dd>
+          <dt>Windows</dt><dd><code>%USERPROFILE%\.codex\pets\</code></dd>
+        </dl>
+        <p>没有 pets 目录就新建一个。若设置了 CODEX_HOME，请用它下面的 pets 目录。每个小牛文件夹内应直接看到 pet.json 和 spritesheet.webp，已有同名文件夹请先备份。</p>
+      </li>
+      <li><strong>重启 Codex，打开设置里的「宠物」</strong><p>选中想用的小牛。网页能手动试动作，桌面上的动作由客户端触发。</p></li>
+    </ol>
+    <p>日常版和舞蹈版有各自的文件夹，可以一起装。两版都有抖耳朵和歪头扑屏。悬停试试，或在图鉴中点「怎么触发」查看其他动作。</p>
+  </dialog>
+</body>
+</html>

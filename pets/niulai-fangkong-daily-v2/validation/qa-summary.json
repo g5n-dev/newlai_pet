@@ -1,0 +1,20 @@
+{
+  "ok": true,
+  "projectId": "niulai-fangkong-daily-v2",
+  "atlasSha256": "5319c9566b5ff7fa5453b0d3af41feb774bab29f360a42bcdde40f2c7a950da6",
+  "hard_failures": [],
+  "standard_frames": 57,
+  "edition": "daily",
+  "actions": {
+    "idle": "ears",
+    "jumping": "tilt"
+  },
+  "redrawn_frames": 11,
+  "look_directions": 16,
+  "blind_reviewers": 3,
+  "final_visual_qa": "pass",
+  "publicReleaseApproved": true,
+  "accepted_warnings": [
+    "157.5->180 diff is a local outlier (1821 pixels vs neighbor average 982)"
+  ]
+}

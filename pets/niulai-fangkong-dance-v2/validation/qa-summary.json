@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "projectId": "niulai-fangkong-dance-v2",
+  "atlasSha256": "42835474df653b5653dfb6416007d15abcb3b1f495380f1e6c9977ae30e99319",
+  "hard_failures": [],
+  "standard_frames": 57,
+  "edition": "dance",
+  "actions": {
+    "idle": "ears",
+    "jumping": "tilt",
+    "running": "roll",
+    "review": "review",
+    "failed": "stomp",
+    "waving": "scuba",
+    "running-right": "slide",
+    "running-left": "slide-left",
+    "waiting": "waiting"
+  },
+  "redrawn_frames": 57,
+  "look_directions": 16,
+  "blind_reviewers": 3,
+  "final_visual_qa": "pass",
+  "publicReleaseApproved": true,
+  "accepted_warnings": [
+    "157.5->180 diff is a local outlier (1821 pixels vs neighbor average 982)"
+  ]
+}

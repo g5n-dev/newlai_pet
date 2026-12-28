@@ -1,0 +1,23 @@
+{
+  "ok": true,
+  "projectId": "niulai-interactive-daily-v2",
+  "atlasSha256": "ddc3c823698b2c639bcb625599de7678a9cc499b3fb83c6498e203fd039f0d4d",
+  "hard_failures": [],
+  "standard_frames": 57,
+  "edition": "daily",
+  "actions": {
+    "idle": "ears",
+    "jumping": "tilt"
+  },
+  "redrawn_frames": 11,
+  "look_directions": 16,
+  "blind_reviewers": 3,
+  "final_visual_qa": "pass",
+  "publicReleaseApproved": true,
+  "accepted_warnings": [
+    "000 has transparent interior hole rows (y=7, y=8, y=9, y=10, +1 more)",
+    "067.5->090 diff is a local outlier (2649 pixels vs neighbor average 1226)",
+    "157.5->180 diff is a local outlier (3102 pixels vs neighbor average 1983)",
+    "247.5->270 diff is a local outlier (3073 pixels vs neighbor average 1776)"
+  ]
+}

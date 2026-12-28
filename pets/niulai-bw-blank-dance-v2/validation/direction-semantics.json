@@ -1,0 +1,151 @@
+{
+  "directions": [
+    {
+      "degree": "000",
+      "expected": "up",
+      "horizontal_evidence": "鼻梁居中面向正上",
+      "observed": "鼻梁居中面向正上，露出整个下巴，瞳孔朝上",
+      "reason": "鼻梁居中面向正上，露出整个下巴，瞳孔朝上",
+      "verdict": "pass",
+      "vertical_evidence": "露出整个下巴，瞳孔朝上"
+    },
+    {
+      "degree": "022.5",
+      "expected": "up-right",
+      "horizontal_evidence": "鼻尖略右",
+      "observed": "鼻尖略右，下巴露出，瞳孔上望",
+      "reason": "鼻尖略右，下巴露出，瞳孔上望",
+      "verdict": "pass",
+      "vertical_evidence": "下巴露出，瞳孔上望"
+    },
+    {
+      "degree": "045",
+      "expected": "up-right",
+      "horizontal_evidence": "鼻尖转右，画面左颊变宽",
+      "observed": "鼻尖转右，画面左颊变宽，鼻端上扬",
+      "reason": "鼻尖转右，画面左颊变宽，鼻端上扬",
+      "verdict": "pass",
+      "vertical_evidence": "鼻端上扬"
+    },
+    {
+      "degree": "067.5",
+      "expected": "up-right",
+      "horizontal_evidence": "侧脸朝右",
+      "observed": "侧脸朝右，瞳孔偏上，鼻端微扬",
+      "reason": "侧脸朝右，瞳孔偏上，鼻端微扬",
+      "verdict": "pass",
+      "vertical_evidence": "瞳孔偏上，鼻端微扬"
+    },
+    {
+      "degree": "090",
+      "expected": "right",
+      "horizontal_evidence": "鼻尖至最右",
+      "observed": "鼻尖至最右，鼻端水平，瞳孔平视",
+      "reason": "鼻尖至最右，鼻端水平，瞳孔平视",
+      "verdict": "pass",
+      "vertical_evidence": "鼻端水平，瞳孔平视"
+    },
+    {
+      "degree": "112.5",
+      "expected": "down-right",
+      "horizontal_evidence": "鼻尖靠右",
+      "observed": "鼻尖靠右，瞳孔下移，头略俯",
+      "reason": "鼻尖靠右，瞳孔下移，头略俯",
+      "verdict": "pass",
+      "vertical_evidence": "瞳孔下移，头略俯"
+    },
+    {
+      "degree": "135",
+      "expected": "down-right",
+      "horizontal_evidence": "左耳高起，鼻梁偏右",
+      "observed": "左耳高起，鼻梁偏右，瞳孔向右下看",
+      "reason": "左耳高起，鼻梁偏右，瞳孔向右下看",
+      "verdict": "pass",
+      "vertical_evidence": "瞳孔向右下看"
+    },
+    {
+      "degree": "157.5",
+      "expected": "down-right",
+      "horizontal_evidence": "鼻子回到中间偏右",
+      "observed": "鼻子回到中间偏右，头部低垂，眼睛朝脚下看",
+      "reason": "鼻子回到中间偏右，头部低垂，眼睛朝脚下看",
+      "verdict": "pass",
+      "vertical_evidence": "头部低垂，眼睛朝脚下看"
+    },
+    {
+      "degree": "180",
+      "expected": "down",
+      "horizontal_evidence": "鼻尖处在两拳中央",
+      "observed": "鼻尖处在两拳中央，额头前倾，目光向下",
+      "reason": "鼻尖处在两拳中央，额头前倾，目光向下",
+      "verdict": "pass",
+      "vertical_evidence": "额头前倾，目光向下"
+    },
+    {
+      "degree": "202.5",
+      "expected": "down-left",
+      "horizontal_evidence": "鼻尖略偏左",
+      "observed": "鼻尖略偏左，眼睑下垂，低头",
+      "reason": "鼻尖略偏左，眼睑下垂，低头",
+      "verdict": "pass",
+      "vertical_evidence": "眼睑下垂，低头"
+    },
+    {
+      "degree": "225",
+      "expected": "down-left",
+      "horizontal_evidence": "鼻端向左侧转",
+      "observed": "鼻端向左侧转，目光斜向左下",
+      "reason": "鼻端向左侧转，目光斜向左下",
+      "verdict": "pass",
+      "vertical_evidence": "目光斜向左下"
+    },
+    {
+      "degree": "247.5",
+      "expected": "down-left",
+      "horizontal_evidence": "脸朝左，右耳露出",
+      "observed": "脸朝左，右耳露出，瞳孔稍朝下，口鼻略低",
+      "reason": "脸朝左，右耳露出，瞳孔稍朝下，口鼻略低",
+      "verdict": "pass",
+      "vertical_evidence": "瞳孔稍朝下，口鼻略低"
+    },
+    {
+      "degree": "270",
+      "expected": "left",
+      "horizontal_evidence": "鼻尖朝最左",
+      "observed": "鼻尖朝最左，近水平，没有显著抬头或低头",
+      "reason": "鼻尖朝最左，近水平，没有显著抬头或低头",
+      "verdict": "pass",
+      "vertical_evidence": "近水平，没有显著抬头或低头"
+    },
+    {
+      "degree": "292.5",
+      "expected": "up-left",
+      "horizontal_evidence": "鼻口仍朝左",
+      "observed": "鼻口仍朝左，瞳孔移至左上，下颌抬高",
+      "reason": "鼻口仍朝左，瞳孔移至左上，下颌抬高",
+      "verdict": "pass",
+      "vertical_evidence": "瞳孔移至左上，下颌抬高"
+    },
+    {
+      "degree": "315",
+      "expected": "up-left",
+      "horizontal_evidence": "鼻尖在中心左方",
+      "observed": "鼻尖在中心左方，口鼻上仰，眼睛向上",
+      "reason": "鼻尖在中心左方，口鼻上仰，眼睛向上",
+      "verdict": "pass",
+      "vertical_evidence": "口鼻上仰，眼睛向上"
+    },
+    {
+      "degree": "337.5",
+      "expected": "up-left",
+      "horizontal_evidence": "鼻头略偏左",
+      "observed": "鼻头略偏左，下巴展开仰望正上方",
+      "reason": "鼻头略偏左，下巴展开仰望正上方",
+      "verdict": "pass",
+      "vertical_evidence": "下巴展开仰望正上方"
+    }
+  ],
+  "ok": true,
+  "review_notes": "从低头逐渐朝左再抬头，双拳和脚底在两条动作行交接处均稳定，270°眼珠稍偏上但口鼻水平，292.5°开始明显仰头，337.5°与000°顺接。",
+  "reviewed_by": "两条注视动作逐格复核"
+}

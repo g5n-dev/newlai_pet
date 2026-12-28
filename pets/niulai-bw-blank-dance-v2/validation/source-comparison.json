@@ -1,0 +1,28 @@
+{
+  "ok": true,
+  "base": "niulai-bw-blank-v2",
+  "sourceSha256": "9cf19a0d5e8eeec8ae09cdebaa034aa1a73d8186b3b8caf442959b36c05d94ea",
+  "changedRows": [
+    "idle",
+    "jumping",
+    "waiting",
+    "waving",
+    "failed",
+    "running",
+    "review",
+    "running-right",
+    "running-left"
+  ],
+  "changedAnimationFrames": 57,
+  "originalLookCellsUnchanged": 16,
+  "modifiedInThisPass": [
+    "waving",
+    "failed",
+    "running",
+    "review",
+    "running-right",
+    "running-left"
+  ],
+  "neutralUnchanged": true,
+  "atlasSha256": "e306e2b27677ee0788a2eaaeff577551f2dd27bb336ee8947cac4480094a847f"
+}

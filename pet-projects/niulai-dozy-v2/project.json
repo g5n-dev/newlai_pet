@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "kind": "CodexPetFactoryProject",
+  "pet": {
+    "id": "niulai-dozy-v2",
+    "displayName": "牛来·困困包",
+    "description": "站着也能睡着的蜂蜜色小牛。头一点，耳朵一垂，忽然又睁眼装清醒。"
+  },
+  "identity": {
+    "concept": "参考图中牛来的幼圆困倦版。正面站着，蓬松蜂蜜金短绒，梨形小肚子，头占身高近一半。额顶一撮软塌的卷毛，两个小短角和松松下垂的飞机耳。淡粉色胖牛鼻，困倦半睁的深棕眼睛保留眼白和厚上眼睑，眉毛微垂，仿佛马上就要站着睡着。两只短手自然垂在身侧，分趾蹄踩实。",
+    "references": [
+      {
+        "path": "../../pets/niulai-interactive-v2/assets/preview.png",
+        "role": "identity"
+      }
+    ],
+    "brand": {
+      "name": "",
+      "brief": "",
+      "discoveryFile": "",
+      "sources": []
+    },
+    "mustKeep": [
+      "温暖蜂蜜色细软绒毛和头顶卷毛",
+      "两只小角、两只下垂耳",
+      "浅粉宽牛嘴和清楚可转动的瞳孔",
+      "双足站立、两只短手和深棕分趾蹄"
+    ],
+    "avoid": [
+      "衣物、枕头或其他道具",
+      "睡眠符号、气泡、字、投影",
+      "四足着地或人类发型"
+    ]
+  },
+  "visual": {
+    "stylePreset": "plush",
+    "styleNotes": "细腻 3D 短绒定格玩偶，正面柔光，剪影饱满。圆头圆肚，眼皮和耳尖有分量。",
+    "chromaKey": "auto"
+  },
+  "distribution": {
+    "releaseVersion": "1.0.0",
+    "artworkRights": "licensed",
+    "licensePath": "../../LICENSE",
+    "attributionPath": "SOURCE_ATTRIBUTION.md",
+    "attributions": [
+      "Original NiuLai artwork © 2026 sadlywo — https://github.com/sadlywo/niulai-codex-pet"
+    ],
+    "publicReleaseApproved": true
+  }
+}

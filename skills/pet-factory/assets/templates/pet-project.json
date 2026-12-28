@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "kind": "CodexPetFactoryProject",
+  "pet": {
+    "id": "orbit-scout",
+    "displayName": "Orbit Scout",
+    "description": "A compact floating inspection robot with dry curiosity and precise mechanical motion."
+  },
+  "identity": {
+    "concept": "A small rounded inspection robot with one integrated lens, two hinged side fins, and a short antenna.",
+    "references": [],
+    "brand": {
+      "name": "",
+      "brief": "",
+      "discoveryFile": "",
+      "sources": []
+    },
+    "mustKeep": [
+      "single integrated lens rather than added cartoon eyes",
+      "rounded rigid shell",
+      "hinged side fins and short antenna"
+    ],
+    "avoid": [
+      "readable text or logos",
+      "detached effects",
+      "new props"
+    ]
+  },
+  "visual": {
+    "stylePreset": "3d-toy",
+    "styleNotes": "Compact matte toy shell, clean silhouette, large readable mechanical features.",
+    "chromaKey": "auto"
+  },
+  "distribution": {
+    "releaseVersion": "1.0.0",
+    "artworkRights": "unknown",
+    "licensePath": "",
+    "attributionPath": "",
+    "attributions": [],
+    "publicReleaseApproved": false
+  }
+}

@@ -1,0 +1,151 @@
+{
+  "directions": [
+    {
+      "degree": "000",
+      "expected": "up",
+      "horizontal_evidence": "鼻头居中双耳对称",
+      "observed": "鼻头居中双耳对称，下颌抬起双眼上望",
+      "reason": "鼻头居中双耳对称，下颌抬起双眼上望",
+      "verdict": "pass",
+      "vertical_evidence": "下颌抬起双眼上望"
+    },
+    {
+      "degree": "022.5",
+      "expected": "up-right",
+      "horizontal_evidence": "鼻头和双瞳略向右偏",
+      "observed": "鼻头和双瞳略向右偏，下颌仍高抬",
+      "reason": "鼻头和双瞳略向右偏，下颌仍高抬",
+      "verdict": "pass",
+      "vertical_evidence": "下颌仍高抬"
+    },
+    {
+      "degree": "045",
+      "expected": "up-right",
+      "horizontal_evidence": "鼻头右移且左颊展开",
+      "observed": "鼻头右移且左颊展开，瞳孔向上并露出鼻底",
+      "reason": "鼻头右移且左颊展开，瞳孔向上并露出鼻底",
+      "verdict": "pass",
+      "vertical_evidence": "瞳孔向上并露出鼻底"
+    },
+    {
+      "degree": "067.5",
+      "expected": "up-right",
+      "horizontal_evidence": "鼻头接近右轮廓",
+      "observed": "鼻头接近右轮廓，视线略高于平视",
+      "reason": "鼻头接近右轮廓，视线略高于平视",
+      "verdict": "pass",
+      "vertical_evidence": "视线略高于平视"
+    },
+    {
+      "degree": "090",
+      "expected": "right",
+      "horizontal_evidence": "鼻头指向最右侧",
+      "observed": "鼻头指向最右侧，双眼近水平",
+      "reason": "鼻头指向最右侧，双眼近水平",
+      "verdict": "pass",
+      "vertical_evidence": "双眼近水平"
+    },
+    {
+      "degree": "112.5",
+      "expected": "down-right",
+      "horizontal_evidence": "双瞳靠右",
+      "observed": "双瞳靠右，较正右鼻头下压但眼神接近平视",
+      "reason": "双瞳靠右，较正右鼻头下压但眼神接近平视",
+      "verdict": "warning",
+      "vertical_evidence": "较正右鼻头下压但眼神接近平视"
+    },
+    {
+      "degree": "135",
+      "expected": "down-right",
+      "horizontal_evidence": "鼻头和双瞳偏右",
+      "observed": "鼻头和双瞳偏右，额毛前倾双眼下看",
+      "reason": "鼻头和双瞳偏右，额毛前倾双眼下看",
+      "verdict": "pass",
+      "vertical_evidence": "额毛前倾双眼下看"
+    },
+    {
+      "degree": "157.5",
+      "expected": "down-right",
+      "horizontal_evidence": "鼻头略偏右且左耳显露更多",
+      "observed": "鼻头略偏右且左耳显露更多，低头垂眼",
+      "reason": "鼻头略偏右且左耳显露更多，低头垂眼",
+      "verdict": "pass",
+      "vertical_evidence": "低头垂眼"
+    },
+    {
+      "degree": "180",
+      "expected": "down",
+      "horizontal_evidence": "鼻头回到中线双耳对称",
+      "observed": "鼻头回到中线双耳对称，额头前倾双瞳下垂",
+      "reason": "鼻头回到中线双耳对称，额头前倾双瞳下垂",
+      "verdict": "pass",
+      "vertical_evidence": "额头前倾双瞳下垂"
+    },
+    {
+      "degree": "202.5",
+      "expected": "down-left",
+      "horizontal_evidence": "鼻头和双瞳略偏左",
+      "observed": "鼻头和双瞳略偏左，头部仍深俯",
+      "reason": "鼻头和双瞳略偏左，头部仍深俯",
+      "verdict": "pass",
+      "vertical_evidence": "头部仍深俯"
+    },
+    {
+      "degree": "225",
+      "expected": "down-left",
+      "horizontal_evidence": "鼻头左移右颊显露",
+      "observed": "鼻头左移右颊显露，双瞳向下鼻尖低垂",
+      "reason": "鼻头左移右颊显露，双瞳向下鼻尖低垂",
+      "verdict": "pass",
+      "vertical_evidence": "双瞳向下鼻尖低垂"
+    },
+    {
+      "degree": "247.5",
+      "expected": "down-left",
+      "horizontal_evidence": "双瞳靠左鼻头近左轮廓",
+      "observed": "双瞳靠左鼻头近左轮廓，较正左略低但俯角较弱",
+      "reason": "双瞳靠左鼻头近左轮廓，较正左略低但俯角较弱",
+      "verdict": "warning",
+      "vertical_evidence": "较正左略低但俯角较弱"
+    },
+    {
+      "degree": "270",
+      "expected": "left",
+      "horizontal_evidence": "鼻头指向最左侧右颊展开",
+      "observed": "鼻头指向最左侧右颊展开，视线近水平",
+      "reason": "鼻头指向最左侧右颊展开，视线近水平",
+      "verdict": "pass",
+      "vertical_evidence": "视线近水平"
+    },
+    {
+      "degree": "292.5",
+      "expected": "up-left",
+      "horizontal_evidence": "鼻头仍朝左",
+      "observed": "鼻头仍朝左，瞳孔与下颌略抬",
+      "reason": "鼻头仍朝左，瞳孔与下颌略抬",
+      "verdict": "pass",
+      "vertical_evidence": "瞳孔与下颌略抬"
+    },
+    {
+      "degree": "315",
+      "expected": "up-left",
+      "horizontal_evidence": "鼻头偏左右耳充分显露",
+      "observed": "鼻头偏左右耳充分显露，下颌抬高双瞳上望",
+      "reason": "鼻头偏左右耳充分显露，下颌抬高双瞳上望",
+      "verdict": "pass",
+      "vertical_evidence": "下颌抬高双瞳上望"
+    },
+    {
+      "degree": "337.5",
+      "expected": "up-left",
+      "horizontal_evidence": "鼻头和双瞳略偏左",
+      "observed": "鼻头和双瞳略偏左，仰头接近正上",
+      "reason": "鼻头和双瞳略偏左，仰头接近正上",
+      "verdict": "pass",
+      "vertical_evidence": "仰头接近正上"
+    }
+  ],
+  "ok": true,
+  "review_notes": "九行整行统一缩放逐帧复核未见裁切或粘连。112.5°和247.5°俯角较弱，盲测均可辨。180°第18、19像素行的透明区域位于牛角与头顶之间，身体完整。157.5°→180°及337.5°→000°轮廓差异偏大，转头回中连续，无逆转或硬切。最终图集022.5°、045°、202.5°各检出1个不透明色键像素，色边计数均为零，清边及验证通过。",
+  "reviewed_by": "independent visual reviewer"
+}

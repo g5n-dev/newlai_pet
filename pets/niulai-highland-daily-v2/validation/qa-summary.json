@@ -1,0 +1,22 @@
+{
+  "ok": true,
+  "projectId": "niulai-highland-daily-v2",
+  "atlasSha256": "09259a98a2aa864d2f7457f8df5244d3688033bccdb77c6825de8b7185b1e7d7",
+  "hard_failures": [],
+  "standard_frames": 57,
+  "edition": "daily",
+  "actions": {
+    "idle": "ears",
+    "jumping": "tilt"
+  },
+  "redrawn_frames": 11,
+  "look_directions": 16,
+  "blind_reviewers": 3,
+  "final_visual_qa": "pass",
+  "publicReleaseApproved": true,
+  "accepted_warnings": [
+    "000 has transparent interior hole rows (y=22)",
+    "180 has transparent interior hole rows (y=26, y=27)",
+    "157.5->180 diff is a local outlier (2148 pixels vs neighbor average 1257)"
+  ]
+}

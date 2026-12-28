@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "kind": "CodexPetFactoryProject",
+  "pet": {
+    "id": "niulai-bw-cool-v2",
+    "displayName": "牛来·爱心鼻",
+    "description": "一只自带爱心鼻的黑白花奶牛。半眯着眼，嘴上嫌麻烦，小手倒是敲得飞快。"
+  },
+  "identity": {
+    "concept": "请极度忠实于所附原始橘色小牛。只把橘毛变成荷斯坦黑白花奶牛的短绒毛，不修改任何脸型、比例、神情、姿势、手脚和镜头。头正面，大幅度半耷拉的眼皮，眼神懒懒地朝画面右边斜看，浓黑眉毛，原样保留显眼向上弯的两只灰褐角、粉嘴、垂下的粉色小手、棕灰分趾蹄、两侧横向小尖耳和圆肚子。黑色短毛为主，黑白猫的燕尾服式奶牛花纹，黑色眼周和头顶之间一条倒V形雪白鼻梁，白色围脖和肚皮，黑色手臂与腿，白色短袜。粉红大牛鼻正中有一颗醒目饱满的纯黑色爱心鼻斑，两个圆瓣朝上凹口清晰，下端朝下收尖，左右两个小鼻孔保留。双眼周围和耳朵为黑色，腹部是大块不规则白花纹，双肩和手臂是黑色，腿下端白色短袜毛。黑白奶牛，眼白清晰。",
+    "references": [
+      {
+        "path": "../../pets/niulai-interactive-v2/assets/preview.png",
+        "role": "identity"
+      }
+    ],
+    "brand": {
+      "name": "",
+      "brief": "",
+      "discoveryFile": "",
+      "sources": []
+    },
+    "mustKeep": [
+      "纯黑与雪白两色不规则奶牛花斑和逼真短绒，绝无橘色、焦糖色或米黄色毛发",
+      "完全保留参考头身比，手与大牛鼻粉色，不变成幼儿大头玩偶",
+      "厌世半眯侧眼、短粗四肢、双手垂于体侧。黑白猫的燕尾服式奶牛花纹，黑色眼周和头顶之间一条倒V形雪白鼻梁，白色围脖和肚皮，黑色手臂与腿，白色短袜。粉红大牛鼻正中有一颗醒目饱满的纯黑色爱心鼻斑，两个圆瓣朝上凹口清晰，下端朝下收尖，左右两个小鼻孔保留。"
+    ],
+    "avoid": [
+      "改变脸或身体造型、改成大头幼牛",
+      "项圈、衣饰、道具、画外的文字或外加图标，任何独立漂浮物",
+      "夸张卡通圆瞪眼、过度微笑、地面和阴影"
+    ]
+  },
+  "visual": {
+    "stylePreset": "plush",
+    "styleNotes": "原照片级别的毛绒立体定格小牛，原有材质、柔和光影、毛绒细节完全一致。橘色只在输入图里出现，最终身体全部是正黑和雪白。",
+    "chromaKey": "#0000FF"
+  },
+  "distribution": {
+    "releaseVersion": "1.0.0",
+    "artworkRights": "licensed",
+    "licensePath": "../../pets/niulai-interactive-v2/LICENSE",
+    "attributionPath": "SOURCE_ATTRIBUTION.md",
+    "attributions": [
+      "Original NiuLai artwork © 2026 sadlywo — https://github.com/sadlywo/niulai-codex-pet"
+    ],
+    "publicReleaseApproved": true
+  }
+}

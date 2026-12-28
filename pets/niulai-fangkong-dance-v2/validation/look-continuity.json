@@ -1,0 +1,155 @@
+{
+  "ok": true,
+  "reviewRequired": true,
+  "medianDiffPixels": 957.0,
+  "warnings": [
+    "157.5->180 diff is a local outlier (1821 pixels vs neighbor average 982)"
+  ],
+  "alphaHoles": [],
+  "pairs": [
+    {
+      "from": "000",
+      "to": "022.5",
+      "firstPixels": 10100,
+      "secondPixels": 10109,
+      "diffPixels": 771,
+      "centerDelta": 1.118033988749895,
+      "areaRatio": 1.000891089108911
+    },
+    {
+      "from": "022.5",
+      "to": "045",
+      "firstPixels": 10109,
+      "secondPixels": 10039,
+      "diffPixels": 873,
+      "centerDelta": 0.7071067811865476,
+      "areaRatio": 1.00697280605638
+    },
+    {
+      "from": "045",
+      "to": "067.5",
+      "firstPixels": 10039,
+      "secondPixels": 10120,
+      "diffPixels": 1067,
+      "centerDelta": 1.0,
+      "areaRatio": 1.0080685327223826
+    },
+    {
+      "from": "067.5",
+      "to": "090",
+      "firstPixels": 10120,
+      "secondPixels": 10096,
+      "diffPixels": 714,
+      "centerDelta": 0.0,
+      "areaRatio": 1.002377179080824
+    },
+    {
+      "from": "090",
+      "to": "112.5",
+      "firstPixels": 10096,
+      "secondPixels": 10025,
+      "diffPixels": 973,
+      "centerDelta": 1.0,
+      "areaRatio": 1.0070822942643392
+    },
+    {
+      "from": "112.5",
+      "to": "135",
+      "firstPixels": 10025,
+      "secondPixels": 9935,
+      "diffPixels": 647,
+      "centerDelta": 0.0,
+      "areaRatio": 1.0090588827377958
+    },
+    {
+      "from": "135",
+      "to": "157.5",
+      "firstPixels": 9935,
+      "secondPixels": 9854,
+      "diffPixels": 941,
+      "centerDelta": 1.5,
+      "areaRatio": 1.0082200121777958
+    },
+    {
+      "from": "157.5",
+      "to": "180",
+      "firstPixels": 9854,
+      "secondPixels": 9549,
+      "diffPixels": 1821,
+      "centerDelta": 3.3541019662496847,
+      "areaRatio": 1.0319405173316578
+    },
+    {
+      "from": "180",
+      "to": "202.5",
+      "firstPixels": 9549,
+      "secondPixels": 9457,
+      "diffPixels": 1024,
+      "centerDelta": 1.5811388300841898,
+      "areaRatio": 1.0097282436290578
+    },
+    {
+      "from": "202.5",
+      "to": "225",
+      "firstPixels": 9457,
+      "secondPixels": 9597,
+      "diffPixels": 1158,
+      "centerDelta": 1.118033988749895,
+      "areaRatio": 1.0148038490007403
+    },
+    {
+      "from": "225",
+      "to": "247.5",
+      "firstPixels": 9597,
+      "secondPixels": 9591,
+      "diffPixels": 779,
+      "centerDelta": 0.5,
+      "areaRatio": 1.000625586487332
+    },
+    {
+      "from": "247.5",
+      "to": "270",
+      "firstPixels": 9591,
+      "secondPixels": 9629,
+      "diffPixels": 752,
+      "centerDelta": 0.0,
+      "areaRatio": 1.003962047753102
+    },
+    {
+      "from": "270",
+      "to": "292.5",
+      "firstPixels": 9629,
+      "secondPixels": 9669,
+      "diffPixels": 875,
+      "centerDelta": 0.5,
+      "areaRatio": 1.0041541177692388
+    },
+    {
+      "from": "292.5",
+      "to": "315",
+      "firstPixels": 9669,
+      "secondPixels": 9800,
+      "diffPixels": 1239,
+      "centerDelta": 2.23606797749979,
+      "areaRatio": 1.0135484538214914
+    },
+    {
+      "from": "315",
+      "to": "337.5",
+      "firstPixels": 9800,
+      "secondPixels": 9881,
+      "diffPixels": 1022,
+      "centerDelta": 0.7071067811865476,
+      "areaRatio": 1.008265306122449
+    },
+    {
+      "from": "337.5",
+      "to": "000",
+      "firstPixels": 9881,
+      "secondPixels": 10100,
+      "diffPixels": 1125,
+      "centerDelta": 0.7071067811865476,
+      "areaRatio": 1.0221637486084405
+    }
+  ]
+}

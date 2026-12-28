@@ -1,0 +1,38 @@
+{
+  "ok": true,
+  "projectId": "niulai-bw-blank-daily-v2",
+  "atlasSha256": "1906a7ab3f1462902754c10a33cd3a9ee323f79ac4fb74548b9f92dc061d45b6",
+  "hard_failures": [],
+  "standard_frames": 57,
+  "edition": "daily",
+  "actions": {
+    "idle": "ears",
+    "jumping": "tilt",
+    "waiting": "spin"
+  },
+  "redrawn_frames": 17,
+  "look_directions": 16,
+  "blind_reviewers": 3,
+  "final_visual_qa": "pass",
+  "publicReleaseApproved": true,
+  "accepted_warnings": [
+    "000 has transparent interior hole rows (y=198, y=199, y=200)",
+    "022.5 has transparent interior hole rows (y=198, y=199, y=200)",
+    "045 has transparent interior hole rows (y=198, y=199, y=200)",
+    "067.5 has transparent interior hole rows (y=198, y=199, y=200)",
+    "090 has transparent interior hole rows (y=198, y=199, y=200)",
+    "112.5 has transparent interior hole rows (y=198, y=199, y=200)",
+    "135 has transparent interior hole rows (y=198, y=199, y=200)",
+    "157.5 has transparent interior hole rows (y=199, y=200)",
+    "180 has transparent interior hole rows (y=197, y=198, y=199, y=200)",
+    "202.5 has transparent interior hole rows (y=198, y=199, y=200)",
+    "225 has transparent interior hole rows (y=197, y=198, y=199, y=200)",
+    "247.5 has transparent interior hole rows (y=198, y=199, y=200)",
+    "270 has transparent interior hole rows (y=197, y=198, y=199, y=200)",
+    "292.5 has transparent interior hole rows (y=197, y=198, y=199, y=200)",
+    "315 has transparent interior hole rows (y=198, y=199, y=200)",
+    "337.5 has transparent interior hole rows (y=197, y=198, y=199, y=200)",
+    "157.5->180 diff is a local outlier (2490 pixels vs neighbor average 1180)",
+    "337.5->000 diff is a local outlier (1996 pixels vs neighbor average 1210)"
+  ]
+}

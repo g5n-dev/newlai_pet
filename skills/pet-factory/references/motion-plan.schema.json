@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/g5n-dev/newlai_pet/schemas/pet-factory-motion-plan-v1.json",
+  "title": "Codex Pet Factory Motion Plan",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "kind", "projectId", "persona", "physicalMechanics", "states", "look"],
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "kind": {"const": "CodexPetMotionPlan"},
+    "projectId": {"type": "string", "pattern": "^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$"},
+    "persona": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["core", "energy", "comicTiming", "signatureReaction", "neverBreak"],
+      "properties": {
+        "core": {"type": "string", "minLength": 1},
+        "energy": {"enum": ["quiet", "balanced", "high"]},
+        "comicTiming": {"type": "string", "minLength": 1},
+        "signatureReaction": {"type": "string", "minLength": 1},
+        "neverBreak": {"type": "array", "items": {"type": "string", "minLength": 1}}
+      }
+    },
+    "physicalMechanics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["bodyType", "mass", "locomotion", "stableAnchor", "greetingFeature", "movableParts", "asymmetricFeatures", "attachedProps", "intentionalNegativeSpaces"],
+      "properties": {
+        "bodyType": {"enum": ["humanoid", "quadruped", "blob", "winged", "wire", "rigid-object", "floating", "other"]},
+        "mass": {"type": "string", "minLength": 1},
+        "locomotion": {"type": "string", "minLength": 1},
+        "stableAnchor": {"type": "string", "minLength": 1},
+        "greetingFeature": {"type": "string", "minLength": 1},
+        "movableParts": {"type": "array", "items": {"type": "string", "minLength": 1}},
+        "asymmetricFeatures": {"type": "array", "items": {"type": "string", "minLength": 1}},
+        "attachedProps": {"type": "array", "items": {"type": "string", "minLength": 1}},
+        "intentionalNegativeSpaces": {"type": "array", "items": {"type": "string", "minLength": 1}}
+      }
+    },
+    "states": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["idle", "running-right", "running-left", "waving", "jumping", "failed", "waiting", "running", "review"],
+      "properties": {
+        "idle": {"$ref": "#/$defs/state6"},
+        "running-right": {"$ref": "#/$defs/state8"},
+        "running-left": {"$ref": "#/$defs/state8"},
+        "waving": {"$ref": "#/$defs/state4"},
+        "jumping": {"$ref": "#/$defs/state5"},
+        "failed": {"$ref": "#/$defs/state8"},
+        "waiting": {"$ref": "#/$defs/state6"},
+        "running": {"$ref": "#/$defs/state6"},
+        "review": {"$ref": "#/$defs/state6"}
+      }
+    },
+    "look": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["leader", "stableAnchor", "followers", "propRule", "motionBudget", "wholeSpriteRotation", "cardinals"],
+      "properties": {
+        "leader": {"type": "string", "minLength": 1},
+        "stableAnchor": {"type": "string", "minLength": 1},
+        "followers": {"type": "array", "items": {"type": "string", "minLength": 1}},
+        "propRule": {"type": "string", "minLength": 1},
+        "motionBudget": {"type": "string", "minLength": 1},
+        "wholeSpriteRotation": {"const": false},
+        "cardinals": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["000", "090", "180", "270"],
+          "properties": {
+            "000": {"type": "string", "minLength": 1},
+            "090": {"type": "string", "minLength": 1},
+            "180": {"type": "string", "minLength": 1},
+            "270": {"type": "string", "minLength": 1}
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "stateBase": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["frames", "intent", "motionCarrier", "stableAnchor", "beats", "loopClosure"],
+      "properties": {
+        "frames": {"type": "integer"},
+        "intent": {"type": "string", "minLength": 1},
+        "motionCarrier": {"type": "string", "minLength": 1},
+        "stableAnchor": {"type": "string", "minLength": 1},
+        "beats": {"type": "array", "items": {"type": "string", "minLength": 1}},
+        "loopClosure": {"type": "string", "minLength": 1}
+      }
+    },
+    "state4": {"allOf": [{"$ref": "#/$defs/stateBase"}, {"properties": {"frames": {"const": 4}, "beats": {"minItems": 4, "maxItems": 4}}}]},
+    "state5": {"allOf": [{"$ref": "#/$defs/stateBase"}, {"properties": {"frames": {"const": 5}, "beats": {"minItems": 5, "maxItems": 5}}}]},
+    "state6": {"allOf": [{"$ref": "#/$defs/stateBase"}, {"properties": {"frames": {"const": 6}, "beats": {"minItems": 6, "maxItems": 6}}}]},
+    "state8": {"allOf": [{"$ref": "#/$defs/stateBase"}, {"properties": {"frames": {"const": 8}, "beats": {"minItems": 8, "maxItems": 8}}}]}
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "base": "niulai-interactive-v2",
+  "sourceSha256": "04857724f683ce6bf1d2fcb88e40bcd679f5fd759896d6f9af39e0a2d1099eab",
+  "changedRows": [
+    "idle",
+    "jumping"
+  ],
+  "changedAnimationFrames": 11,
+  "originalLookCellsUnchanged": 16,
+  "modifiedInThisPass": [
+    "idle",
+    "jumping"
+  ],
+  "neutralUnchanged": true,
+  "atlasSha256": "ddc3c823698b2c639bcb625599de7678a9cc499b3fb83c6498e203fd039f0d4d"
+}

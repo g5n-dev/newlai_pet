@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "kind": "CodexPetMotionPlan",
+  "projectId": "niulai-groove-v2",
+  "persona": {
+    "core": "酷酷地发呆，肩膀和屁股却偷偷跟着节奏走",
+    "energy": "high",
+    "comicTiming": "先定住一拍，胯和肩反向拧，突然收势定格",
+    "signatureReaction": "眼神淡定，胯向一边送，肩膀向另一边回弹",
+    "neverBreak": [
+      "保持放空脸",
+      "不戴耳机、墨镜或新增道具"
+    ]
+  },
+  "physicalMechanics": {
+    "bodyType": "humanoid",
+    "asymmetricFeatures": [],
+    "attachedProps": [],
+    "mass": "蓬松橘毛包裹的弹性圆肚，脚步轻",
+    "locomotion": "脚尖先触地的小碎步，膝盖微抬，弯肘带着肩膀摆",
+    "stableAnchor": "双脚接地位置和肚脐高度",
+    "greetingFeature": "手腕外翻，肩膀跟上",
+    "movableParts": [
+      "手腕",
+      "双肘",
+      "肩胛",
+      "腰胯",
+      "膝盖",
+      "瞳孔和眼睑",
+      "耳根和呆毛"
+    ],
+    "intentionalNegativeSpaces": [
+      "抬臂时腋下",
+      "两只蹄子之间"
+    ]
+  },
+  "states": {
+    "idle": {"frames": 6, "intent": "不自觉地轻轻晃肩", "motionCarrier": "单边肩膀随呼吸稍抬，耳尖抖一下，眼皮慢眨", "stableAnchor": "双脚朝前停稳，手松松垂着", "beats": ["正面放空", "肩膀轻轻上提", "一只耳朵弹高", "眨眼，肩膀放松", "另一耳尖略扬", "眼皮回到放空"], "loopClosure": "晃动消失回正面"},
+    "running-right": {"frames": 8, "intent": "面向画面右边跑出有拍子的小碎步", "motionCarrier": "膝盖高低交替，手肘反摆，圆屁股向后", "stableAnchor": "承重脚接地，运动始终向画面右侧", "beats": ["近蹄前伸远肘前摆", "近蹄触地膝盖松", "远膝高抬", "弹起跨步换腿", "远蹄前伸近肘前摆", "远蹄接地膝盖松", "近膝高抬", "弹起交换"], "loopClosure": "在近蹄将落时接首拍"},
+    "running-left": {"frames": 8, "intent": "面向画面左边跑出有拍子的小碎步", "motionCarrier": "膝盖高低交替，手肘反摆，圆屁股向后", "stableAnchor": "承重脚接地，运动始终向画面左侧", "beats": ["近蹄前伸远肘前摆", "近蹄触地膝盖松", "远膝高抬", "弹起跨步换腿", "远蹄前伸近肘前摆", "远蹄接地膝盖松", "近膝高抬", "弹起交换"], "loopClosure": "在近蹄将落时接首拍"},
+    "waving": {"frames": 4, "intent": "歪着胯用手打个招呼", "motionCarrier": "单臂先抬肘再抖手，肩膀送出去", "stableAnchor": "另一只手贴身，脚底踩稳", "beats": ["头正手低", "一边抬肘至脸旁", "手掌向外扫，胯拧向相反方向", "收肘手落下"], "loopClosure": "回正放松双手"},
+    "jumping": {"frames": 5, "intent": "垫脚一蹦，在空中炸开成大字", "motionCarrier": "膝盖压缩，手脚向四面打开，落地收回", "stableAnchor": "身体中轴不横移，脚底先降后升再降", "beats": ["屈膝两手交叠", "起跳双手推高", "离地最高两手和双腿向外张开成大字", "下落收紧手脚", "两脚落地膝盖弯曲"], "loopClosure": "回到下蹲准备姿势"},
+    "failed": {"frames": 8, "intent": "踩错拍子，尴尬地遮住脸再偷看", "motionCarrier": "双手从两侧慌忙遮眼，弯膝内扣，再错开一只手偷看", "stableAnchor": "双脚尖留在地上，重心下落再弹回", "beats": ["眉毛一抬", "突然僵住", "双肩缩起来", "低头屈膝", "双手捂眼蹲到最低", "移开一只手偷瞄", "挺直腿放开另一手", "站好装作没事"], "loopClosure": "恢复一脸茫然的起始表情"},
+    "waiting": {"frames": 6, "intent": "背着手扭屁股，回头眼巴巴等一个答复", "motionCarrier": "胯左右扭，头越肩回望，末了伸出一只手询问", "stableAnchor": "双蹄落地，身体大半背向，脸一直能回头看到", "beats": ["背身回头看，手背后", "往左送胯", "扭回中间，抬眉", "往右送胯", "摊开一手向后问", "收手回正中"], "loopClosure": "回到背身等候姿态"},
+    "running": {"frames": 6, "intent": "脚下不动，认真地按节拍交替推手打拍子", "motionCarrier": "双前臂在胸前交错，左右肩与胯反向拧动，视线跟手", "stableAnchor": "双脚分开踩稳，原地埋头做事", "beats": ["两手握起在胸口", "朝左下推手，胯向右", "两臂交叉收回", "朝右下推手，胯向左", "收肩抬眼检查", "两手回胸口准备下一拍"], "loopClosure": "手臂复位可反复交替"},
+    "review": {"frames": 6, "intent": "叉腰探头，换两侧视角审视再点头", "motionCarrier": "双手叉腰，上身左右探出，目光往下查", "stableAnchor": "双蹄固定，胯稳，只有肩颈探出", "beats": ["双手叉腰前探", "从左侧低头看", "回正目光往下", "从右侧眯眼看", "下巴一点确认", "叉腰立正"], "loopClosure": "回到叉腰准备检查"}
+  },
+  "look": {
+    "wholeSpriteRotation": false,
+    "leader": "眼球跟随方向转动并带动整张脸和粉色鼻子",
+    "stableAnchor": "两腿略分站稳，肩胯回正，手臂垂下",
+    "followers": [
+      "耳根",
+      "双角和呆毛",
+      "肩膀微动"
+    ],
+    "propRule": "无道具，远耳随转头渐隐，短角和头毛保持连接",
+    "motionBudget": "每一步沿椭圆转过22.5度，仰角和转角同步过渡。禁止跳舞、歪身或晃胯，脚底和下腹锁定。",
+    "cardinals": {
+      "180": "正中低头看双蹄，额头和角更突出，两耳等高",
+      "270": "头转到画面左边，鼻子与视线过中心指向左，右脸露出",
+      "000": "正中仰脸看天，鼻头抬高，下巴露出，双眼向上",
+      "090": "头转到画面右边，鼻子与视线过中心指向右，左脸露出"
+    }
+  }
+}

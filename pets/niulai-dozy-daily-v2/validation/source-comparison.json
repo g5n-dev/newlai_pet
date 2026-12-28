@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "base": "niulai-dozy-v2",
+  "sourceSha256": "b77b187227c2f758fab5294bfa44fbce5d7fd36ccfb338f06ff723dd8c5779a3",
+  "changedRows": [
+    "idle",
+    "jumping"
+  ],
+  "changedAnimationFrames": 11,
+  "originalLookCellsUnchanged": 16,
+  "modifiedInThisPass": [
+    "idle",
+    "jumping"
+  ],
+  "neutralUnchanged": true,
+  "atlasSha256": "b125f85edc55d09c2a584ad40530492a3a960081a4994ff4bd30f51e86e37327"
+}

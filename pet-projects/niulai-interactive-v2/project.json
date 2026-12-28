@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "kind": "CodexPetFactoryProject",
+  "pet": {
+    "id": "niulai-interactive-v2",
+    "displayName": "牛来·互动版",
+    "description": "保留厌世毛绒牛身份，以更有梗的固定状态表演强化互动感，并加入十六向应用内注视。"
+  },
+  "identity": {
+    "concept": "橙金色厌世毛绒牛，动作有喜剧节奏，但始终保持克制、嘴硬和不想营业的表情。",
+    "references": [
+      {"path": "../../pets/niulai-interactive-v2/assets/preview.png", "role": "identity"}
+    ],
+    "brand": {"name": "", "brief": "", "discoveryFile": "", "sources": []},
+    "mustKeep": ["橙金色短毛绒", "半眯侧眼和粗黑眉", "紫粉色圆润牛嘴", "短灰褐弯角", "横向尖耳", "短粗四肢和深色分趾蹄"],
+    "avoid": ["改变角色、脸型或身体比例", "新增衣服、道具或文字", "把厌世表情改成热情大笑", "分离特效、阴影或场景"]
+  },
+  "visual": {
+    "stylePreset": "plush",
+    "styleNotes": "高品质 3D 毛绒定格动画质感；所有状态保持同一角色、材质、棚拍光感和身体比例。",
+    "chromaKey": "auto"
+  },
+  "distribution": {
+    "releaseVersion": "2.1.0",
+    "artworkRights": "licensed",
+    "licensePath": "../../pets/niulai-interactive-v2/LICENSE",
+    "attributionPath": "../../pets/niulai-interactive-v2/SOURCE_ATTRIBUTION.md",
+    "attributions": ["Original NiuLai artwork © 2026 sadlywo — https://github.com/sadlywo/niulai-codex-pet"],
+    "publicReleaseApproved": true
+  }
+}

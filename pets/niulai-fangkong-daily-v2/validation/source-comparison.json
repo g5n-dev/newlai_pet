@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "base": "niulai-fangkong-v2",
+  "sourceSha256": "ae96d185e963cd21f7c425808baea2017310bd3b3a8ad2f5911ab53abd2d1e47",
+  "changedRows": [
+    "idle",
+    "jumping"
+  ],
+  "changedAnimationFrames": 11,
+  "originalLookCellsUnchanged": 16,
+  "modifiedInThisPass": [
+    "idle",
+    "jumping"
+  ],
+  "neutralUnchanged": true,
+  "atlasSha256": "5319c9566b5ff7fa5453b0d3af41feb774bab29f360a42bcdde40f2c7a950da6"
+}

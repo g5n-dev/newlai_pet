@@ -1,0 +1,29 @@
+{
+  "ok": true,
+  "base": "niulai-highland-v2",
+  "sourceSha256": "06819c35d05a58156fe4ff62f899690ca79dab5cec67923d0d448a2e6bf45742",
+  "changedRows": [
+    "idle",
+    "jumping",
+    "waving",
+    "failed",
+    "running",
+    "review",
+    "waiting",
+    "running-right",
+    "running-left"
+  ],
+  "changedAnimationFrames": 57,
+  "originalLookCellsUnchanged": 16,
+  "modifiedInThisPass": [
+    "waving",
+    "failed",
+    "running",
+    "review",
+    "waiting",
+    "running-right",
+    "running-left"
+  ],
+  "neutralUnchanged": true,
+  "atlasSha256": "0c2b6a9169675527563a1eb2b7525329e9ed931dbe17d35e43e5d478e16b43b4"
+}

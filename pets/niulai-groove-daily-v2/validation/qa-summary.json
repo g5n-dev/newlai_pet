@@ -1,0 +1,23 @@
+{
+  "ok": true,
+  "projectId": "niulai-groove-daily-v2",
+  "atlasSha256": "eb3582aa08c211bdd9fe042d3ed15d1866592679aecc7054c6f38cb366d2a399",
+  "hard_failures": [],
+  "standard_frames": 57,
+  "edition": "daily",
+  "actions": {
+    "idle": "ears",
+    "jumping": "tilt"
+  },
+  "redrawn_frames": 11,
+  "look_directions": 16,
+  "blind_reviewers": 3,
+  "final_visual_qa": "pass",
+  "publicReleaseApproved": true,
+  "accepted_warnings": [
+    "157.5 has transparent interior hole rows (y=19, y=20, y=22, y=23)",
+    "180 has transparent interior hole rows (y=22)",
+    "202.5 has transparent interior hole rows (y=20, y=22, y=23)",
+    "337.5->000 diff is a local outlier (1963 pixels vs neighbor average 1287)"
+  ]
+}

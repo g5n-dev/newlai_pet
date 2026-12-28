@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "kind": "CodexPetFactoryProject",
+  "pet": {
+    "id": "niulai-groove-v2",
+    "displayName": "牛来·扭扭舞",
+    "description": "橘毛牛一本正经地踩拍子。小蹄子一搓，肩膀和屁股就各跳各的。"
+  },
+  "identity": {
+    "concept": "参考图中的橘绒牛，软乎乎的两足布偶，表情呆萌放空，站姿正面，身高约两个半头。圆梨形小肚子，短胖胳膊，垂在两旁。横向宽耳，双短角正中冒着一簇小小的竖起橘毛。眼白清楚，宽眼距深色圆瞳，粗短眉毛微微抬高，宽粉色牛嘴淡定抿住。",
+    "references": [
+      {
+        "path": "../../pets/niulai-interactive-v2/assets/preview.png",
+        "role": "identity"
+      }
+    ],
+    "brand": {
+      "name": "",
+      "brief": "",
+      "discoveryFile": "",
+      "sources": []
+    },
+    "mustKeep": [
+      "鲜橘色毛绒、头顶一小撮上翘呆毛和短角",
+      "桃粉色扁牛嘴、无辜放空眼神",
+      "两只粉手和两只分趾蹄、圆肚子、横向大耳"
+    ],
+    "avoid": [
+      "衣物或道具",
+      "独立符号、气泡、文字或影子",
+      "四足站姿、人类发型或人类身体"
+    ]
+  },
+  "visual": {
+    "stylePreset": "plush",
+    "styleNotes": "高质感 3D 绒毛定格小玩偶，正面均匀柔光，眼神游离与弹性动作形成反差。",
+    "chromaKey": "auto"
+  },
+  "distribution": {
+    "releaseVersion": "1.0.0",
+    "artworkRights": "licensed",
+    "licensePath": "../../LICENSE",
+    "attributionPath": "SOURCE_ATTRIBUTION.md",
+    "attributions": [
+      "Original NiuLai artwork © 2026 sadlywo — https://github.com/sadlywo/niulai-codex-pet"
+    ],
+    "publicReleaseApproved": true
+  }
+}

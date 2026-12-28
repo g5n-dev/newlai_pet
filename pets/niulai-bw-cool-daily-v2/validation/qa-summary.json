@@ -1,0 +1,26 @@
+{
+  "ok": true,
+  "projectId": "niulai-bw-cool-daily-v2",
+  "atlasSha256": "42ab377e87c4a20d166e1a041dabefb8fe3b764ccd75b7b1611a6fc8f6473a5d",
+  "hard_failures": [],
+  "standard_frames": 57,
+  "edition": "daily",
+  "actions": {
+    "idle": "ears",
+    "jumping": "burst",
+    "waiting": "gesture"
+  },
+  "redrawn_frames": 17,
+  "look_directions": 16,
+  "blind_reviewers": 3,
+  "final_visual_qa": "pass",
+  "publicReleaseApproved": true,
+  "accepted_warnings": [
+    "000 has transparent interior hole rows (y=13, y=14, y=15)",
+    "180 has transparent interior hole rows (y=17, y=18, y=19, y=20, +4 more)",
+    "202.5 has transparent interior hole rows (y=18, y=19, y=20, y=21, +3 more)",
+    "225 has transparent interior hole rows (y=23, y=24)",
+    "157.5->180 diff is a local outlier (2451 pixels vs neighbor average 1122)",
+    "337.5->000 diff is a local outlier (2885 pixels vs neighbor average 1110)"
+  ]
+}

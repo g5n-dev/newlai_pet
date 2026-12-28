@@ -1,0 +1,30 @@
+{
+  "ok": true,
+  "projectId": "niulai-groove-dance-v2",
+  "atlasSha256": "24281fe1073bf259d029b131e9cbb7ddc74d8d6d1510bba0bf39199d53a4a308",
+  "hard_failures": [],
+  "standard_frames": 57,
+  "edition": "dance",
+  "actions": {
+    "idle": "ears",
+    "jumping": "tilt",
+    "running": "roll",
+    "review": "review",
+    "failed": "stomp",
+    "waving": "scuba",
+    "running-right": "slide",
+    "running-left": "slide-left",
+    "waiting": "waiting"
+  },
+  "redrawn_frames": 57,
+  "look_directions": 16,
+  "blind_reviewers": 3,
+  "final_visual_qa": "pass",
+  "publicReleaseApproved": true,
+  "accepted_warnings": [
+    "157.5 has transparent interior hole rows (y=19, y=20, y=22, y=23)",
+    "180 has transparent interior hole rows (y=22)",
+    "202.5 has transparent interior hole rows (y=20, y=22, y=23)",
+    "337.5->000 diff is a local outlier (1963 pixels vs neighbor average 1287)"
+  ]
+}

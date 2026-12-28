@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "kind": "CodexPetFactoryProject",
+  "pet": {
+    "id": "niulai-highland-v2",
+    "displayName": "牛来·高地卷",
+    "description": "一只栗棕小高地牛。低头时被刘海遮住眼睛，甩甩头再从缝里偷看你。"
+  },
+  "identity": {
+    "concept": "原创苏格兰高地牛毛绒桌宠，身形厚实矮壮，站立双足，安静的憨劲。全身深栗子巧克力棕的蓬松长毛，一大束略浅的赤褐色蓬松波浪刘海垂到眉毛，分成弯弯的几绺，中间留小缺口，露出两只有眼白的琥珀棕色呆眼，有点害羞地偷瞄。宽大的月牙形象牙白牛角自头两侧先向外伸再向上弯，短三角毛耳朵从角下伸出。长绒圆脸，突出的浅巧克力色宽牛鼻和两个深棕鼻孔，两只棕毛胳膊垂在圆滚滚肚子两边，浅米色小手。两只深巧克力色分趾蹄。无项圈，退半步的惊讶脸。参考图仅用于纤维质感和站立构造。",
+    "references": [
+      {
+        "path": "../../pets/niulai-interactive-v2/assets/preview.png",
+        "role": "style"
+      }
+    ],
+    "brand": {
+      "name": "",
+      "brief": "",
+      "discoveryFile": "",
+      "sources": []
+    },
+    "mustKeep": [
+      "深板栗棕色长毛和分绺的赤褐色厚刘海，刘海垂到眉毛，静止时能看到两只眼睛和眼白",
+      "一对横向伸展开再上翘的月牙象牙白高地牛角",
+      "浅咖色大鼻口，圆肚，浅米小手和深棕蹄"
+    ],
+    "avoid": [
+      "橙色短绒、奶牛黑白色块、过度拟人的发型",
+      "眼睛永久被遮住、胡须、衣服、饰品和道具",
+      "过长的角超出画面或地面、投影和文字"
+    ]
+  },
+  "visual": {
+    "stylePreset": "plush",
+    "styleNotes": "原创厚实的立体长毛小高地牛，栗棕色泰迪绒材质，蓬松大毛束勾勒清楚剪影，玩偶摄影，平柔暖光。",
+    "chromaKey": "#0000FF"
+  },
+  "distribution": {
+    "releaseVersion": "1.0.0",
+    "artworkRights": "licensed",
+    "licensePath": "../../LICENSE",
+    "attributionPath": "SOURCE_ATTRIBUTION.md",
+    "attributions": [
+      "Original NiuLai artwork © 2026 sadlywo — https://github.com/sadlywo/niulai-codex-pet"
+    ],
+    "publicReleaseApproved": true
+  }
+}

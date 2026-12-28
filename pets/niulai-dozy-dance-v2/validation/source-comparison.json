@@ -1,0 +1,29 @@
+{
+  "ok": true,
+  "base": "niulai-dozy-v2",
+  "sourceSha256": "b77b187227c2f758fab5294bfa44fbce5d7fd36ccfb338f06ff723dd8c5779a3",
+  "changedRows": [
+    "idle",
+    "jumping",
+    "waving",
+    "failed",
+    "running",
+    "review",
+    "waiting",
+    "running-right",
+    "running-left"
+  ],
+  "changedAnimationFrames": 57,
+  "originalLookCellsUnchanged": 16,
+  "modifiedInThisPass": [
+    "waving",
+    "failed",
+    "running",
+    "review",
+    "waiting",
+    "running-right",
+    "running-left"
+  ],
+  "neutralUnchanged": true,
+  "atlasSha256": "8bc85596b79b4f28a48e55dacc0bdc16ad3aa3c04984b3ce93fae10874ce1603"
+}

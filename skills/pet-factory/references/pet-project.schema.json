@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/g5n-dev/newlai_pet/schemas/pet-factory-project-v1.json",
+  "title": "Codex Pet Factory Project",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "kind", "pet", "identity", "visual", "distribution"],
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "kind": {"const": "CodexPetFactoryProject"},
+    "pet": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "displayName", "description"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$"},
+        "displayName": {"type": "string", "minLength": 1},
+        "description": {"type": "string", "minLength": 1}
+      }
+    },
+    "identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["concept", "references", "brand", "mustKeep", "avoid"],
+      "properties": {
+        "concept": {"type": "string"},
+        "references": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["path", "role"],
+            "properties": {
+              "path": {"type": "string", "minLength": 1},
+              "role": {"enum": ["identity", "style", "prop", "look"]}
+            }
+          }
+        },
+        "brand": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["name", "brief", "discoveryFile", "sources"],
+          "properties": {
+            "name": {"type": "string"},
+            "brief": {"type": "string"},
+            "discoveryFile": {"type": "string"},
+            "sources": {"type": "array", "items": {"type": "string", "format": "uri", "pattern": "^https?://"}}
+          }
+        },
+        "mustKeep": {"type": "array", "items": {"type": "string", "minLength": 1}},
+        "avoid": {"type": "array", "items": {"type": "string", "minLength": 1}}
+      }
+    },
+    "visual": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["stylePreset", "styleNotes", "chromaKey"],
+      "properties": {
+        "stylePreset": {"enum": ["auto", "pixel", "plush", "clay", "sticker", "flat-vector", "3d-toy", "painterly", "brand-inspired"]},
+        "styleNotes": {"type": "string"},
+        "chromaKey": {"type": "string", "pattern": "^(auto|#[0-9A-Fa-f]{6})$"}
+      }
+    },
+    "distribution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["releaseVersion", "artworkRights", "licensePath", "attributionPath", "attributions", "publicReleaseApproved"],
+      "properties": {
+        "releaseVersion": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:-[0-9A-Za-z.-]+)?$"},
+        "artworkRights": {"enum": ["owned", "licensed", "unknown", "private-use-only"]},
+        "licensePath": {"type": "string"},
+        "attributionPath": {"type": "string"},
+        "attributions": {"type": "array", "items": {"type": "string", "minLength": 1}},
+        "publicReleaseApproved": {"type": "boolean"}
+      }
+    }
+  }
+}

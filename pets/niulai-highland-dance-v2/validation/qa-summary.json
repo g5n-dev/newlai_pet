@@ -1,0 +1,29 @@
+{
+  "ok": true,
+  "projectId": "niulai-highland-dance-v2",
+  "atlasSha256": "0c2b6a9169675527563a1eb2b7525329e9ed931dbe17d35e43e5d478e16b43b4",
+  "hard_failures": [],
+  "standard_frames": 57,
+  "edition": "dance",
+  "actions": {
+    "idle": "ears",
+    "jumping": "tilt",
+    "running": "roll",
+    "review": "review",
+    "failed": "stomp",
+    "waving": "scuba",
+    "running-right": "slide",
+    "running-left": "slide-left",
+    "waiting": "waiting"
+  },
+  "redrawn_frames": 57,
+  "look_directions": 16,
+  "blind_reviewers": 3,
+  "final_visual_qa": "pass",
+  "publicReleaseApproved": true,
+  "accepted_warnings": [
+    "000 has transparent interior hole rows (y=22)",
+    "180 has transparent interior hole rows (y=26, y=27)",
+    "157.5->180 diff is a local outlier (2148 pixels vs neighbor average 1257)"
+  ]
+}

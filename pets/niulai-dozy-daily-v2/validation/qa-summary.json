@@ -1,0 +1,22 @@
+{
+  "ok": true,
+  "projectId": "niulai-dozy-daily-v2",
+  "atlasSha256": "b125f85edc55d09c2a584ad40530492a3a960081a4994ff4bd30f51e86e37327",
+  "hard_failures": [],
+  "standard_frames": 57,
+  "edition": "daily",
+  "actions": {
+    "idle": "ears",
+    "jumping": "tilt"
+  },
+  "redrawn_frames": 11,
+  "look_directions": 16,
+  "blind_reviewers": 3,
+  "final_visual_qa": "pass",
+  "publicReleaseApproved": true,
+  "accepted_warnings": [
+    "180 has transparent interior hole rows (y=18, y=19)",
+    "157.5->180 diff is a local outlier (2194 pixels vs neighbor average 1436)",
+    "337.5->000 diff is a local outlier (2051 pixels vs neighbor average 1308)"
+  ]
+}
