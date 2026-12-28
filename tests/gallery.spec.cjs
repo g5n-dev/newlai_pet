@@ -114,9 +114,10 @@ async function checkClients(page) {
   await page.click("#clients-open");
   assert.equal(await page.inputValue("#client-pet"), "2");
   assert.equal(await page.inputValue("#client-edition"), "daily");
-  const types = {codex:"zip", desktop:"zip", web:"v1-atlas", work:"atlas",
+  const types = {codex:"zip", cli:"v1-zip", desktop:"zip", web:"v1-atlas", work:"atlas",
     deepseek:"zip", claude:"zip", doubao:"zip", agents:"v1-zip"};
   assert.equal(await page.locator("#client-list tr").count(), Object.keys(types).length);
+  let checkedDownloads = 0;
   for (const [mode, index] of [["dance", 2], ["daily", 1]]) {
     await page.selectOption("#client-edition", mode);
     await page.selectOption("#client-pet", String(index));
@@ -147,6 +148,7 @@ async function checkClients(page) {
       assert.equal(await download.failure(), null);
       assert.equal(createHash("sha256").update(fs.readFileSync(await download.path())).digest("hex"), sha);
       await download.delete();
+      checkedDownloads++;
     }
   }
   await page.locator('[data-client="web"] .client-pick').click();
@@ -168,6 +170,7 @@ async function checkClients(page) {
   assert.equal(await page.inputValue("#client-pet"), "1");
   assert.equal(await page.textContent("#prompt-status"), "");
   await page.keyboard.press("Escape");
+  return checkedDownloads;
 }
 
 async function checkDance(page, selections) {
@@ -333,7 +336,7 @@ async function gallery(browser, url, singleFile = false) {
     }
     await verifyBatch(page, selections, false);
     await checkDance(page, selections);
-    await checkClients(page);
+    const clientDownloads = await checkClients(page);
     for (const width of [320, 375, 390, 510, 768, 791, 1000, 1024, 1440]) {
       await page.setViewportSize({width, height: 780});
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "viewport " + width);
@@ -355,7 +358,7 @@ async function gallery(browser, url, singleFile = false) {
     }
     assert.deepEqual(problems, []);
     console.log(url.split("/").at(-1), "OK:", pets.length * 4 + 2, "direct downloads,", selections.length * 2,
-      "ZIP selections, 16 client downloads and prompts, all actions, 16 directions + center, modals, nine viewport widths");
+      "ZIP selections,", clientDownloads, "client downloads and prompts, all actions, 16 directions + center, modals, nine viewport widths");
   } catch (err) {
     console.error(problems);
     throw err;

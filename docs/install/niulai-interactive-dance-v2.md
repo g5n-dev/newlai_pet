@@ -6,7 +6,8 @@
 
 | 客户端 | 使用条件 | 下载 |
 | --- | --- | --- |
-| [Codex](#codex) | 本地 · 桌面端 · Codex CLI | [ZIP · 11 行](../../downloads/niulai-interactive-dance-v2.zip?raw=true) |
+| [Codex](#codex) | 本地 · 桌面端 · 本地宠物 | [ZIP · 11 行](../../downloads/niulai-interactive-dance-v2.zip?raw=true) |
+| [Codex CLI](#cli) | 本地 · 终端 · /pets | [ZIP · 9 行](../../downloads/niulai-interactive-dance-v1.zip?raw=true) |
 | [ChatGPT 桌面端](#desktop) | 本地 · macOS · Windows | [ZIP · 11 行](../../downloads/niulai-interactive-dance-v2.zip?raw=true) |
 | [ChatGPT 网页版](#web) | 上传 · 个性化 → 宠物 | [WebP · 9 行](../../gallery/v1/niulai-interactive-dance-v1.webp?raw=true) |
 | [ChatGPT Work](#work) | 工具 · 需有 Pets 工具 | [WebP · 11 行](../../pets/niulai-interactive-dance-v2/spritesheet.webp?raw=true) |
@@ -20,17 +21,33 @@
 <a id="codex"></a>
 ### Codex
 
-解压后把小牛文件夹放入 CODEX_HOME 下的 pets，默认是 ~/.codex/pets/。在设置的宠物列表刷新，CLI 用 /pets 选择。
+将 11 行包解压到本机的宠物目录，默认是 ~/.codex/pets/。打开设置里的宠物列表并刷新。要导入账号私人库，另选 ChatGPT Work。
 
 [下载 ZIP · 11 行](../../downloads/niulai-interactive-dance-v2.zip?raw=true) · [查看说明](https://learn.chatgpt.com/docs/pets)
 
 ```text
 目标为 Codex，小牛是「牛来·经典侧眼 · 舞蹈版」。
-请在本机给 Codex 安装这只桌宠。将小牛目录放入 CODEX_HOME 下的 pets，未设置时用用户主目录的 .codex/pets。检查目录内直接包含 pet.json 和 spritesheet.webp，再告诉我怎样刷新宠物列表或在 Codex CLI 输入 /pets 选择。
+请给 Codex 桌面端安装这只本地宠物。将小牛目录放入 CODEX_HOME 下的 pets，未设置时用用户主目录的 .codex/pets。核对 pet.json 和 1536 × 2288 的 spritesheet.webp，告诉我如何在设置里找到它。只安装到本机，不导入账号或分享。
 先确认已具备对应的 Pet 功能和使用授权。优先用所附原包，缺少时可用下方地址。核对 SHA-256 和目录名，检查包内校验清单。保留 LICENSE 和原署名。同名已存在时跳过。不要覆盖、删除、切换宠物、安装其他软件或运行包内脚本。无法操作本机时给我手动步骤。
 目录  niulai-interactive-dance-v2
 原件  https://raw.githubusercontent.com/g5n-dev/newlai_pet/main/downloads/niulai-interactive-dance-v2.zip
 SHA-256  3ff924e04afc76cd4a80199449675a4d40ccc98caba2adf1b681f0bb24c60dc6
+```
+
+<a id="cli"></a>
+### Codex CLI
+
+把 9 行包解压到 ~/.codex/pets/ 或自定义 CODEX_HOME 下的 pets。在支持图形的终端输入 /pets，搜索 niulai。使用 iTerm2 3.6+、Kitty 或 Sixel，避开 tmux 和 Zellij。
+
+[下载 ZIP · 9 行](../../downloads/niulai-interactive-dance-v1.zip?raw=true) · [查看说明](https://learn.chatgpt.com/docs/pets#choose-a-terminal-pet)
+
+```text
+目标为 Codex CLI，小牛是「牛来·经典侧眼 · 舞蹈版」。
+请为 Codex CLI 安装这只 9 行小牛。核对 pet.json 和 1536 × 1872 的 spritesheet.webp。检查 CODEX_HOME（默认 ~/.codex）下的 pets 和 avatars 有无同款 9 行包，已有就复用。否则把完整目录放入 pets，保留已有的 11 行桌面版。请说明如何在支持图形的终端用 /pets 搜索 niulai。若无法验证预览，请明确说明。
+先确认已具备对应的 Pet 功能和使用授权。优先用所附原包，缺少时可用下方地址。核对 SHA-256 和目录名，检查包内校验清单。保留 LICENSE 和原署名。同名已存在时跳过。不要覆盖、删除、切换宠物、安装其他软件或运行包内脚本。无法操作本机时给我手动步骤。
+目录  niulai-interactive-dance-v1
+原件  https://raw.githubusercontent.com/g5n-dev/newlai_pet/main/downloads/niulai-interactive-dance-v1.zip
+SHA-256  314608668e35f5a6d3eb15d7644f5b397e01bdbf1b1ed38ca8f44b14c2a8dd9a
 ```
 
 <a id="desktop"></a>
@@ -68,7 +85,7 @@ SHA-256  e04b0e5445dd840971e57dfe2cacf52d3f5bde838d3edcf9335153d4ed5e4cad
 <a id="work"></a>
 ### ChatGPT Work
 
-在能使用 Pets 工具的 Work 会话中，以文件形式附上 11 行 WebP 和提示词。先看动作预览，再决定是否创建。
+用带 Pets 工具的 Work 会话导入账号私人宠物库。附上 11 行 WebP 原文件和提示词，先看动作预览，再确认创建。本地安装与账号导入分开完成。
 
 [下载 WebP · 11 行](../../pets/niulai-interactive-dance-v2/spritesheet.webp?raw=true) · [查看说明](https://github.com/g5n-dev/newlai_pet/blob/main/docs/work-pets.json)
 

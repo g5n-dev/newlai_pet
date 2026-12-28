@@ -299,6 +299,7 @@ class GalleryTest(unittest.TestCase):
             {
                 "desktop": "zip",
                 "codex": "zip",
+                "cli": "v1-zip",
                 "web": "v1-atlas",
                 "work": "atlas",
                 "deepseek": "zip",
@@ -310,6 +311,13 @@ class GalleryTest(unittest.TestCase):
         for c in clients:
             self.assertEqual(set(c["prompts"]), set(ALL_IDS))
             for key, prompt in c["prompts"].items():
+                if c["id"] == "cli":
+                    self.assertIn("/pets", prompt)
+                    self.assertIn("1536 × 1872", prompt)
+                    self.assertIn("niulai", prompt)
+                elif c["id"] == "codex":
+                    self.assertNotIn("Codex CLI", prompt)
+                    self.assertIn("1536 × 2288", prompt)
                 doc = (ROOT / "docs/install" / f"{key}.md").read_text(encoding="utf-8")
                 self.assertIn(prompt, doc)
                 self.assertIn(f'<a id="{c["id"]}"></a>', doc)
