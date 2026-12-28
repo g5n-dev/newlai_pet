@@ -16,17 +16,18 @@
 | [豆包电脑版](#doubao) | 社区 · DoubaoPet | [ZIP · 11 行](../../downloads/niulai-dozy-dance-v2.zip?raw=true) |
 | [Agent Pets](#agents) | 社区 · Cursor · Gemini CLI 等 | [ZIP · 9 行](../../downloads/niulai-dozy-dance-v1.zip?raw=true) |
 
-9 行版保留 57 帧动作，11 行版另有中立姿势和十六向注视。日常版和舞蹈版的同名角色只需装一个。各宿主决定哪些动作会触发。
+**同一只牛先选一个版本。** 日常版和舞蹈版共用造型。9 行版保留 57 帧动作，11 行版另有中立姿势和十六向注视。安装前查看宠物列表，已有同款就复用。把兼容包放进 avatars 也可能让它出现在同一列表。
 
 <a id="codex"></a>
 ### Codex
 
-将 11 行包解压到本机的宠物目录，默认是 ~/.codex/pets/。打开设置里的宠物列表并刷新。要导入账号私人库，另选 ChatGPT Work。
+先在设置里找这只牛。没有同款时，将 11 行包解压到本机宠物目录，默认是 ~/.codex/pets/。刷新后查看，避免再导入一份。
 
 [下载 ZIP · 11 行](../../downloads/niulai-dozy-dance-v2.zip?raw=true) · [查看说明](https://learn.chatgpt.com/docs/pets)
 
 ```text
 目标为 Codex，小牛是「牛来·困困包 · 舞蹈版」。
+先按「牛来·困困包」或 niulai-dozy- 前缀查重，检查目标宠物列表及 CODEX_HOME 下的 pets 和 avatars 两个目录。同一角色已有任一版本时，说明版本和兼容性，跳过新增。
 请给 Codex 桌面端安装这只本地宠物。将小牛目录放入 CODEX_HOME 下的 pets，未设置时用用户主目录的 .codex/pets。核对 pet.json 和 1536 × 2288 的 spritesheet.webp，告诉我如何在设置里找到它。只安装到本机，不导入账号或分享。
 先确认已具备对应的 Pet 功能和使用授权。优先用所附原包，缺少时可用下方地址。核对 SHA-256 和目录名，检查包内校验清单。保留 LICENSE 和原署名。同名已存在时跳过。不要覆盖、删除、切换宠物、安装其他软件或运行包内脚本。无法操作本机时给我手动步骤。
 目录  niulai-dozy-dance-v2
@@ -37,13 +38,14 @@ SHA-256  9595ff7736a4e37d4d242d035119f66f49a4c1e483c29084d97d57fa5a4ecae2
 <a id="cli"></a>
 ### Codex CLI
 
-把 9 行包解压到 ~/.codex/pets/ 或自定义 CODEX_HOME 下的 pets。在支持图形的终端输入 /pets，搜索 niulai。使用 iTerm2 3.6+、Kitty 或 Sixel，避开 tmux 和 Zellij。
+先用 /pets 搜索 niulai，再检查桌面宠物列表。没有同款时才把 9 行包解压到 ~/.codex/pets/。放进 avatars 的副本也可能出现在桌面列表。终端需支持图形。
 
 [下载 ZIP · 9 行](../../downloads/niulai-dozy-dance-v1.zip?raw=true) · [查看说明](https://learn.chatgpt.com/docs/pets#choose-a-terminal-pet)
 
 ```text
 目标为 Codex CLI，小牛是「牛来·困困包 · 舞蹈版」。
-请为 Codex CLI 安装这只 9 行小牛。核对 pet.json 和 1536 × 1872 的 spritesheet.webp。检查 CODEX_HOME（默认 ~/.codex）下的 pets 和 avatars 有无同款 9 行包，已有就复用。否则把完整目录放入 pets，保留已有的 11 行桌面版。请说明如何在支持图形的终端用 /pets 搜索 niulai。若无法验证预览，请明确说明。
+先按「牛来·困困包」或 niulai-dozy- 前缀查重，检查目标宠物列表及 CODEX_HOME 下的 pets 和 avatars 两个目录。同一角色已有任一版本时，说明版本和兼容性，跳过新增。
+请为 Codex CLI 安装 9 行版。核对 pet.json 和 1536 × 1872 的 spritesheet.webp。仅在没有同款时将完整目录放入 CODEX_HOME（默认 ~/.codex）下的 pets。不要在 avatars 另装一份。请说明如何在支持图形的终端用 /pets 搜索 niulai。若无法验证预览，请明确说明。
 先确认已具备对应的 Pet 功能和使用授权。优先用所附原包，缺少时可用下方地址。核对 SHA-256 和目录名，检查包内校验清单。保留 LICENSE 和原署名。同名已存在时跳过。不要覆盖、删除、切换宠物、安装其他软件或运行包内脚本。无法操作本机时给我手动步骤。
 目录  niulai-dozy-dance-v1
 原件  https://raw.githubusercontent.com/g5n-dev/newlai_pet/main/downloads/niulai-dozy-dance-v1.zip
@@ -53,12 +55,13 @@ SHA-256  32f32349011129625a99db2ff5190af5ed94eecd2295aab08faad5c207494f14
 <a id="desktop"></a>
 ### ChatGPT 桌面端
 
-在支持本地 hatch-pet 的桌面端打开「设置 → Pets → 创建宠物」。将提示词交给新会话，安装后刷新列表。已有同款可直接选。
+先在「设置 → Pets」中查找已有的角色。没有同款且支持本地 hatch-pet 时，点「创建宠物」，把提示词交给新会话，安装后刷新列表。
 
 [下载 ZIP · 11 行](../../downloads/niulai-dozy-dance-v2.zip?raw=true) · [查看说明](https://learn.chatgpt.com/docs/pets?surface=app)
 
 ```text
 目标为 ChatGPT 桌面端，小牛是「牛来·困困包 · 舞蹈版」。
+先按「牛来·困困包」或 niulai-dozy- 前缀查重，检查目标宠物列表及 CODEX_HOME 下的 pets 和 avatars 两个目录。同一角色已有任一版本时，说明版本和兼容性，跳过新增。
 我想在 ChatGPT 桌面端的本地 Pets 列表里使用这只小牛。先核对当前 hatch-pet 的安装目录，在确认兼容时只将现成的小牛文件夹放进该目录。不要重画、另建云端宠物或发布。完成后提醒我在「设置 → Pets」刷新并选择，用 /pet 唤出。
 先确认已具备对应的 Pet 功能和使用授权。优先用所附原包，缺少时可用下方地址。核对 SHA-256 和目录名，检查包内校验清单。保留 LICENSE 和原署名。同名已存在时跳过。不要覆盖、删除、切换宠物、安装其他软件或运行包内脚本。无法操作本机时给我手动步骤。
 目录  niulai-dozy-dance-v2
@@ -75,6 +78,7 @@ SHA-256  9595ff7736a4e37d4d242d035119f66f49a4c1e483c29084d97d57fa5a4ecae2
 
 ```text
 目标为 ChatGPT 网页版，小牛是「牛来·困困包 · 舞蹈版」。
+先按「牛来·困困包」或 niulai-dozy- 前缀查重，检查目标客户端的宠物列表。同一角色已有任一版本时，说明版本和兼容性，跳过新增。
 我要在 ChatGPT 网页版上传这只自定义宠物。请检查我附上的透明 WebP 原文件，确认是 1536 × 1872、8 列 9 行、静态且不超过 20 MiB。请指导我在「设置 → 个性化 → 宠物」中上传原文件。若无此入口，请如实说明。不要代我上传。
 只使用原文件，不重画或转码。若缺少附件或校验失败，请暂停并说明。保留 NiuLai / sadlywo 署名，遵循原许可。
 文件  niulai-dozy-dance-v1.webp
@@ -85,12 +89,13 @@ SHA-256  69adb95783929ce4c35813247fb533d3df189dfd01258a6ab06d5f0e8dcd993f
 <a id="work"></a>
 ### ChatGPT Work
 
-用带 Pets 工具的 Work 会话导入账号私人宠物库。附上 11 行 WebP 原文件和提示词，先看动作预览，再确认创建。本地安装与账号导入分开完成。
+在带 Pets 工具的 Work 会话里先查私人库，留意同一角色的「终端」版。没有同款时，附上 11 行 WebP 原文件和提示词，预览后再确认创建。
 
 [下载 WebP · 11 行](../../pets/niulai-dozy-dance-v2/spritesheet.webp?raw=true) · [查看说明](https://github.com/g5n-dev/newlai_pet/blob/main/docs/work-pets.json)
 
 ```text
 目标为 ChatGPT Work，小牛是「牛来·困困包 · 舞蹈版」。
+先按「牛来·困困包」或 niulai-dozy- 前缀查重，检查私人库的全部分页，包含名称带「终端」的条目。同一角色已有任一版本时，说明版本和兼容性，跳过新增。
 请用 ChatGPT Work 的 Pets 工具校验并预览我附上的小牛 v2 原始图集。使用现有 1536 × 2288 透明 WebP，保留九组动作、中立帧和十六向注视。先查有无同款，展示抖耳、等待和扑屏。等我确认后再创建，不要替换、激活或分享。没有 Pets 工具时请说明。
 只使用原文件，不重画或转码。若缺少附件或校验失败，请暂停并说明。保留 NiuLai / sadlywo 署名，遵循原许可。
 文件  niulai-dozy-dance-v2.webp
@@ -107,6 +112,7 @@ SHA-256  8bc85596b79b4f28a48e55dacc0bdc16ad3aa3c04984b3ce93fae10874ce1603
 
 ```text
 目标为 DeepSeek Harness，小牛是「牛来·困困包 · 舞蹈版」。
+先按「牛来·困困包」或 niulai-dozy- 前缀查重，检查目标客户端的宠物列表。同一角色已有任一版本时，说明版本和兼容性，跳过新增。
 请帮我为 DeepSeek Harness 已启用的 Luv061211/dsh-pet 导入这只小牛。核对清单的 8 列 11 行和 192 × 208 单格，使用已配置的宠物根目录，刷新「设置 → Pet」。若只提供图形导入，请告诉我该选哪个文件夹。不要假设普通 DeepSeek 聊天窗口有此功能。
 先确认已具备对应的 Pet 功能和使用授权。优先用所附原包，缺少时可用下方地址。核对 SHA-256 和目录名，检查包内校验清单。保留 LICENSE 和原署名。同名已存在时跳过。不要覆盖、删除、切换宠物、安装其他软件或运行包内脚本。无法操作本机时给我手动步骤。
 目录  niulai-dozy-dance-v2
@@ -123,6 +129,7 @@ SHA-256  9595ff7736a4e37d4d242d035119f66f49a4c1e483c29084d97d57fa5a4ecae2
 
 ```text
 目标为 Claude Code，小牛是「牛来·困困包 · 舞蹈版」。
+先按「牛来·困困包」或 niulai-dozy- 前缀查重，检查目标客户端的宠物列表。同一角色已有任一版本时，说明版本和兼容性，跳过新增。
 请给 macOS 上已配置的 daghlny/claude-pet 添加这只小牛，用于 Claude Code 桌宠。使用 CLAUDE_PET_HOME 下的 pets，未设置时用 ~/.claude-pet/pets/。仅添加完整的小牛目录。不要执行会自动切换的 import 命令，不改 Claude Code 的 hooks 或 Buddy。
 先确认已具备对应的 Pet 功能和使用授权。优先用所附原包，缺少时可用下方地址。核对 SHA-256 和目录名，检查包内校验清单。保留 LICENSE 和原署名。同名已存在时跳过。不要覆盖、删除、切换宠物、安装其他软件或运行包内脚本。无法操作本机时给我手动步骤。
 目录  niulai-dozy-dance-v2
@@ -139,6 +146,7 @@ SHA-256  9595ff7736a4e37d4d242d035119f66f49a4c1e483c29084d97d57fa5a4ecae2
 
 ```text
 目标为 豆包电脑版，小牛是「牛来·困困包 · 舞蹈版」。
+先按「牛来·困困包」或 niulai-dozy- 前缀查重，检查目标客户端的宠物列表。同一角色已有任一版本时，说明版本和兼容性，跳过新增。
 请给已安装的 pengchujin/doubao-desktop-pet（DoubaoPet）添加小牛。macOS 放到 ~/Library/Application Support/DoubaoPet/pets/，Windows 放到 %APPDATA%\DoubaoPet\pets\。确认 pet.json 的 rows 为 11，单格 192 × 208，保留 frameCounts，再告诉我怎样在托盘选择形象。不要改动豆包应用。
 先确认已具备对应的 Pet 功能和使用授权。优先用所附原包，缺少时可用下方地址。核对 SHA-256 和目录名，检查包内校验清单。保留 LICENSE 和原署名。同名已存在时跳过。不要覆盖、删除、切换宠物、安装其他软件或运行包内脚本。无法操作本机时给我手动步骤。
 目录  niulai-dozy-dance-v2
@@ -155,6 +163,7 @@ SHA-256  9595ff7736a4e37d4d242d035119f66f49a4c1e483c29084d97d57fa5a4ecae2
 
 ```text
 目标为 Agent Pets，小牛是「牛来·困困包 · 舞蹈版」。
+先按「牛来·困困包」或 niulai-dozy- 前缀查重，检查目标宠物列表及 CODEX_HOME 下的 pets 和 avatars 两个目录。同一角色已有任一版本时，说明版本和兼容性，跳过新增。
 请给已安装的 ifBars/agent-pets 添加 8 列 9 行的兼容版小牛。确认图集 1536 × 1872，使用 ~/.codex/pets/ 下的独立目录。先检查是否已经有同款 v2，有就先停下提示可能重复。请说明如何在 Agent Pets 选择它，不调整 Cursor、OpenCode、Gemini CLI 或其他客户端的连接设置。
 先确认已具备对应的 Pet 功能和使用授权。优先用所附原包，缺少时可用下方地址。核对 SHA-256 和目录名，检查包内校验清单。保留 LICENSE 和原署名。同名已存在时跳过。不要覆盖、删除、切换宠物、安装其他软件或运行包内脚本。无法操作本机时给我手动步骤。
 目录  niulai-dozy-dance-v1

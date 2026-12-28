@@ -49,7 +49,9 @@
 | Cursor、Gemini CLI、OpenCode 等 | 需要已接入的 [Agent Pets](https://github.com/ifBars/agent-pets)，遵循其 [9 行格式](https://github.com/ifBars/agent-pets/blob/main/PET_CREATION.md) | [9 行 ZIP](downloads/niulai-bw-cool-dance-v1.zip?raw=true) | [导入](docs/install/niulai-bw-cool-dance-v2.md#agents) |
 
 > [!NOTE]
-> **本机安装和账号导入分两步。** 只想在这台电脑上用，选本地 ZIP 即可。想在账号的私人宠物库里找到小牛，选 ChatGPT Work，先查重再导入。网页版有单独的上传入口。可用功能取决于账号、工作区和客户端版本。
+> **同一只牛先选一版。** 日常版和舞蹈版共用造型，9 行和 11 行是同一套动作的两种格式。先在宠物列表里找角色名，留意带「终端」后缀的条目。已有同款时直接复用，避免本机安装后又在私人库创建一份。
+>
+> 本机安装用 ZIP，账号私人库导入选 ChatGPT Work，网页版有单独的上传入口。可用功能取决于账号、工作区和客户端版本。
 >
 > 社区条目需要表中的第三方桌宠工具。普通聊天窗口粘贴提示词无法启用悬浮桌宠。第三方兼容性按公开的导入格式和读取逻辑核对，实际事件和动画由宿主决定。
 >
@@ -62,6 +64,7 @@
 
 ```text
 目标为 Codex，小牛是「牛来·爱心鼻 · 舞蹈版」。
+先按「牛来·爱心鼻」或 niulai-bw-cool- 前缀查重，检查目标宠物列表及 CODEX_HOME 下的 pets 和 avatars 两个目录。同一角色已有任一版本时，说明版本和兼容性，跳过新增。
 请给 Codex 桌面端安装这只本地宠物。将小牛目录放入 CODEX_HOME 下的 pets，未设置时用用户主目录的 .codex/pets。核对 pet.json 和 1536 × 2288 的 spritesheet.webp，告诉我如何在设置里找到它。只安装到本机，不导入账号或分享。
 先确认已具备对应的 Pet 功能和使用授权。优先用所附原包，缺少时可用下方地址。核对 SHA-256 和目录名，检查包内校验清单。保留 LICENSE 和原署名。同名已存在时跳过。不要覆盖、删除、切换宠物、安装其他软件或运行包内脚本。无法操作本机时给我手动步骤。
 目录  niulai-bw-cool-dance-v2
@@ -96,8 +99,8 @@ SHA-256  029f9189ba35e67d7309d51a735bded9cc9c5b8f833fa40bd5f4dae058e2a56a
 
 ### 桌面端 · 11 行
 
-1. 下载单只或合集并解压。想让同一张脸只出现一次，每只选一个版本即可。
-2. 将所选的 `niulai-…-v2` 文件夹放入宠物目录。打开每个文件夹应直接看到 `pet.json` 和 `spritesheet.webp`。已有同名文件夹请先备份。
+1. 在 **设置 → 宠物** 里按角色名查找。再检查 `CODEX_HOME` 下的 `pets` 和旧目录 `avatars`。两个目录里的小牛可能出现在同一列表。
+2. 只解压缺少的角色，将选好的 `niulai-…-v2` 文件夹放入宠物目录。打开每个文件夹应直接看到 `pet.json` 和 `spritesheet.webp`。
 3. 重启 Codex，在 **设置 → 宠物** 中选择新角色，例如「牛来·爱心鼻 · 舞蹈版」。
 
 | 环境 | 宠物目录 |
@@ -109,20 +112,42 @@ SHA-256  029f9189ba35e67d7309d51a735bded9cc9c5b8f833fa40bd5f4dae058e2a56a
 <details>
 <summary>用命令行安装桌面版，或核对文件完整性</summary>
 
-在下载目录打开终端。以下示例安装舞蹈版爱心鼻并保留已有文件。
+先确认账号的宠物列表里还没有爱心鼻，再在下载目录打开终端。以下示例会检查两个本机目录，发现同款就跳过。
 
 **macOS / Linux**
 
 ```bash
-mkdir -p "${CODEX_HOME:-$HOME/.codex}/pets"
-unzip -n niulai-bw-cool-dance-v2.zip -d "${CODEX_HOME:-$HOME/.codex}/pets"
+codex_dir="${CODEX_HOME:-$HOME/.codex}"
+existing=$(
+  for folder in "$codex_dir/pets" "$codex_dir/avatars"; do
+    if [ -d "$folder" ]; then
+      find "$folder" -mindepth 1 -maxdepth 1 -name 'niulai-bw-cool-*' -print
+    fi
+  done
+)
+if [ -n "$existing" ]; then
+  printf '已找到爱心鼻，跳过安装\n%s\n' "$existing"
+else
+  mkdir -p "$codex_dir/pets" && unzip -n niulai-bw-cool-dance-v2.zip -d "$codex_dir/pets"
+fi
 ```
 
 **Windows PowerShell**
 
 ```powershell
 $codexDir = if ($env:CODEX_HOME) { $env:CODEX_HOME } else { Join-Path $HOME '.codex' }
-Expand-Archive .\niulai-bw-cool-dance-v2.zip -DestinationPath (Join-Path $codexDir 'pets')
+$existing = foreach ($folder in 'pets', 'avatars') {
+    $dir = Join-Path $codexDir $folder
+    if (Test-Path -LiteralPath $dir) {
+        Get-ChildItem -LiteralPath $dir -Filter 'niulai-bw-cool-*' -Force -ErrorAction Stop
+    }
+}
+if ($existing) {
+    Write-Output '已找到爱心鼻，跳过安装'
+    $existing.FullName
+} else {
+    Expand-Archive .\niulai-bw-cool-dance-v2.zip -DestinationPath (Join-Path $codexDir 'pets')
+}
 ```
 
 [下载校验表](downloads/SHA256SUMS)列出每个 ZIP 的 SHA-256。单包里也有一份 `SHA256SUMS`，可在解压后的角色目录执行 `shasum -a 256 -c SHA256SUMS`。
@@ -131,7 +156,7 @@ Expand-Archive .\niulai-bw-cool-dance-v2.zip -DestinationPath (Join-Path $codexD
 
 ### Codex CLI · 9 行
 
-1. 在上方下载表中选 **Codex CLI**，解压对应的 `-v1.zip`。把 `niulai-…-v1` 文件夹放进上表的宠物目录。已有同款 9 行包可以直接复用，保留桌面版的 `-v2` 目录。
+1. 先查宠物列表和本机的 `pets`、`avatars` 两个目录。已有同款 9 行包可直接复用。已有 11 行包时，先确认是否确实需要第二个条目。只用终端时，在上表选择 **Codex CLI**，将 `-v1.zip` 解压到 `pets`，无需再复制到 `avatars`。
 2. 使用 iTerm2 3.6 或更新版本，或支持 Kitty 图形协议、Sixel 的终端。请在 tmux 和 Zellij 之外启动 Codex。详见[终端要求](https://learn.chatgpt.com/docs/pets#choose-a-terminal-pet)。
 3. 输入 `/pets`，搜索 `niulai`，用方向键预览。按 Enter 选中，按 Esc 返回。9 行版保留 57 帧动作，实际触发由 CLI 决定。
 

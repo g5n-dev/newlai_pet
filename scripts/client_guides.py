@@ -14,6 +14,21 @@ FORMATS = {
 }
 
 
+def duplicate_check(item: dict, client_id: str) -> str:
+    """Use one character key across editions, grid sizes and legacy folders."""
+    role = item["sourceId"].removesuffix("-v2")
+    if client_id in {"codex", "cli", "desktop", "agents"}:
+        scope = "目标宠物列表及 CODEX_HOME 下的 pets 和 avatars 两个目录"
+    elif client_id == "work":
+        scope = "私人库的全部分页，包含名称带「终端」的条目"
+    else:
+        scope = "目标客户端的宠物列表"
+    return (
+        f"先按「牛来·{item['name']}」或 {role}- 前缀查重，检查{scope}。"
+        "同一角色已有任一版本时，说明版本和兼容性，跳过新增。"
+    )
+
+
 def client_guides(root: Path, catalog: list[dict]) -> tuple[str, dict[Path, bytes]]:
     clients = json.loads((root / "gallery/clients.json").read_bytes())
     if not clients or len({c["id"] for c in clients}) != len(clients):
@@ -47,7 +62,8 @@ def client_guides(root: Path, catalog: list[dict]) -> tuple[str, dict[Path, byte
                     else "只使用原文件，不重画或转码。若缺少附件或校验失败，请暂停并说明。保留 NiuLai / sadlywo 署名，遵循原许可。"
                 )
                 prompt = (
-                    f"目标为 {label}，小牛是「{title}」。\n{client['action']}\n"
+                    f"目标为 {label}，小牛是「{title}」。\n"
+                    f"{duplicate_check(item, client['id'])}\n{client['action']}\n"
                     f"{instructions}\n"
                     f"{'目录' if file == 'zip' else '文件'}  {target['id']}{'' if file == 'zip' else '.webp'}\n"
                     f"原件  {url}\nSHA-256  {sha}"
@@ -77,7 +93,7 @@ def client_guides(root: Path, catalog: list[dict]) -> tuple[str, dict[Path, byte
 | --- | --- | --- |
 {chr(10).join(rows)}
 
-9 行版保留 57 帧动作，11 行版另有中立姿势和十六向注视。日常版和舞蹈版的同名角色只需装一个。各宿主决定哪些动作会触发。
+**同一只牛先选一个版本。** 日常版和舞蹈版共用造型。9 行版保留 57 帧动作，11 行版另有中立姿势和十六向注视。安装前查看宠物列表，已有同款就复用。把兼容包放进 avatars 也可能让它出现在同一列表。
 
 {chr(10).join([b + chr(10) for b in blocks])}"""
             output[root / "docs/install" / (edition["id"] + ".md")] = doc.encode()

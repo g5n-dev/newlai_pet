@@ -140,7 +140,7 @@
         <p id="prompt-status" role="status"></p>
       </section>
     </div>
-    <p class="client-foot">标有「社区」的条目需要对应的第三方桌宠。下载和复制均在本地完成，只有点开文档才会访问外部网站。请遵守随包许可及署名要求。</p>
+    <p class="client-foot">每只牛先装一版，已有同款就复用。「社区」条目需要对应的第三方桌宠。下载与复制均在本地完成，请遵守随包许可及署名要求。</p>
   </dialog>
   <dialog id="stage" aria-labelledby="stage-title">
     <div class="dialog-head">
@@ -178,17 +178,17 @@
       <form method="dialog"><button class="circle" aria-label="关闭指南" autofocus><svg><use href="#close"/></svg></button></form>
     </div>
     <ol>
-      <li><strong>下载并解压 ZIP</strong><p>每只小牛都有独立的文件夹。下载合集后，也可以只选其中几只。</p></li>
+      <li><strong>先看宠物列表，再选一版下载</strong><p>同一只牛的日常版和舞蹈版共用造型。已有同款就直接选，下载合集也只需解压缺少的角色。</p></li>
       <li><strong>把小牛的文件夹放进宠物目录</strong>
         <dl>
           <dt>macOS / Linux</dt><dd><code>~/.codex/pets/</code></dd>
           <dt>Windows</dt><dd><code>%USERPROFILE%\.codex\pets\</code></dd>
         </dl>
-        <p>没有 pets 目录就新建一个。若设置了 CODEX_HOME，请用它下面的 pets 目录。每个小牛文件夹内应直接看到 pet.json 和 spritesheet.webp，已有同名文件夹请先备份。</p>
+        <p>若设置了 CODEX_HOME，请用它下面的 pets 目录。先检查 pets 和 avatars 中有无同款，避免同时装入 9 行和 11 行包。每个小牛文件夹内应直接看到 pet.json 和 spritesheet.webp。</p>
       </li>
       <li><strong>重启 Codex，打开设置里的「宠物」</strong><p>选中想用的小牛。网页能手动试动作，桌面上的动作由客户端触发。</p></li>
     </ol>
-    <p>日常版和舞蹈版有各自的文件夹，可以一起装。两版都有抖耳朵和歪头扑屏。悬停试试，或在图鉴中点「怎么触发」查看其他动作。</p>
+    <p>两版都有抖耳朵和歪头扑屏。可以在图鉴里切换对比，选好再装。点「怎么触发」查看其他动作。</p>
     <button id="guide-clients" type="button" aria-haspopup="dialog"><svg><use href="#copy"/></svg>Codex CLI、ChatGPT 等下载与提示词</button>
   </dialog>
 </body>

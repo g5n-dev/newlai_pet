@@ -311,6 +311,14 @@ class GalleryTest(unittest.TestCase):
         for c in clients:
             self.assertEqual(set(c["prompts"]), set(ALL_IDS))
             for key, prompt in c["prompts"].items():
+                role = key.rsplit("-", 2)[0]
+                self.assertIn(f"{role}- 前缀查重", prompt)
+                self.assertIn("跳过新增", prompt)
+                if c["id"] in {"codex", "cli", "desktop", "agents"}:
+                    self.assertIn("pets 和 avatars", prompt)
+                if c["id"] == "work":
+                    self.assertIn("私人库的全部分页", prompt)
+                    self.assertIn("终端", prompt)
                 if c["id"] == "cli":
                     self.assertIn("/pets", prompt)
                     self.assertIn("1536 × 1872", prompt)

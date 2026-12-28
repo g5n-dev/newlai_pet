@@ -6,7 +6,7 @@
     "host": "桌面端 · 本地宠物",
     "format": "zip",
     "docs": "https://learn.chatgpt.com/docs/pets",
-    "guide": "将 11 行包解压到本机的宠物目录，默认是 ~/.codex/pets/。打开设置里的宠物列表并刷新。要导入账号私人库，另选 ChatGPT Work。",
+    "guide": "先在设置里找这只牛。没有同款时，将 11 行包解压到本机宠物目录，默认是 ~/.codex/pets/。刷新后查看，避免再导入一份。",
     "action": "请给 Codex 桌面端安装这只本地宠物。将小牛目录放入 CODEX_HOME 下的 pets，未设置时用用户主目录的 .codex/pets。核对 pet.json 和 1536 × 2288 的 spritesheet.webp，告诉我如何在设置里找到它。只安装到本机，不导入账号或分享。"
   },
   {
@@ -16,8 +16,8 @@
     "host": "终端 · /pets",
     "format": "v1-zip",
     "docs": "https://learn.chatgpt.com/docs/pets#choose-a-terminal-pet",
-    "guide": "把 9 行包解压到 ~/.codex/pets/ 或自定义 CODEX_HOME 下的 pets。在支持图形的终端输入 /pets，搜索 niulai。使用 iTerm2 3.6+、Kitty 或 Sixel，避开 tmux 和 Zellij。",
-    "action": "请为 Codex CLI 安装这只 9 行小牛。核对 pet.json 和 1536 × 1872 的 spritesheet.webp。检查 CODEX_HOME（默认 ~/.codex）下的 pets 和 avatars 有无同款 9 行包，已有就复用。否则把完整目录放入 pets，保留已有的 11 行桌面版。请说明如何在支持图形的终端用 /pets 搜索 niulai。若无法验证预览，请明确说明。"
+    "guide": "先用 /pets 搜索 niulai，再检查桌面宠物列表。没有同款时才把 9 行包解压到 ~/.codex/pets/。放进 avatars 的副本也可能出现在桌面列表。终端需支持图形。",
+    "action": "请为 Codex CLI 安装 9 行版。核对 pet.json 和 1536 × 1872 的 spritesheet.webp。仅在没有同款时将完整目录放入 CODEX_HOME（默认 ~/.codex）下的 pets。不要在 avatars 另装一份。请说明如何在支持图形的终端用 /pets 搜索 niulai。若无法验证预览，请明确说明。"
   },
   {
     "id": "desktop",
@@ -26,7 +26,7 @@
     "host": "macOS · Windows",
     "format": "zip",
     "docs": "https://learn.chatgpt.com/docs/pets?surface=app",
-    "guide": "在支持本地 hatch-pet 的桌面端打开「设置 → Pets → 创建宠物」。将提示词交给新会话，安装后刷新列表。已有同款可直接选。",
+    "guide": "先在「设置 → Pets」中查找已有的角色。没有同款且支持本地 hatch-pet 时，点「创建宠物」，把提示词交给新会话，安装后刷新列表。",
     "action": "我想在 ChatGPT 桌面端的本地 Pets 列表里使用这只小牛。先核对当前 hatch-pet 的安装目录，在确认兼容时只将现成的小牛文件夹放进该目录。不要重画、另建云端宠物或发布。完成后提醒我在「设置 → Pets」刷新并选择，用 /pet 唤出。"
   },
   {
@@ -46,7 +46,7 @@
     "host": "需有 Pets 工具",
     "format": "atlas",
     "docs": "https://github.com/g5n-dev/newlai_pet/blob/main/docs/work-pets.json",
-    "guide": "用带 Pets 工具的 Work 会话导入账号私人宠物库。附上 11 行 WebP 原文件和提示词，先看动作预览，再确认创建。本地安装与账号导入分开完成。",
+    "guide": "在带 Pets 工具的 Work 会话里先查私人库，留意同一角色的「终端」版。没有同款时，附上 11 行 WebP 原文件和提示词，预览后再确认创建。",
     "action": "请用 ChatGPT Work 的 Pets 工具校验并预览我附上的小牛 v2 原始图集。使用现有 1536 × 2288 透明 WebP，保留九组动作、中立帧和十六向注视。先查有无同款，展示抖耳、等待和扑屏。等我确认后再创建，不要替换、激活或分享。没有 Pets 工具时请说明。"
   },
   {
