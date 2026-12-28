@@ -122,9 +122,13 @@ Click a client name for instructions and a prompt you can copy. Keep the extract
         if not english:
             client["prompts"][name] = prompt
         rows.append(f"| [{text['name']}](#{key}) | {host} | [{kind}]({download}) |")
+        # GitHub also creates a heading ID. Keep it distinct from the stable link above it.
+        heading = text["name"]
+        if heading.lower() == key:
+            heading += " " + text["host"]
         blocks.append(f"""<a id="{key}"></a>
 
-## {text["name"]}
+## {heading}
 
 {text["guide"]}
 

@@ -20,7 +20,7 @@
 
 <a id="codex"></a>
 
-## Codex
+## Codex 桌面端
 
 先在「设置 → 宠物」里找这只小牛。如果还没安装，把 11 行版的文件夹解压到 ~/.codex/pets/。设置过 CODEX_HOME 时，请用它下面的 pets 目录。重启 Codex 后选择小牛。
 

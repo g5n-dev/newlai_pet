@@ -346,6 +346,7 @@ class GalleryTest(unittest.TestCase):
                 doc = (ROOT / "docs/install" / f"{key}.md").read_text(encoding="utf-8")
                 self.assertIn(prompt, doc)
                 self.assertIn(f'<a id="{c["id"]}"></a>', doc)
+                self.assertNotIn(f'\n## {c["id"]}\n', doc.lower())
                 self.assertIn(c["name"], prompt)
                 self.assertNotRegex(prompt, r"(/Users/|\.pet-runs/|blob:|file:///)")
                 target = key.replace("-v2", "-v1") if c["legacy"] else key
