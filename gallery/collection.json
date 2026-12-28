@@ -74,7 +74,7 @@
   {
     "id": "niulai-highland-daily-v2",
     "name": "高地卷",
-    "line": "甩开长刘海，偷偷瞄你一眼。",
+    "line": "拨开厚厚的刘海，朝你挥挥手。",
     "lines": {
       "idle": "眼前一黑。哦，是我的刘海。",
       "running-right": "风一吹，路看清了。",
@@ -88,8 +88,8 @@
       "look": "看见了，这次真看见了。"
     },
     "accent": "chestnut",
-    "action": "idle",
-    "signatureName": "甩刘海",
+    "action": "waving",
+    "signatureName": "拨刘海打招呼",
     "new": true,
     "danceId": "niulai-highland-dance-v2",
     "sourceId": "niulai-highland-v2"
