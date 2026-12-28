@@ -56,6 +56,7 @@ class GalleryTest(unittest.TestCase):
         homepage = (ROOT / "README.md").read_text(encoding="utf-8")
         for pet_id in ALL_IDS:
             self.assertIn(f"downloads/{pet_id}.zip?raw=true", homepage)
+            self.assertIn(f"docs/install/{pet_id}.md", homepage)
         for folder in [
             ROOT,
             ROOT / "pet-projects",
@@ -150,15 +151,31 @@ class GalleryTest(unittest.TestCase):
                     )
                     self.assertEqual(manifest["spriteVersionNumber"], 2)
                     self.assertEqual(manifest["spritesheetPath"], "spritesheet.webp")
+                    self.assertEqual(
+                        data["pet.json"], (source(pet_id) / "pet.json").read_bytes()
+                    )
+                    self.assertEqual(manifest["name"], manifest["displayName"])
+                    self.assertEqual(manifest["rows"], 11)
+                    self.assertEqual(manifest["columns"], 8)
+                    self.assertEqual(
+                        manifest["frameCounts"], [6, 8, 8, 4, 5, 8, 6, 6, 6]
+                    )
+                    self.assertEqual(
+                        manifest["frame"],
+                        dict(width=192, height=208, rows=11, columns=8),
+                    )
                     self.assertIn("sadlywo", data["SOURCE_ATTRIBUTION.md"].decode())
             self.assertCountEqual(expected, complete.namelist())
 
     def test_offline_data_matches_real_packages(self):
         packs = js_data("pack-data.js")
+        legacy = js_data("compat-data.js")
         catalog = js_data("catalog.js")
         versions = [v for p in catalog for v in (p, p["dance"])]
         self.assertEqual(list(packs), [v["id"] for v in versions])
-        for pet in versions:
+        self.assertEqual(list(legacy), [v["compat"]["id"] for v in versions])
+        packs.update(legacy)
+        for pet in versions + [v["compat"] for v in versions]:
             data = base64.b64decode(packs[pet["id"]], validate=True)
             self.assertEqual(len(data), pet["bytes"])
             self.assertEqual(
@@ -179,6 +196,7 @@ class GalleryTest(unittest.TestCase):
             manifest[name] = digest
         expected = (
             {p + ".zip" for p in ALL_IDS}
+            | {p.removesuffix("-v2") + "-v1.zip" for p in ALL_IDS}
             | {v[-1] for v in VARIANTS}
             | {"niulai-gallery.zip"}
         )
@@ -194,6 +212,123 @@ class GalleryTest(unittest.TestCase):
             self.assertNotIn(b"stageArchive", page)
             for pet_id in ALL_IDS:
                 self.assertIn(pet_id.encode(), page)
+            self.assertIn(b"const legacyPacks =", page)
+            self.assertIn(b"const petClients =", page)
+
+    def test_compat_packs_and_pets_validation(self):
+        results = json.loads((ROOT / "docs/work-pets.json").read_bytes())
+        self.assertEqual(len(results), 28)
+        for item in js_data("catalog.js"):
+            for edition in (item, item["dance"]):
+                for version, data in [(1, edition["compat"]), (2, edition)]:
+                    name = data["id"]
+                    report = results[name]
+                    sheet = (ROOT / data["atlas"]).read_bytes()
+                    blob = (ROOT / data["zip"]).read_bytes()
+                    self.assertEqual(report["sha256"], builder.digest(sheet))
+                    self.assertEqual(report["file_size_bytes"], len(sheet))
+                    self.assertEqual(report["sprite_version"], version)
+                    self.assertEqual(report["width"], 1536)
+                    self.assertEqual(report["height"], 1872 if version == 1 else 2288)
+                    self.assertEqual(
+                        report["frames_per_row"],
+                        list(builder.ANIMATION_FRAMES)
+                        + ([8, 8] if version == 2 else []),
+                    )
+                    self.assertTrue(report["valid"])
+                    self.assertEqual(report["errors"], [])
+                    self.assertEqual(data["atlasSha256"], builder.digest(sheet))
+                    self.assertEqual(data["zipSha256"], builder.digest(blob))
+                    self.assertEqual(data["bytes"], len(blob))
+                    self.assertEqual(
+                        sheet, blob[data["start"] : data["start"] + data["length"]]
+                    )
+                    with zipfile.ZipFile(ROOT / data["zip"]) as z:
+                        self.assertIsNone(z.testzip())
+                        self.assertCountEqual(
+                            z.namelist(), [f"{name}/{k}" for k in FILES]
+                        )
+                        files = {k: z.read(f"{name}/{k}") for k in FILES}
+                        sums = files.pop("SHA256SUMS")
+                        self.assertEqual(builder.checksums(files), sums)
+                        self.assertEqual(files["spritesheet.webp"], sheet)
+                        for k in ["LICENSE", "SOURCE_ATTRIBUTION.md"]:
+                            self.assertEqual(
+                                files[k], (source(edition["id"]) / k).read_bytes()
+                            )
+                        manifest = json.loads(files["pet.json"])
+                        self.assertEqual(manifest["id"], name)
+                        self.assertEqual(manifest["spriteVersionNumber"], version)
+                        self.assertEqual(
+                            manifest["frame"]["rows"], 9 if version == 1 else 11
+                        )
+
+    @unittest.skipIf(Image is None, "像素检查需要 Pillow")
+    def test_all_798_v1_animation_cells_are_unchanged(self):
+        for item in js_data("catalog.js"):
+            for data in (item, item["dance"]):
+                with (
+                    Image.open(ROOT / data["atlas"]) as original,
+                    Image.open(ROOT / data["compat"]["atlas"]) as compat,
+                ):
+                    self.assertEqual(compat.size, (1536, 1872))
+                    self.assertEqual(compat.mode, "RGBA")
+                    self.assertFalse(compat.is_animated)
+                    for row, count in enumerate(builder.ANIMATION_FRAMES):
+                        for col in range(8):
+                            box = (
+                                192 * col,
+                                208 * row,
+                                192 * (col + 1),
+                                208 * (row + 1),
+                            )
+                            cell = compat.crop(box)
+                            if col < count:
+                                self.assertEqual(
+                                    cell.tobytes(), original.crop(box).tobytes()
+                                )
+                            else:
+                                self.assertIsNone(cell.getbbox())
+
+    def test_copyable_client_guides(self):
+        clients = js_data("clients.js")
+        homepage = (ROOT / "README.md").read_text(encoding="utf-8")
+        self.assertIn(clients[0]["prompts"]["niulai-bw-cool-dance-v2"], homepage)
+        self.assertEqual(
+            {c["id"]: c["format"] for c in clients},
+            {
+                "desktop": "zip",
+                "codex": "zip",
+                "web": "v1-atlas",
+                "work": "atlas",
+                "deepseek": "zip",
+                "claude": "zip",
+                "doubao": "zip",
+                "agents": "v1-zip",
+            },
+        )
+        for c in clients:
+            self.assertEqual(set(c["prompts"]), set(ALL_IDS))
+            for key, prompt in c["prompts"].items():
+                doc = (ROOT / "docs/install" / f"{key}.md").read_text(encoding="utf-8")
+                self.assertIn(prompt, doc)
+                self.assertIn(f'<a id="{c["id"]}"></a>', doc)
+                self.assertIn(c["name"], prompt)
+                self.assertNotRegex(prompt, r"(/Users/|\.pet-runs/|blob:|file:///)")
+                target = key.replace("-v2", "-v1") if c["legacy"] else key
+                path = f"downloads/{target}.zip"
+                if c["file"] == "atlas":
+                    path = (
+                        f"gallery/v1/{target}.webp"
+                        if c["legacy"]
+                        else f"pets/{target}/spritesheet.webp"
+                    )
+                self.assertIn(
+                    f"https://raw.githubusercontent.com/g5n-dev/newlai_pet/main/{path}",
+                    prompt,
+                )
+                self.assertIn(builder.digest((ROOT / path).read_bytes()), prompt)
+                self.assertIn(f"../../{path}?raw=true", doc)
 
     def test_rejected_manifests_and_changes(self):
         with tempfile.TemporaryDirectory() as temp:

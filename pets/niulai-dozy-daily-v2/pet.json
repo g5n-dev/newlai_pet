@@ -3,5 +3,25 @@
   "displayName": "牛来·困困包 · 日常版",
   "description": "站着也能睡着的蜂蜜色小牛。头一点，耳朵一垂，忽然又睁眼装清醒。发呆时抖耳朵，悬停时迎面扑来，歪一下头再落地。",
   "spriteVersionNumber": 2,
-  "spritesheetPath": "spritesheet.webp"
+  "spritesheetPath": "spritesheet.webp",
+  "name": "牛来·困困包 · 日常版",
+  "columns": 8,
+  "rows": 11,
+  "frame": {
+    "width": 192,
+    "height": 208,
+    "columns": 8,
+    "rows": 11
+  },
+  "frameCounts": [
+    6,
+    8,
+    8,
+    4,
+    5,
+    8,
+    6,
+    6,
+    6
+  ]
 }

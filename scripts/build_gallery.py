@@ -12,6 +12,11 @@ import re
 import zipfile
 from pathlib import Path
 
+if __package__:
+    from .client_guides import client_guides
+else:
+    from client_guides import client_guides
+
 ROOT = Path(__file__).resolve().parents[1]
 PACKAGE_FILES = ("pet.json", "spritesheet.webp", "LICENSE", "SOURCE_ATTRIBUTION.md")
 ACTIONS = (
@@ -27,6 +32,21 @@ ACTIONS = (
     "look",
 )
 SLUG = re.compile(r"[a-z0-9][a-z0-9-]{0,62}")
+ANIMATION_FRAMES = (6, 8, 8, 4, 5, 8, 6, 6, 6)
+
+
+def client_manifest(pet: dict) -> dict:
+    """Keep the Codex fields and describe the grid to third-party readers."""
+    rows = 11 if pet.get("spriteVersionNumber") == 2 else 9
+    return {
+        **pet,
+        "name": pet["displayName"],
+        # DoubaoPet defaults to 9 rows when only the Codex version is present.
+        "columns": 8,
+        "rows": rows,
+        "frame": {"width": 192, "height": 208, "columns": 8, "rows": rows},
+        "frameCounts": list(ANIMATION_FRAMES),
+    }
 
 
 def digest(data: bytes) -> str:
@@ -39,7 +59,7 @@ def checksums(files: dict[str, bytes]) -> bytes:
     ).encode()
 
 
-def archive(files: dict[str, bytes]) -> bytes:
+def archive(files: dict[str, bytes], *, compress=False) -> bytes:
     out = io.BytesIO()
     with zipfile.ZipFile(out, "w") as zf:
         for name, data in sorted(files.items()):
@@ -47,7 +67,8 @@ def archive(files: dict[str, bytes]) -> bytes:
             entry = zipfile.ZipInfo(name, (2026, 1, 1, 0, 0, 0))
             entry.create_system = 3
             entry.external_attr = 0o100644 << 16
-            zf.writestr(entry, data, compress_type=zipfile.ZIP_STORED)
+            method = zipfile.ZIP_DEFLATED if compress else zipfile.ZIP_STORED
+            zf.writestr(entry, data, compress_type=method)
     return out.getvalue()
 
 
@@ -97,6 +118,12 @@ def package_files(source: Path, pet_id: str) -> dict[str, bytes]:
 重启 Codex，在设置的宠物列表中选择「{pet["displayName"]}」。如果已存在同名目录，先备份再替换。
 这个包包含九组动作和十六向注视。小牛待机时会抖耳朵。把鼠标悬停在桌宠上，试试歪头扑屏。实际触发方式由客户端决定。
 
+## 其他 Pet 系统
+
+- ChatGPT 桌面端开启 Work Pets 后，附上本目录里的原始 `spritesheet.webp` 文件，请 Pets 校验 v2 图集，再预览动作。请勿将图片转为截图。
+- 已启用 dsh-pet 的 DeepSeek Harness 可按插件说明导入此目录。Claude Code 的 claude-pet 和豆包电脑版的 DoubaoPet 使用各自的宠物目录。这些均为社区项目。
+- 完整说明和逐只安装提示词见 https://github.com/g5n-dev/newlai_pet#客户端与提示词 。请先确认目标客户端支持该格式且你有相应使用授权。
+
 仅供个人、非商业 Codex 宠物使用。请保留并遵循随包的 LICENSE 和 SOURCE_ATTRIBUTION.md。
 """.encode()
     files["SHA256SUMS"] = checksums(files)
@@ -107,7 +134,9 @@ def encoded(data: bytes) -> str:
     return base64.b64encode(data).decode("ascii")
 
 
-def portable_page(root: Path, catalog: str, packs: str) -> bytes:
+def portable_page(
+    root: Path, catalog: str, packs: str, clients: str, compat: str
+) -> bytes:
     """Inline the download data once, sharing its WebP bodies with the preview."""
     gallery = root / "gallery"
     page = (root / "index.html").read_text(encoding="utf-8")
@@ -138,7 +167,9 @@ def portable_page(root: Path, catalog: str, packs: str) -> bytes:
     page = page.replace('href="downloads/niulai-all.zip"', 'href="#"')
     scripts = [
         catalog,
+        clients,
         packs,
+        compat,
         (gallery / "pack.js").read_text(encoding="utf-8"),
         "mountPortableGallery();",
         (gallery / "app.js").read_text(encoding="utf-8"),
@@ -152,6 +183,56 @@ def portable_page(root: Path, catalog: str, packs: str) -> bytes:
 def build(root: Path = ROOT, *, portable: bool = False) -> dict[Path, bytes]:
     entries = json.loads((root / "gallery/collection.json").read_text(encoding="utf-8"))
     downloads, combined, dances, catalog, packs = {}, {}, {}, [], {}
+    v1_packs = {}
+
+    def add_compat(manifest: dict, original: dict, atlas_sha: str):
+        pet_id = manifest["id"]
+        legacy_id = pet_id.removesuffix("-v2") + "-v1"
+        location = f"gallery/v1/{legacy_id}.webp"
+        sprite = (root / location).read_bytes()
+        sources = json.loads((root / "gallery/v1/sources.json").read_bytes())
+        if sources.get(pet_id) != {"v2": atlas_sha, "v1": digest(sprite)}:
+            raise ValueError(f"{pet_id} 需要重新导出 9 行图集")
+        legacy = client_manifest(
+            {
+                **manifest,
+                "id": legacy_id,
+                "displayName": manifest["displayName"] + " · 9 行",
+                "spriteVersionNumber": 1,
+            }
+        )
+        files = {
+            name: original[f"{pet_id}/{name}"]
+            for name in ("LICENSE", "SOURCE_ATTRIBUTION.md")
+        }
+        files["pet.json"] = (
+            json.dumps(legacy, ensure_ascii=False, indent=2) + "\n"
+        ).encode()
+        files["spritesheet.webp"] = sprite
+        files["README.md"] = f"""# {legacy["displayName"]}
+
+这是 1536 × 1872 的 8 列 9 行透明图集，含 57 帧动作。此版没有十六向注视。
+
+- 在 ChatGPT 网页版的「设置 → 个性化 → 宠物」中上传本目录的 spritesheet.webp 原文件。
+- 已配置 Agent Pets 的用户可把本目录放到 ~/.codex/pets/，再在 Agent Pets 中选择 {legacy_id}。已有同款时请先检查，避免同时安装 9 行和 11 行版本。
+
+请保留原署名并遵守 LICENSE 和 SOURCE_ATTRIBUTION.md。格式兼容不改变授权范围。
+""".encode()
+        files["SHA256SUMS"] = checksums(files)
+        payload = archive({f"{legacy_id}/{name}": data for name, data in files.items()})
+        name = f"{legacy_id}.zip"
+        downloads[name] = payload
+        v1_packs[legacy_id] = encoded(payload)
+        return {
+            "id": legacy_id,
+            "atlas": location,
+            "atlasSha256": digest(sprite),
+            "zip": f"downloads/{name}",
+            "zipSha256": digest(payload),
+            "bytes": len(payload),
+            "start": payload.index(sprite),
+            "length": len(sprite),
+        }
 
     def add_edition(pet_id: str, target: dict[str, bytes]) -> dict:
         name = f"{pet_id}.zip"
@@ -163,6 +244,9 @@ def build(root: Path = ROOT, *, portable: bool = False) -> dict[Path, bytes]:
             raise ValueError(f"无效或重复的目录项 {pet_id}")
         source = root if pet_id == "niulai-plush-v2" else root / "pets" / pet_id
         files = package_files(source, pet_id)
+        manifest = json.loads(files[f"{pet_id}/pet.json"])
+        if manifest != client_manifest(manifest):
+            raise ValueError(f"{pet_id} 缺少客户端需要的名称、帧数或网格尺寸")
         target.update(files)
         payload = archive(files)
         downloads[name] = payload
@@ -170,11 +254,15 @@ def build(root: Path = ROOT, *, portable: bool = False) -> dict[Path, bytes]:
         sprite = files[f"{pet_id}/spritesheet.webp"]
         return {
             "id": pet_id,
+            "title": manifest["displayName"],
             "atlas": (source / "spritesheet.webp").relative_to(root).as_posix(),
+            "atlasSha256": digest(sprite),
             "zip": f"downloads/{name}",
+            "zipSha256": digest(payload),
             "bytes": len(payload),
             "start": payload.index(sprite),
             "length": len(sprite),
+            "compat": add_compat(manifest, files, digest(sprite)),
         }
 
     for entry in entries:
@@ -224,10 +312,17 @@ def build(root: Path = ROOT, *, portable: bool = False) -> dict[Path, bytes]:
     data = "// Auto-generated by scripts/build_gallery.py for file:// downloads.\n"
     data += "const localPacks = " + json.dumps(packs, indent=2) + ";\n"
     result[root / "gallery/pack-data.js"] = data.encode()
+    compat = "const legacyPacks = " + json.dumps(v1_packs, indent=2) + ";\n"
+    result[root / "gallery/compat-data.js"] = compat.encode()
+    clients, guides = client_guides(root, catalog)
+    result[root / "gallery/clients.js"] = clients.encode()
+    result.update(guides)
     # GitHub serves raw HTML as text. Bundle the single-file page so that the
     # extracted page works offline, with byte-identical install packs.
-    page = portable_page(root, js, data)
-    downloads["niulai-gallery.zip"] = archive({"niulai-gallery.html": page})
+    page = portable_page(root, js, data, clients, compat)
+    downloads["niulai-gallery.zip"] = archive(
+        {"niulai-gallery.html": page}, compress=True
+    )
     downloads["SHA256SUMS"] = checksums(downloads)
     result.update(
         {root / "downloads" / name: payload for name, payload in downloads.items()}
@@ -262,7 +357,7 @@ def main() -> None:
         raise SystemExit("请重新构建 " + ", ".join(stale))
     count = sum(path.name.endswith("-v2.zip") for path in outputs)
     print(
-        f"已校验 {count} 个独立安装包、合集及下载目录"
+        f"已校验 {count} 个 v2 安装包及其 9 行兼容包、合集、提示词、下载目录"
         + ("和离线版。" if args.portable else "。")
     )
 

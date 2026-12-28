@@ -105,6 +105,71 @@ async function verifyBatch(page, selections, dance) {
   await page.keyboard.press("Escape");
 }
 
+async function checkClients(page) {
+  // Test both clipboard outcomes without changing the user's system clipboard.
+  await page.evaluate(() => Object.defineProperty(navigator, "clipboard", {
+    configurable: true,
+    value: {writeText: async text => { window.copiedText = text; }},
+  }));
+  await page.click("#clients-open");
+  assert.equal(await page.inputValue("#client-pet"), "2");
+  assert.equal(await page.inputValue("#client-edition"), "daily");
+  const types = {codex:"zip", desktop:"zip", web:"v1-atlas", work:"atlas",
+    deepseek:"zip", claude:"zip", doubao:"zip", agents:"v1-zip"};
+  assert.equal(await page.locator("#client-list tr").count(), Object.keys(types).length);
+  for (const [mode, index] of [["dance", 2], ["daily", 1]]) {
+    await page.selectOption("#client-edition", mode);
+    await page.selectOption("#client-pet", String(index));
+    const pet = pets[index];
+    const id = mode === "dance" ? pet.danceId : pet.id;
+    assert.equal(await page.getAttribute("#current", "download"), id + ".zip");
+    const doc = fs.readFileSync(path.join(root, "docs/install", id + ".md"), "utf8");
+    for (const [client, type] of Object.entries(types)) {
+      const row = page.locator('[data-client="' + client + '"]');
+      const name = type.startsWith("v1") ? id.replace(/-v2$/, "-v1") : id;
+      const zip = type.endsWith("zip");
+      const filename = name + (zip ? ".zip" : ".webp");
+      const target = zip ? "downloads/" + filename :
+        type === "atlas" ? "pets/" + id + "/spritesheet.webp" : "gallery/v1/" + filename;
+      const sha = createHash("sha256").update(fs.readFileSync(path.join(root, target))).digest("hex");
+      await row.locator(".client-copy").click();
+      await row.getByText("已复制", {exact: true}).waitFor();
+      const text = await page.inputValue("#install-prompt");
+      assert.equal(await page.evaluate(() => window.copiedText), text);
+      assert.equal(await page.textContent("#client-name"), await row.locator("strong").textContent());
+      assert.ok(text.includes(pet.name) && text.includes(sha) && text.includes("/main/" + target));
+      assert.ok(doc.includes(text));
+      const link = row.locator(".client-file");
+      assert.equal(await link.getAttribute("download"), filename);
+      await page.waitForTimeout(130);
+      const [download] = await Promise.all([page.waitForEvent("download"), link.click()]);
+      assert.equal(download.suggestedFilename(), filename);
+      assert.equal(await download.failure(), null);
+      assert.equal(createHash("sha256").update(fs.readFileSync(await download.path())).digest("hex"), sha);
+      await download.delete();
+    }
+  }
+  await page.locator('[data-client="web"] .client-pick').click();
+  await page.click("#prompt-copy");
+  assert.equal(await page.evaluate(() => window.copiedText), await page.inputValue("#install-prompt"));
+  await page.evaluate(() => {
+    navigator.clipboard.writeText = async () => { throw new Error("no permission"); };
+    document.execCommand = () => false;
+  });
+  await page.locator('[data-client="claude"] .client-copy').click();
+  assert.match(await page.textContent("#prompt-status"), /Ctrl\+C/);
+  assert.ok(await page.$eval("#install-prompt", el => document.activeElement === el &&
+    el.selectionStart === 0 && el.selectionEnd === el.value.length));
+  await page.keyboard.press("Escape");
+  await page.click("#guide-open");
+  await page.click("#guide-clients");
+  assert.ok(await page.locator("#clients").isVisible());
+  assert.ok(await page.locator("#guide").isHidden());
+  assert.equal(await page.inputValue("#client-pet"), "1");
+  assert.equal(await page.textContent("#prompt-status"), "");
+  await page.keyboard.press("Escape");
+}
+
 async function checkDance(page, selections) {
   await page.click("#dance-mode");
   assert.equal(await page.getAttribute("#dance-mode", "aria-pressed"), "true");
@@ -166,13 +231,14 @@ async function gallery(browser, url, singleFile = false) {
   page.on("requestfailed", req => {
     // Chromium aborts file:// navigation when handing a ZIP to the download
     // manager. verifyDownload separately checks completion and exact bytes.
-    if (req.url().endsWith(".zip") && req.failure().errorText === "net::ERR_ABORTED") return;
+    if (/\.(zip|webp)$/.test(req.url()) && req.failure().errorText === "net::ERR_ABORTED") return;
     problems.push(req.url().slice(0, 120) + " " + req.failure().errorText);
   });
   page.on("request", req => {
     if (singleFile && req.url() !== url && !/^(data|blob):/.test(req.url())) problems.push(req.url().slice(0, 120));
   });
   try {
+    if (singleFile) await page.context().setOffline(true);
     await page.goto(url);
     await page.locator("#picker").waitFor();
     assert.equal(await page.locator(".choose").count(), pets.length);
@@ -267,6 +333,7 @@ async function gallery(browser, url, singleFile = false) {
     }
     await verifyBatch(page, selections, false);
     await checkDance(page, selections);
+    await checkClients(page);
     for (const width of [320, 375, 390, 510, 768, 791, 1000, 1024, 1440]) {
       await page.setViewportSize({width, height: 780});
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "viewport " + width);
@@ -280,10 +347,15 @@ async function gallery(browser, url, singleFile = false) {
       await page.click("#batch-open");
       assert.ok(await page.$eval("#batch", d => d.scrollWidth <= d.clientWidth));
       await page.keyboard.press("Escape");
+      await page.click("#clients-footer");
+      assert.ok(await page.$eval("#clients", d => d.scrollWidth <= d.clientWidth), "clients width " + width);
+      assert.deepEqual(await page.locator(".client-pick,.client-file,.client-copy").evaluateAll(
+        buttons => buttons.filter(e => e.scrollWidth > e.clientWidth + 1).map(e => e.textContent)), [], "client controls " + width);
+      await page.keyboard.press("Escape");
     }
     assert.deepEqual(problems, []);
     console.log(url.split("/").at(-1), "OK:", pets.length * 4 + 2, "direct downloads,", selections.length * 2,
-      "ZIP selections, all actions, 16 directions + center, modals, nine viewport widths");
+      "ZIP selections, 16 client downloads and prompts, all actions, 16 directions + center, modals, nine viewport widths");
   } catch (err) {
     console.error(problems);
     throw err;
@@ -312,6 +384,11 @@ async function mobile(browser, url) {
     await assertCell(page, 1, 6);
     await pounceOnce(page, page.locator("#escape"));
     await verifyDownload(page, page.locator("#current"), 4, true);
+    await page.locator("#clients-open").tap();
+    await page.locator('[data-client="doubao"] .client-pick').tap();
+    assert.ok((await page.inputValue("#install-prompt")).includes("DoubaoPet"));
+    assert.ok((await page.inputValue("#install-prompt")).includes(pets[2].danceId));
+    await page.keyboard.press("Escape");
     console.log("mobile touch OK");
   } finally { await page.close(); }
 }

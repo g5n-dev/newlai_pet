@@ -22,18 +22,44 @@ const pets = [
     "new": false,
     "danceId": "niulai-fangkong-dance-v2",
     "sourceId": "niulai-fangkong-v2",
+    "title": "牛来·放空版 · 日常版",
     "atlas": "pets/niulai-fangkong-daily-v2/spritesheet.webp",
+    "atlasSha256": "5319c9566b5ff7fa5453b0d3af41feb774bab29f360a42bcdde40f2c7a950da6",
     "zip": "downloads/niulai-fangkong-daily-v2.zip",
-    "bytes": 1720152,
-    "start": 3181,
+    "zipSha256": "eb980c2578023f44a1dd250d913a34d84d586d1e0955da7eaf112656e884c15c",
+    "bytes": 1720970,
+    "start": 3999,
     "length": 1716452,
+    "compat": {
+      "id": "niulai-fangkong-daily-v1",
+      "atlas": "gallery/v1/niulai-fangkong-daily-v1.webp",
+      "atlasSha256": "7139b09baa934310fd5aadbaf6cb09238dd512e8677d3080b5bebea3b2bbabfe",
+      "zip": "downloads/niulai-fangkong-daily-v1.zip",
+      "zipSha256": "74eaa4de35c5726956377c0db359da170212f1f9c56e681cd07cbd2259cef3f4",
+      "bytes": 1419840,
+      "start": 3045,
+      "length": 1416276
+    },
     "dance": {
       "id": "niulai-fangkong-dance-v2",
+      "title": "牛来·放空版 · 舞蹈版",
       "atlas": "pets/niulai-fangkong-dance-v2/spritesheet.webp",
+      "atlasSha256": "42835474df653b5653dfb6416007d15abcb3b1f495380f1e6c9977ae30e99319",
       "zip": "downloads/niulai-fangkong-dance-v2.zip",
-      "bytes": 1797380,
-      "start": 3199,
-      "length": 1793662
+      "zipSha256": "9c83c592452d59c6579479bc03353948edeb2fd05adb93a751672c026350080b",
+      "bytes": 1798198,
+      "start": 4017,
+      "length": 1793662,
+      "compat": {
+        "id": "niulai-fangkong-dance-v1",
+        "atlas": "gallery/v1/niulai-fangkong-dance-v1.webp",
+        "atlasSha256": "1be0e9eaf36921497b7976c935ca200dbd1b0e9bec38042d51fb32ae409c5683",
+        "zip": "downloads/niulai-fangkong-dance-v1.zip",
+        "zipSha256": "ae99ebd454bf1602339a504c0e891144466b88dd07b095b0cf355cdd52d936f7",
+        "bytes": 1494677,
+        "start": 3054,
+        "length": 1491104
+      }
     }
   },
   {
@@ -59,18 +85,44 @@ const pets = [
     "danceId": "niulai-bw-blank-dance-v2",
     "sourceId": "niulai-bw-blank-v2",
     "waitingName": "问号转圈",
+    "title": "牛来·问号脸 · 日常版",
     "atlas": "pets/niulai-bw-blank-daily-v2/spritesheet.webp",
+    "atlasSha256": "1906a7ab3f1462902754c10a33cd3a9ee323f79ac4fb74548b9f92dc061d45b6",
     "zip": "downloads/niulai-bw-blank-daily-v2.zip",
-    "bytes": 1809972,
-    "start": 3055,
+    "zipSha256": "82bc8e1eba0e8d1dd0f2f80b09325fb3dc9b28eae4bcb96ddcd4eeab42a3b975",
+    "bytes": 1810790,
+    "start": 3873,
     "length": 1806398,
+    "compat": {
+      "id": "niulai-bw-blank-daily-v1",
+      "atlas": "gallery/v1/niulai-bw-blank-daily-v1.webp",
+      "atlasSha256": "07012ac46dc9e9ff60d5d4a76c9e0e2ca6a691a12ee3559d04743b5815122eaa",
+      "zip": "downloads/niulai-bw-blank-daily-v1.zip",
+      "zipSha256": "8e5a17d7e2890ad2b97e76abf7738bbdcaf9e0ffa3bce3bbec899981b8f972f8",
+      "bytes": 1424626,
+      "start": 2949,
+      "length": 1421158
+    },
     "dance": {
       "id": "niulai-bw-blank-dance-v2",
+      "title": "牛来·问号脸 · 舞蹈版",
       "atlas": "pets/niulai-bw-blank-dance-v2/spritesheet.webp",
+      "atlasSha256": "e306e2b27677ee0788a2eaaeff577551f2dd27bb336ee8947cac4480094a847f",
       "zip": "downloads/niulai-bw-blank-dance-v2.zip",
-      "bytes": 1842312,
-      "start": 3199,
-      "length": 1838594
+      "zipSha256": "e132f4e3a426fa8a5a253631521a8d458cd58a7f84add5988aa37d2136addf50",
+      "bytes": 1843130,
+      "start": 4017,
+      "length": 1838594,
+      "compat": {
+        "id": "niulai-bw-blank-dance-v1",
+        "atlas": "gallery/v1/niulai-bw-blank-dance-v1.webp",
+        "atlasSha256": "7fd3037db8cded7a2e8e9bd76aa850997e2b20898decaf6b43161cd892a4e515",
+        "zip": "downloads/niulai-bw-blank-dance-v1.zip",
+        "zipSha256": "812408c1d686bcad13cca6b8195f14f8bbe2b93092e7f8ef332b4e90dbee06db",
+        "bytes": 1455132,
+        "start": 3021,
+        "length": 1451592
+      }
     }
   },
   {
@@ -97,18 +149,44 @@ const pets = [
     "sourceId": "niulai-bw-cool-v2",
     "waitingName": "鼻尖心跳",
     "jumpName": "爱心扑屏",
+    "title": "牛来·爱心鼻 · 日常版",
     "atlas": "pets/niulai-bw-cool-daily-v2/spritesheet.webp",
+    "atlasSha256": "42ab377e87c4a20d166e1a041dabefb8fe3b764ccd75b7b1611a6fc8f6473a5d",
     "zip": "downloads/niulai-bw-cool-daily-v2.zip",
-    "bytes": 1968952,
-    "start": 4057,
+    "zipSha256": "d71a84df0307219f813debc3ae49c106dd3b71833091153486e882d9ed4e3933",
+    "bytes": 1969770,
+    "start": 4875,
     "length": 1964382,
+    "compat": {
+      "id": "niulai-bw-cool-daily-v1",
+      "atlas": "gallery/v1/niulai-bw-cool-daily-v1.webp",
+      "atlasSha256": "ae1a8f82a8188356fb3a1c3322bd2d75df3e98acbb154b8de45d1ff12f7b41c8",
+      "zip": "downloads/niulai-bw-cool-daily-v1.zip",
+      "zipSha256": "6d2c5d5038dcc448534c1c7f4f17f7328c2fef94f3f195f7fcf0f5da37ff5308",
+      "bytes": 1562530,
+      "start": 3831,
+      "length": 1558186
+    },
     "dance": {
       "id": "niulai-bw-cool-dance-v2",
+      "title": "牛来·爱心鼻 · 舞蹈版",
       "atlas": "pets/niulai-bw-cool-dance-v2/spritesheet.webp",
+      "atlasSha256": "8410432c7e8e12ddef752354f48354fba32cf7871cf03cef83fd0eca1920d051",
       "zip": "downloads/niulai-bw-cool-dance-v2.zip",
-      "bytes": 2015368,
-      "start": 4081,
-      "length": 2010774
+      "zipSha256": "029f9189ba35e67d7309d51a735bded9cc9c5b8f833fa40bd5f4dae058e2a56a",
+      "bytes": 2016186,
+      "start": 4899,
+      "length": 2010774,
+      "compat": {
+        "id": "niulai-bw-cool-dance-v1",
+        "atlas": "gallery/v1/niulai-bw-cool-dance-v1.webp",
+        "atlasSha256": "dfadf19d64fe4d8e80ee8ee773d0754986a27c9dbb1b909518d64a4e656332bb",
+        "zip": "downloads/niulai-bw-cool-dance-v1.zip",
+        "zipSha256": "ffcb9679f6051bb11f3d1be2bdf820ac079f7867fd53ae904977ae3f077e6731",
+        "bytes": 1613916,
+        "start": 3843,
+        "length": 1609560
+      }
     }
   },
   {
@@ -133,18 +211,44 @@ const pets = [
     "new": true,
     "danceId": "niulai-highland-dance-v2",
     "sourceId": "niulai-highland-v2",
+    "title": "牛来·高地卷 · 日常版",
     "atlas": "pets/niulai-highland-daily-v2/spritesheet.webp",
+    "atlasSha256": "09259a98a2aa864d2f7457f8df5244d3688033bccdb77c6825de8b7185b1e7d7",
     "zip": "downloads/niulai-highland-daily-v2.zip",
-    "bytes": 2349615,
-    "start": 3680,
+    "zipSha256": "186abb685368f35fad1a4de10342c8e77fd8e7a5b7869a191ddae6119ee8065d",
+    "bytes": 2350433,
+    "start": 4498,
     "length": 2345416,
+    "compat": {
+      "id": "niulai-highland-daily-v1",
+      "atlas": "gallery/v1/niulai-highland-daily-v1.webp",
+      "atlasSha256": "885f537706a923cf5cdecf174c9da1620bbfeca48f8335268eeb992b7ab1d518",
+      "zip": "downloads/niulai-highland-daily-v1.zip",
+      "zipSha256": "3f3260f98a3c9694fa8a67dc0e3e77943347bf32d899ab9dae8fd56989e2ca53",
+      "bytes": 1901029,
+      "start": 3580,
+      "length": 1896930
+    },
     "dance": {
       "id": "niulai-highland-dance-v2",
+      "title": "牛来·高地卷 · 舞蹈版",
       "atlas": "pets/niulai-highland-dance-v2/spritesheet.webp",
+      "atlasSha256": "0c2b6a9169675527563a1eb2b7525329e9ed931dbe17d35e43e5d478e16b43b4",
       "zip": "downloads/niulai-highland-dance-v2.zip",
-      "bytes": 2279591,
-      "start": 3770,
-      "length": 2275302
+      "zipSha256": "3292a3647821659f43013b8ffd1a4e3cb0fae8cb1b079c89abab0bfff2fd4e88",
+      "bytes": 2280409,
+      "start": 4588,
+      "length": 2275302,
+      "compat": {
+        "id": "niulai-highland-dance-v1",
+        "atlas": "gallery/v1/niulai-highland-dance-v1.webp",
+        "atlasSha256": "86c69c54c1609c0cf25bb4b71704146b97efeee3108dbb38c518631c76f3a062",
+        "zip": "downloads/niulai-highland-dance-v1.zip",
+        "zipSha256": "e3421cd4423fede7d3a1095390af3ee245bb77319fb539f5bf6d9a355eb17990",
+        "bytes": 1823982,
+        "start": 3625,
+        "length": 1819838
+      }
     }
   },
   {
@@ -169,18 +273,44 @@ const pets = [
     "new": true,
     "danceId": "niulai-dozy-dance-v2",
     "sourceId": "niulai-dozy-v2",
+    "title": "牛来·困困包 · 日常版",
     "atlas": "pets/niulai-dozy-daily-v2/spritesheet.webp",
+    "atlasSha256": "b125f85edc55d09c2a584ad40530492a3a960081a4994ff4bd30f51e86e37327",
     "zip": "downloads/niulai-dozy-daily-v2.zip",
-    "bytes": 2451897,
-    "start": 3820,
+    "zipSha256": "5c94137bb2aa8f22697c0ddc2e1d2446e06f798ae05436191b5f0905f621f3ae",
+    "bytes": 2452715,
+    "start": 4638,
     "length": 2447582,
+    "compat": {
+      "id": "niulai-dozy-daily-v1",
+      "atlas": "gallery/v1/niulai-dozy-daily-v1.webp",
+      "atlasSha256": "6589fb2193c189eee62e27e207b1c4ef11db50d8053eb9ef22ea6353547446a5",
+      "zip": "downloads/niulai-dozy-daily-v1.zip",
+      "zipSha256": "db69e3eaddbf5db2d0fe9e0a788f619ee722bcf3a7dcfe67702e5dc8f016b11d",
+      "bytes": 1956885,
+      "start": 3720,
+      "length": 1952670
+    },
     "dance": {
       "id": "niulai-dozy-dance-v2",
+      "title": "牛来·困困包 · 舞蹈版",
       "atlas": "pets/niulai-dozy-dance-v2/spritesheet.webp",
+      "atlasSha256": "8bc85596b79b4f28a48e55dacc0bdc16ad3aa3c04984b3ce93fae10874ce1603",
       "zip": "downloads/niulai-dozy-dance-v2.zip",
-      "bytes": 2545153,
-      "start": 3910,
-      "length": 2540748
+      "zipSha256": "9595ff7736a4e37d4d242d035119f66f49a4c1e483c29084d97d57fa5a4ecae2",
+      "bytes": 2545971,
+      "start": 4728,
+      "length": 2540748,
+      "compat": {
+        "id": "niulai-dozy-dance-v1",
+        "atlas": "gallery/v1/niulai-dozy-dance-v1.webp",
+        "atlasSha256": "69adb95783929ce4c35813247fb533d3df189dfd01258a6ab06d5f0e8dcd993f",
+        "zip": "downloads/niulai-dozy-dance-v1.zip",
+        "zipSha256": "32f32349011129625a99db2ff5190af5ed94eecd2295aab08faad5c207494f14",
+        "bytes": 2056342,
+        "start": 3765,
+        "length": 2052082
+      }
     }
   },
   {
@@ -205,18 +335,44 @@ const pets = [
     "new": true,
     "danceId": "niulai-groove-dance-v2",
     "sourceId": "niulai-groove-v2",
+    "title": "牛来·扭扭舞 · 日常版",
     "atlas": "pets/niulai-groove-daily-v2/spritesheet.webp",
+    "atlasSha256": "eb3582aa08c211bdd9fe042d3ed15d1866592679aecc7054c6f38cb366d2a399",
     "zip": "downloads/niulai-groove-daily-v2.zip",
-    "bytes": 2343746,
-    "start": 3841,
+    "zipSha256": "2cc5f7f27e7378a27c50e3d9c0de489e704417451c71d02d3113c80a009098d5",
+    "bytes": 2344564,
+    "start": 4659,
     "length": 2339398,
+    "compat": {
+      "id": "niulai-groove-daily-v1",
+      "atlas": "gallery/v1/niulai-groove-daily-v1.webp",
+      "atlasSha256": "f3b5c8bdc51852a85abac1ea0c4da3c58429b8fde8a6667cbe23c2bfc3de2322",
+      "zip": "downloads/niulai-groove-daily-v1.zip",
+      "zipSha256": "5faf65a53356940f0ac09fcb7e9efedcf3ba350b640387f3fa2c1c1160d853c6",
+      "bytes": 1879646,
+      "start": 3747,
+      "length": 1875392
+    },
     "dance": {
       "id": "niulai-groove-dance-v2",
+      "title": "牛来·扭扭舞 · 舞蹈版",
       "atlas": "pets/niulai-groove-dance-v2/spritesheet.webp",
+      "atlasSha256": "24281fe1073bf259d029b131e9cbb7ddc74d8d6d1510bba0bf39199d53a4a308",
       "zip": "downloads/niulai-groove-dance-v2.zip",
-      "bytes": 2450040,
-      "start": 3943,
-      "length": 2445590
+      "zipSha256": "d4949290bd8021e7e0512845dc0555b90874771e3750ee284e13af90e83dfe31",
+      "bytes": 2450858,
+      "start": 4761,
+      "length": 2445590,
+      "compat": {
+        "id": "niulai-groove-dance-v1",
+        "atlas": "gallery/v1/niulai-groove-dance-v1.webp",
+        "atlasSha256": "301e5e2c26d8733d9b5a7a65c63de43308b0da520b45d35d3741e9522a6ec525",
+        "zip": "downloads/niulai-groove-dance-v1.zip",
+        "zipSha256": "927728a0a435329d16e1333a864b52f16343eb714e72d21c785041a82751ebba",
+        "bytes": 1984329,
+        "start": 3798,
+        "length": 1980024
+      }
     }
   },
   {
@@ -241,18 +397,44 @@ const pets = [
     "new": false,
     "danceId": "niulai-interactive-dance-v2",
     "sourceId": "niulai-interactive-v2",
+    "title": "牛来·经典侧眼 · 日常版",
     "atlas": "pets/niulai-interactive-daily-v2/spritesheet.webp",
+    "atlasSha256": "ddc3c823698b2c639bcb625599de7678a9cc499b3fb83c6498e203fd039f0d4d",
     "zip": "downloads/niulai-interactive-daily-v2.zip",
-    "bytes": 2255588,
-    "start": 5055,
+    "zipSha256": "85b43603cb30e96fc9724ab96453618e60e74846a449d740751eb5bd4473ebe6",
+    "bytes": 2256409,
+    "start": 5876,
     "length": 2249996,
+    "compat": {
+      "id": "niulai-interactive-daily-v1",
+      "atlas": "gallery/v1/niulai-interactive-daily-v1.webp",
+      "atlasSha256": "f67d3d57d00f353621e06ca36372b5d122106c8af6d5e54cebb5d80010b15aed",
+      "zip": "downloads/niulai-interactive-daily-v1.zip",
+      "zipSha256": "b89119d8bb570604aadf22b96fe37987234c236ed30e0b58a0c85f6fe76cf2d5",
+      "bytes": 1796929,
+      "start": 4880,
+      "length": 1791512
+    },
     "dance": {
       "id": "niulai-interactive-dance-v2",
+      "title": "牛来·经典侧眼 · 舞蹈版",
       "atlas": "pets/niulai-interactive-dance-v2/spritesheet.webp",
+      "atlasSha256": "cbd0987f01f998e2c971815a4028fc6cc6f3244c4bedb2c41c67b303f4e046eb",
       "zip": "downloads/niulai-interactive-dance-v2.zip",
-      "bytes": 2357538,
-      "start": 4995,
-      "length": 2352006
+      "zipSha256": "3ff924e04afc76cd4a80199449675a4d40ccc98caba2adf1b681f0bb24c60dc6",
+      "bytes": 2358359,
+      "start": 5816,
+      "length": 2352006,
+      "compat": {
+        "id": "niulai-interactive-dance-v1",
+        "atlas": "gallery/v1/niulai-interactive-dance-v1.webp",
+        "atlasSha256": "e04b0e5445dd840971e57dfe2cacf52d3f5bde838d3edcf9335153d4ed5e4cad",
+        "zip": "downloads/niulai-interactive-dance-v1.zip",
+        "zipSha256": "314608668e35f5a6d3eb15d7644f5b397e01bdbf1b1ed38ca8f44b14c2a8dd9a",
+        "bytes": 1905831,
+        "start": 4850,
+        "length": 1900444
+      }
     }
   }
 ];

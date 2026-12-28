@@ -340,3 +340,98 @@ code { font-size: .95em; color: var(--green); overflow-wrap: anywhere; }
   #actions button:nth-child(-n+4), #steps button:nth-child(-n+4) { grid-column: span 3; }
   .status { font-size: 11px; padding: 5px 8px; left: 9px; top: 9px; }
 }
+
+/* The client picker uses the same calf and edition as the live stage. */
+.take-home, .client-select, .client-select > div, .client-top, .client-file, #client-doc {
+  display: flex; align-items: center; gap: 10px;
+}
+.take-home { flex: none; }
+#clients-open { color: var(--green); border: 1px solid var(--edge); min-height: 48px; padding: 0 15px; font-size: 15px; }
+#clients-open svg, #clients-footer svg, #guide-clients svg { width: 17px; height: 17px; }
+#clients-footer { font-weight: 550; gap: 5px; color: var(--green); }
+#clients-footer .divider { margin-inline: 2px; }
+#guide-clients { color: var(--green); margin-top: 12px; line-height: 1.55; text-align: left; font-size: 14px; }
+#clients { width: min(948px, 95%); max-height: 94dvh; padding: 24px 28px 20px; overflow-y: auto; overscroll-behavior: contain; }
+#clients :focus-visible { outline-offset: 1px; }
+.client-select { gap: 13px; padding-block: 14px 18px; }
+#client-thumb { width: 57px; height: 57px; }
+.client-select label { display: grid; gap: 4px; font-size: 12px; color: var(--muted); }
+.client-select select { min-height: 34px; line-height: 1.3; font-family: inherit; font-size: 15px; font-weight: 650; color: var(--ink); border-radius: 9px; padding: 3px 11px; border: 1px solid var(--edge); background: var(--white); cursor: pointer; }
+.client-select p { color: var(--muted); line-height: 1.65; font-size: 13px; margin-left: auto; text-align: right; }
+.client-body { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 22px; }
+#clients table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.35; }
+#clients td, #clients th { padding: 0; }
+#clients th { text-align: left; }
+#clients thead th { padding: 7px 0; color: var(--muted); font-size: 12px; font-weight: 500; }
+#clients thead th:first-child { padding-left: 10px; }
+#clients thead th:not(:first-child), #clients td { text-align: center; }
+#client-list tr { border-top: 1px solid var(--edge); }
+#client-list tr.chosen { background: var(--mint); }
+.client-pick { display: flex; justify-content: space-between; width: 100%; min-height: 55px; padding: 6px 8px 6px 10px; border-radius: 6px; text-align: left; }
+.client-pick strong, .client-pick small { display: block; }
+.client-pick small { color: var(--muted); font-weight: 450; font-size: 12px; margin-top: 2px; }
+.client-pick em { flex-shrink: 0; white-space: nowrap; background: #e5f1e6; color: #315c3d; padding: 3px 6px; border-radius: 6px; font-weight: 550; font-style: normal; font-size: 11px; }
+.community .client-pick em { color: #875621; background: #fcf0de; }
+.client-file, .client-copy { min-height: 40px; font-weight: 600; font-size: 13px; color: var(--green); }
+.client-file { justify-content: center; gap: 4px; white-space: nowrap; }
+.client-file svg, #client-doc svg { width: 14px; height: 14px; }
+.client-copy { min-width: 60px; }
+#client-detail { background: var(--paper); display: flex; flex-direction: column; min-width: 0; border-radius: 18px; padding: 21px; line-height: 1.6; }
+.client-top { justify-content: space-between; flex-wrap: wrap; }
+#client-name { font-size: 19px; }
+#client-doc { font-size: 12px; font-weight: 600; color: var(--green); gap: 4px; }
+#client-guide { font-size: 14px; margin-top: 7px; overflow-wrap: anywhere; }
+#prompt-label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin: 16px 0 7px; }
+#install-prompt { width: 100%; min-height: 144px; flex: 1; padding: 12px; border-radius: 12px; background: var(--white); border: 1px solid var(--edge); color: var(--ink); font: inherit; font-size: 13px; line-height: 1.75; overflow-wrap: anywhere; resize: vertical; }
+#prompt-copy { margin-top: 14px; min-height: 42px; font-size: 14px; }
+#prompt-copy svg { width: 16px; height: 16px; }
+#prompt-status { margin-top: 6px; min-height: 1.6em; text-align: center; color: var(--green); font-size: 12px; font-weight: 600; }
+#clients .client-foot { color: var(--muted); font-size: 12px; margin-top: 14px; }
+@media (hover: hover) {
+  #clients-open:hover, #client-list tr:not(.chosen):hover { background: var(--mint); }
+  .client-copy:hover, .client-file:hover, #client-doc:hover, #clients-footer:hover, #guide-clients:hover { text-decoration: underline; text-underline-offset: 3px; }
+}
+@media (max-width: 1100px) {
+  #size { display: none; }
+  #clients-open { padding-inline: 11px; }
+  .take-home { gap: 7px; }
+}
+@media (min-width: 791px) and (max-width: 920px), (max-width: 620px) {
+  .caption { flex-direction: column; align-items: stretch; gap: 12px; }
+  .take-home a, #clients-open { flex: 1; padding-inline: 4px; min-height: 43px; font-size: 14px; gap: 6px; }
+}
+@media (max-width: 925px) {
+  #clients { padding-inline: 18px; }
+  .client-body { gap: 14px; }
+  #client-detail { padding: 15px; }
+  .client-file svg { display: none; }
+}
+@media (max-width: 760px) {
+  #clients { max-height: 91dvh; padding-block: 15px; }
+  #clients .dialog-head { position: sticky; top: -15px; z-index: 3; background: var(--white); padding: 9px 0; margin-top: -9px; }
+  .client-select { gap: 9px; padding-block: 4px 14px; }
+  .client-select p { display: none; }
+  .client-body { grid-template-columns: minmax(0, 1fr); }
+  #client-detail { scroll-margin-top: 60px; }
+  #install-prompt { height: 165px; flex: none; }
+  .client-copy { min-width: 50px; }
+  #client-name { font-size: 17px; }
+}
+@media (max-width: 440px) {
+  #clients { padding-inline: 12px; }
+  #clients h2 { font-size: 19px; }
+  #clients table { font-size: 13px; }
+  .client-pick { gap: 3px; min-height: 52px; padding-inline: 5px 3px; }
+  .client-pick small, .client-pick em { font-size: 10px; }
+  .client-pick em { padding: 3px 4px; }
+  .client-file, .client-copy { font-size: 12px; }
+  #client-thumb { width: 49px; height: 49px; }
+  .client-select select { padding-inline: 6px; }
+  .client-select > div { gap: 6px; }
+  #clients-footer { font-size: 12px; }
+}
+@media (max-width: 360px) {
+  .client-file, .client-copy { font-size: 11px; }
+  .client-pick strong { font-size: 12px; }
+  .client-copy { min-width: 40px; }
+}

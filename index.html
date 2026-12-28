@@ -4,16 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#faf8f1">
-  <title>牛来牧场 · Codex 桌宠下载</title>
+  <title>牛来牧场 · 桌宠图鉴与安装提示词</title>
   <link rel="icon" href="gallery/brand.svg" type="image/svg+xml">
   <link rel="stylesheet" href="gallery/styles.css">
   <script src="gallery/catalog.js" defer></script>
+  <script src="gallery/clients.js" defer></script>
   <script src="gallery/pack.js" defer></script>
   <script src="gallery/app.js" defer></script>
 </head>
 <body>
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
     <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3q0 2 2 2h12q2 0 2-2v-3"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M16 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2"/></symbol>
     <symbol id="box" viewBox="0 0 24 24"><path d="m12 2 9 4.8v10.5l-9 4.8-9-4.8V6.8L12 2Zm0 20V11.5m9-4.7-9 4.7L3 6.8m4.4-2.4 9.2 4.7v4"/></symbol>
     <symbol id="book" viewBox="0 0 24 24"><path d="M12 6C9 3.9 5.3 4 2 5v14c3.3-1 7-1.1 10 1 3-2.1 6.7-2 10-1V5c-3.3-1-7-1.1-10 1v14"/></symbol>
     <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4.5" d="M8 6v12m8-12v12"/></symbol>
@@ -70,7 +72,10 @@
         </div>
         <div class="caption">
           <div aria-live="polite" aria-atomic="true"><h2 id="pet-name"></h2><p id="pet-line"></p></div>
-          <a id="current" download class="primary"><svg><use href="#download"/></svg><span id="current-text">下载这只</span><span id="size"></span></a>
+          <div class="take-home">
+            <button type="button" id="clients-open" aria-haspopup="dialog" aria-controls="clients"><svg><use href="#copy"/></svg>复制提示词</button>
+            <a id="current" download class="primary"><svg><use href="#download"/></svg><span id="current-text">下载这只</span><span id="size"></span></a>
+          </div>
         </div>
         <div class="controls">
           <div class="control-head" id="daily-head">
@@ -105,9 +110,38 @@
     <p id="error" role="alert" hidden></p>
   </main>
   <footer class="wrap">
-    <span>Codex v2<span class="divider">·</span>9 组动作<span class="divider">·</span>16 向注视</span>
+    <button id="clients-footer" aria-haspopup="dialog" aria-controls="clients"><svg><use href="#monitor"/></svg>客户端下载表<span class="divider">·</span>Codex / ChatGPT / 更多</button>
     <span>仅供个人非商业使用<span class="divider">·</span><button id="credits-open">原作署名</button></span>
   </footer>
+  <dialog id="clients" aria-labelledby="clients-title">
+    <div class="dialog-head">
+      <h2 id="clients-title">按客户端下载</h2>
+      <form method="dialog"><button class="circle" aria-label="关闭客户端下载表" autofocus><svg><use href="#close"/></svg></button></form>
+    </div>
+    <div class="client-select">
+      <span id="client-thumb" class="thumb" aria-hidden="true"><span class="sprite"></span></span>
+      <div>
+        <label>选择小牛<select id="client-pet"></select></label>
+        <label>版本<select id="client-edition"><option value="daily">日常版</option><option value="dance">舞蹈版</option></select></label>
+      </div>
+      <p>9 行保留全部 57 帧动作<br>11 行另有中立姿势和十六向注视</p>
+    </div>
+    <div class="client-body">
+      <table aria-label="各客户端的宠物包和提示词">
+        <thead><tr><th scope="col">客户端</th><th scope="col">下载</th><th scope="col">提示词</th></tr></thead>
+        <tbody id="client-list"></tbody>
+      </table>
+      <section id="client-detail" aria-labelledby="client-name">
+        <div class="client-top"><h3 id="client-name"></h3><a id="client-doc" target="_blank" rel="noopener noreferrer">查看文档<svg><use href="#burst"/></svg></a></div>
+        <p id="client-guide"></p>
+        <label for="install-prompt" id="prompt-label">安装提示词</label>
+        <textarea id="install-prompt" readonly spellcheck="false"></textarea>
+        <button class="primary" id="prompt-copy" type="button"><svg><use href="#copy"/></svg>复制提示词</button>
+        <p id="prompt-status" role="status"></p>
+      </section>
+    </div>
+    <p class="client-foot">标有「社区」的条目需要对应的第三方桌宠。下载和复制均在本地完成，只有点开文档才会访问外部网站。请遵守随包许可及署名要求。</p>
+  </dialog>
   <dialog id="stage" aria-labelledby="stage-title">
     <div class="dialog-head">
       <h2 id="stage-title">在 Codex 里怎么触发？</h2>
@@ -155,6 +189,7 @@
       <li><strong>重启 Codex，打开设置里的「宠物」</strong><p>选中想用的小牛。网页能手动试动作，桌面上的动作由客户端触发。</p></li>
     </ol>
     <p>日常版和舞蹈版有各自的文件夹，可以一起装。两版都有抖耳朵和歪头扑屏。悬停试试，或在图鉴中点「怎么触发」查看其他动作。</p>
+    <button id="guide-clients" type="button" aria-haspopup="dialog"><svg><use href="#copy"/></svg>ChatGPT、DeepSeek、Claude、豆包等下载与提示词</button>
   </dialog>
 </body>
 </html>

@@ -2,9 +2,30 @@
 
 // A local file cannot fetch its sibling ZIPs in every browser. Load their
 // byte-for-byte copies only on demand. The portable page already contains them.
-let loadingPacks;
+const loadingPacks = new Map();
+function localDownloadData(legacy) {
+  const src = legacy ? "gallery/compat-data.js" : "gallery/pack-data.js";
+  if (legacy ? typeof legacyPacks !== "undefined" : typeof localPacks !== "undefined") {
+    return Promise.resolve();
+  }
+  if (!loadingPacks.has(src)) {
+    loadingPacks.set(src, new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+      script.src = src;
+      script.onload = () => resolve();
+      script.onerror = () => {
+        loadingPacks.delete(src);
+        script.remove();
+        reject(new Error("找不到本地下载数据，请使用完整版离线图鉴。"));
+      };
+      document.head.append(script);
+    }));
+  }
+  return loadingPacks.get(src);
+}
+
 async function loadPacks(selection) {
-  if (typeof localPacks !== "undefined") return Promise.resolve(localPacks);
+  if (typeof localPacks !== "undefined") return;
   // A hosted gallery only needs to read the selected ZIPs.
   if (/^https?:$/.test(location.protocol)) {
     await Promise.all(selection.map(async pet => {
@@ -16,19 +37,22 @@ async function loadPacks(selection) {
     }));
     return;
   }
-  if (loadingPacks) return loadingPacks;
-  loadingPacks = new Promise((resolve, reject) => {
-    const script = document.createElement("script");
-    script.src = "gallery/pack-data.js";
-    script.onload = () => resolve(localPacks);
-    script.onerror = () => {
-      loadingPacks = null;
-      script.remove();
-      reject(new Error("找不到本地下载数据，请使用图鉴的单独下载或顶部的全部下载。"));
-    };
-    document.head.append(script);
-  });
-  return loadingPacks;
+  return localDownloadData(false);
+}
+
+// Browsers can ignore a[download] for adjacent file:// images and navigate
+// away from the gallery. A same-origin Blob preserves the exact encoded bytes.
+async function localAtlasURL(pet, legacy) {
+  await localDownloadData(legacy);
+  if (legacy) {
+    prepareCompat(pet);
+  } else if (!pet.atlas.startsWith("blob:")) {
+    const bytes = readPack(pet.id);
+    pet.atlas = URL.createObjectURL(new Blob(
+      [bytes.subarray(pet.start, pet.start + pet.length)], {type: "image/webp"}
+    ));
+  }
+  return pet.atlas;
 }
 
 const archives = new Map();
@@ -77,12 +101,24 @@ function makeZip(selected) {
   return new Blob([...bodies, ...directories, end], { type: "application/zip" });
 }
 
+function mountPack(pet, bytes) {
+  const zip = new Blob([bytes], { type: "application/zip" });
+  pet.atlas = URL.createObjectURL(zip.slice(pet.start, pet.start + pet.length, "image/webp"));
+  pet.zip = URL.createObjectURL(zip);
+}
+
+// V1 is only needed when the user opens the client table. It is stored once
+// inside the offline ZIP and shared with the WebP download.
+function prepareCompat(pet) {
+  if (typeof legacyPacks === "undefined" || pet.zip.startsWith("blob:")) return;
+  mountPack(pet, fromBase64(legacyPacks[pet.id]));
+  delete legacyPacks[pet.id];
+}
+
 function mountPortableGallery() {
   const dancers = pets.map(pet => pet.dance).filter(Boolean);
   for (const pet of [...pets, ...dancers]) {
-    const zip = new Blob([readPack(pet.id)], { type: "application/zip" });
-    pet.atlas = URL.createObjectURL(zip.slice(pet.start, pet.start + pet.length, "image/webp"));
-    pet.zip = URL.createObjectURL(zip);
+    mountPack(pet, readPack(pet.id));
   }
   bundles.daily = URL.createObjectURL(makeZip(pets));
   if (dancers.length) bundles.dance = URL.createObjectURL(makeZip(dancers));

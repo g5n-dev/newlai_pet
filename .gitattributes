@@ -1,5 +1,8 @@
 # Binary download payloads are generated from the reviewed packages.
 gallery/pack-data.js -text -diff linguist-generated=true
+gallery/compat-data.js -text -diff linguist-generated=true
+gallery/clients.js text eol=lf linguist-generated=true
+docs/install/*.md text eol=lf linguist-generated=true
 gallery/catalog.js text eol=lf linguist-generated=true
 downloads/*.zip binary
 downloads/SHA256SUMS text eol=lf

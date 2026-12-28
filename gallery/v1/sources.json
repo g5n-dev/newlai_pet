@@ -1,0 +1,58 @@
+{
+  "niulai-fangkong-daily-v2": {
+    "v2": "5319c9566b5ff7fa5453b0d3af41feb774bab29f360a42bcdde40f2c7a950da6",
+    "v1": "7139b09baa934310fd5aadbaf6cb09238dd512e8677d3080b5bebea3b2bbabfe"
+  },
+  "niulai-fangkong-dance-v2": {
+    "v2": "42835474df653b5653dfb6416007d15abcb3b1f495380f1e6c9977ae30e99319",
+    "v1": "1be0e9eaf36921497b7976c935ca200dbd1b0e9bec38042d51fb32ae409c5683"
+  },
+  "niulai-bw-blank-daily-v2": {
+    "v2": "1906a7ab3f1462902754c10a33cd3a9ee323f79ac4fb74548b9f92dc061d45b6",
+    "v1": "07012ac46dc9e9ff60d5d4a76c9e0e2ca6a691a12ee3559d04743b5815122eaa"
+  },
+  "niulai-bw-blank-dance-v2": {
+    "v2": "e306e2b27677ee0788a2eaaeff577551f2dd27bb336ee8947cac4480094a847f",
+    "v1": "7fd3037db8cded7a2e8e9bd76aa850997e2b20898decaf6b43161cd892a4e515"
+  },
+  "niulai-bw-cool-daily-v2": {
+    "v2": "42ab377e87c4a20d166e1a041dabefb8fe3b764ccd75b7b1611a6fc8f6473a5d",
+    "v1": "ae1a8f82a8188356fb3a1c3322bd2d75df3e98acbb154b8de45d1ff12f7b41c8"
+  },
+  "niulai-bw-cool-dance-v2": {
+    "v2": "8410432c7e8e12ddef752354f48354fba32cf7871cf03cef83fd0eca1920d051",
+    "v1": "dfadf19d64fe4d8e80ee8ee773d0754986a27c9dbb1b909518d64a4e656332bb"
+  },
+  "niulai-highland-daily-v2": {
+    "v2": "09259a98a2aa864d2f7457f8df5244d3688033bccdb77c6825de8b7185b1e7d7",
+    "v1": "885f537706a923cf5cdecf174c9da1620bbfeca48f8335268eeb992b7ab1d518"
+  },
+  "niulai-highland-dance-v2": {
+    "v2": "0c2b6a9169675527563a1eb2b7525329e9ed931dbe17d35e43e5d478e16b43b4",
+    "v1": "86c69c54c1609c0cf25bb4b71704146b97efeee3108dbb38c518631c76f3a062"
+  },
+  "niulai-dozy-daily-v2": {
+    "v2": "b125f85edc55d09c2a584ad40530492a3a960081a4994ff4bd30f51e86e37327",
+    "v1": "6589fb2193c189eee62e27e207b1c4ef11db50d8053eb9ef22ea6353547446a5"
+  },
+  "niulai-dozy-dance-v2": {
+    "v2": "8bc85596b79b4f28a48e55dacc0bdc16ad3aa3c04984b3ce93fae10874ce1603",
+    "v1": "69adb95783929ce4c35813247fb533d3df189dfd01258a6ab06d5f0e8dcd993f"
+  },
+  "niulai-groove-daily-v2": {
+    "v2": "eb3582aa08c211bdd9fe042d3ed15d1866592679aecc7054c6f38cb366d2a399",
+    "v1": "f3b5c8bdc51852a85abac1ea0c4da3c58429b8fde8a6667cbe23c2bfc3de2322"
+  },
+  "niulai-groove-dance-v2": {
+    "v2": "24281fe1073bf259d029b131e9cbb7ddc74d8d6d1510bba0bf39199d53a4a308",
+    "v1": "301e5e2c26d8733d9b5a7a65c63de43308b0da520b45d35d3741e9522a6ec525"
+  },
+  "niulai-interactive-daily-v2": {
+    "v2": "ddc3c823698b2c639bcb625599de7678a9cc499b3fb83c6498e203fd039f0d4d",
+    "v1": "f67d3d57d00f353621e06ca36372b5d122106c8af6d5e54cebb5d80010b15aed"
+  },
+  "niulai-interactive-dance-v2": {
+    "v2": "cbd0987f01f998e2c971815a4028fc6cc6f3244c4bedb2c41c67b303f4e046eb",
+    "v1": "e04b0e5445dd840971e57dfe2cacf52d3f5bde838d3edcf9335153d4ed5e4cad"
+  }
+}

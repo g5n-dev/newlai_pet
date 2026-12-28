@@ -3,5 +3,25 @@
   "displayName": "牛来·扭扭舞 · 舞蹈版",
   "description": "工作时摇花手，检查时摇肩，招手时跳潜水摇，受挫会跺脚抱臂，左右拖动时跳滑步。等你时叉腰扭胯。发呆时抖耳朵，悬停时迎面扑来，歪一下头再落地。",
   "spriteVersionNumber": 2,
-  "spritesheetPath": "spritesheet.webp"
+  "spritesheetPath": "spritesheet.webp",
+  "name": "牛来·扭扭舞 · 舞蹈版",
+  "columns": 8,
+  "rows": 11,
+  "frame": {
+    "width": 192,
+    "height": 208,
+    "columns": 8,
+    "rows": 11
+  },
+  "frameCounts": [
+    6,
+    8,
+    8,
+    4,
+    5,
+    8,
+    6,
+    6,
+    6
+  ]
 }

@@ -39,12 +39,31 @@ python3 scripts/build_gallery.py --portable --check
 python3 -m unittest discover -s tests
 ```
 
-- `downloads/` 包含单只、合集和离线图鉴的 ZIP 文件。每个安装目录只含清单、透明图集、说明、许可、署名和校验值。可在 `downloads/` 运行 `shasum -a 256 -c SHA256SUMS`。
-- 构建脚本生成 `gallery/catalog.js` 与 `gallery/pack-data.js`。从本地打开根目录 `index.html` 时，浏览器在多选下载时才读取打包数据。经 HTTP 加载时只读取选中角色的安装包。
+- `downloads/` 包含 14 个十一行标准包、14 个九行兼容包、两套标准包合集和离线图鉴。每个安装目录只含清单、透明图集、说明、许可、署名和校验值。可在 `downloads/` 运行 `shasum -a 256 -c SHA256SUMS`。
+- 构建脚本生成 `gallery/catalog.js`、`gallery/clients.js`、`gallery/pack-data.js`、`gallery/compat-data.js` 和[逐只安装指南](../docs/install/)。双击根目录 `index.html` 时，浏览器在多选或保存原始 WebP 时才读取本地打包数据。经 HTTP 加载时直接下载相应文件。
 - `dist/niulai-gallery.html` 可独立离线使用，和 `downloads/niulai-gallery.zip` 中的文件相同。预览直接使用安装包里的 WebP 字节。
 - 安装 Pillow 后会额外检查实际图集、每个动作的帧数、两版的共用行、爱心鼻的红色面积与手势位置。
 
-浏览器测试使用 Node.js、Playwright 和 Chromium。运行 `node tests/gallery.spec.cjs`，会检查两版的 254 种非空下载组合、十六向注视、单次扑屏、齐舞、串烧、触控以及九种窗口宽度。可通过 `CHROME_PATH` 指定浏览器，通过 `GALLERY_TEST_URL` 加测静态站点。
+浏览器测试使用 Node.js、Playwright 和 Chromium。运行 `node tests/gallery.spec.cjs`，会检查两版的 254 种非空下载组合、客户端下载、提示词与剪贴板回退、十六向注视、单次扑屏、齐舞、串烧、触控及九种窗口宽度。可通过 `CHROME_PATH` 指定浏览器，通过 `GALLERY_TEST_URL` 加测静态站点。
+
+## 维护客户端下载表
+
+1. [clients.json](../gallery/clients.json) 记录客户端、启用条件、文档和导入流程。先核对实际宿主的读取格式，社区项目标注「社区」。`zip` 和 `atlas` 对应 11 行，`v1-zip` 和 `v1-atlas` 对应 9 行。更新后重建图鉴，网页与 Markdown 将使用同一份提示词。
+2. 仅在更换原始图集时，用安装了 Pillow 和 WebP 编码支持的 Python 运行 `python3 scripts/export_v1.py`。它逐行复制 57 帧并保留透明空格，省去 v2 的中立帧及注视行。用 `python3 scripts/export_v1.py --check` 比对逐格像素和 [双版本来源记录](../gallery/v1/sources.json)。未更换图集时可直接使用已入库的 WebP。
+3. 对精确的发布文件运行 ChatGPT Pets 的 `validate_pet_spritesheet`。按 ID 在 [格式校验记录](../docs/work-pets.json) 保存返回的格式字段及文件 SHA-256。测试会检查图集与记录一致。格式通过只表示图集满足要求，不能代替特定客户端的实机测试。
+4. 构建后同步首页示例，核对提示词中的下载地址与校验值。检查第三方说明及授权范围。图鉴在本地生成提示词，不上传文件、不创建云端宠物、不改客户端设置。
+
+### 社区桌宠兼容性
+
+以下结果来自断网 Chromium 中的组件测试。分别向对应项目的解析器或播放器传入 14 个标准版清单和原始图集。桌面窗口、真实会话事件及第三方软件的安装流程未纳入测试。
+
+| 组件 | 已检查的行为 |
+| --- | --- |
+| [DeepSeek Harness · dsh-pet](https://github.com/Luv061211/dsh-pet/blob/c33823e85d2d416e12749550f405c4cbd0460b60/packages/pet/compat/src/manifest.ts#L24-L55) | 用原图解码后的宽高调用 `parsePetPackage`，逐包检查解析成功，并确认单格和网格尺寸。 |
+| [Claude Code · claude-pet](https://github.com/daghlny/claude-pet/blob/2f0103fcfe94ece61d7fcba477b2cc3b926cddd2/src/renderer/pet.ts#L275-L289) | 8 列 11 行均进入 Codex 布局。检查 9 组状态的行号、有效帧范围和末帧索引。 |
+| [豆包 · DoubaoPet](https://github.com/pengchujin/doubao-desktop-pet/blob/c5e2a709e0b5d53d42c6e2195ba27f0c2d7e3b5f/src/renderer/sprite-pet.js#L4-L35) | 单格应为 192 × 208。检查待机、招手、跳跃、失败、等待、工作、复核七个映射的行偏移和帧数。 |
+
+[Agent Pets](https://github.com/ifBars/agent-pets/blob/main/PET_CREATION.md) 采用 8 列 9 行规范。另在只读测试目录中逐个解压 14 个兼容包，运行其 [validatePetPackage](https://github.com/ifBars/agent-pets/blob/9db7601aba9c5118f8b14b40fbb13ce6f8a5890b/src/main/validate-pet.ts) 与 [readPetFolder](https://github.com/ifBars/agent-pets/blob/9db7601aba9c5118f8b14b40fbb13ce6f8a5890b/src/main/pet-store.ts)。所有包均通过校验并能识别角色 ID。单元测试把兼容版每格与标准版对照，验证 798 帧动画逐像素一致，且所有未使用格完全透明。
 
 ## 维护图鉴
 

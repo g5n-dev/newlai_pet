@@ -10,9 +10,23 @@ from pathlib import Path
 from PIL import Image
 
 if __package__:
-    from .build_gallery import ROOT, checksums, digest, package_files
+    from .build_gallery import (
+        ANIMATION_FRAMES,
+        ROOT,
+        checksums,
+        client_manifest,
+        digest,
+        package_files,
+    )
 else:
-    from build_gallery import ROOT, checksums, digest, package_files
+    from build_gallery import (
+        ANIMATION_FRAMES,
+        ROOT,
+        checksums,
+        client_manifest,
+        digest,
+        package_files,
+    )
 
 
 def read(file):
@@ -23,7 +37,7 @@ def as_json(obj):
     return (json.dumps(obj, ensure_ascii=False, indent=2) + "\n").encode()
 
 
-COUNTS = (6, 8, 8, 4, 5, 8, 6, 6, 6)
+COUNTS = ANIMATION_FRAMES
 ROWS = (
     "idle",
     "running-right",
@@ -114,6 +128,13 @@ def package(entry: dict, runs: Path, mode: str) -> dict[str, bytes]:
         report = read(path)
         if report.get("ok") is not True or report.get("errors"):
             raise ValueError(f"{edition} 没有通过 {label}")
+        if label == "direction-semantics":
+            # Older reviews record both axes separately. Work Pets also reads
+            # an observation and the supporting landmarks for each direction.
+            for pose in report["directions"]:
+                evidence = pose["horizontal_evidence"] + pose["vertical_evidence"]
+                pose.setdefault("observed", evidence)
+                pose.setdefault("reason", evidence)
         files[f"validation/{label}.json"] = (
             as_json(report)
             .replace(str(src).encode(), b"<run>")
@@ -156,12 +177,14 @@ def package(entry: dict, runs: Path, mode: str) -> dict[str, bytes]:
     variant = "舞蹈版" if is_dance else "日常版"
     title = "牛来·" + entry["name"] + " · " + variant
     files["pet.json"] = as_json(
-        dict(
-            id=edition,
-            displayName=title,
-            description=request["description"],
-            spriteVersionNumber=2,
-            spritesheetPath="spritesheet.webp",
+        client_manifest(
+            dict(
+                id=edition,
+                displayName=title,
+                description=request["description"],
+                spriteVersionNumber=2,
+                spritesheetPath="spritesheet.webp",
+            )
         )
     )
     files["LICENSE"] = (base / "LICENSE").read_bytes()

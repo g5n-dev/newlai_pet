@@ -344,6 +344,139 @@ function setUpDialog(id, beforeOpen) {
   });
 }
 
+function setUpClients() {
+  const dialog = find("#clients");
+  const picker = find("#client-pet");
+  const mode = find("#client-edition");
+  const prompt = find("#install-prompt");
+  const status = find("#prompt-status");
+  const items = [];
+  let active = petClients[0];
+  let revision = 0;
+
+  function highlight(client, reveal = false) {
+    active = client;
+    revision++;
+    status.textContent = "";
+    const pet = edition(selected);
+    for (const item of items) {
+      const current = item.client === client;
+      item.button.setAttribute("aria-pressed", String(current));
+      item.tr.classList.toggle("chosen", current);
+      item.copy.textContent = "复制";
+    }
+    find("#client-name").textContent = client.name;
+    find("#client-doc").href = client.docs;
+    find("#client-guide").textContent = client.guide;
+    find("#prompt-label").textContent = pet.title + " · " + client.label;
+    prompt.value = client.prompts[pet.id];
+    prompt.scrollTop = 0;
+    if (reveal && matchMedia("(max-width: 760px)").matches) {
+      find("#client-detail").scrollIntoView({block: "start"});
+    }
+  }
+
+  async function copyPrompt(client) {
+    highlight(client);
+    const serial = revision;
+    let copied = false;
+    try {
+      await navigator.clipboard.writeText(prompt.value);
+      copied = true;
+    } catch {
+      // file://, non-secure origins, or clipboard policy may block writeText.
+      if (serial !== revision) return;
+      prompt.focus({preventScroll: true});
+      prompt.select();
+      try { copied = document.execCommand("copy"); } catch { /* manual copy below */ }
+    }
+    if (serial !== revision) return;
+    const item = items.find(entry => entry.client === client);
+    if (copied) {
+      item.copy.textContent = "已复制";
+      status.textContent = "已复制 " + client.name + " 的提示词";
+    } else {
+      prompt.scrollIntoView({block: "nearest"});
+      status.textContent = "已选中文字，请按 ⌘C、Ctrl+C 或长按复制。";
+    }
+  }
+
+  function refresh() {
+    const pet = edition(selected);
+    prepareCompat(pet.compat);
+    picker.value = String(selected);
+    mode.value = dancing ? "dance" : "daily";
+    find("#client-thumb").className = "thumb " + pets[selected].accent;
+    find("#client-thumb .sprite").style.backgroundImage = `url("${pet.atlas}")`;
+    for (const {client, link, copy} of items) {
+      const source = client.legacy ? pet.compat : pet;
+      const isAtlas = client.file === "atlas";
+      link.href = source[client.file];
+      link.download = source.id + (isAtlas ? ".webp" : ".zip");
+      link.title = link.download + " · " + sizeLabel({bytes: isAtlas ? source.length : source.bytes});
+      link.setAttribute("aria-label", "下载 " + client.name + " 的" + pet.title + " " + client.label);
+      copy.setAttribute("aria-label", "复制 " + client.name + " 的" + pet.title + "提示词");
+    }
+    highlight(active);
+  }
+
+  pets.forEach((pet, i) => picker.add(new Option(pet.name, String(i))));
+  mode.disabled = !canDance;
+  for (const client of petClients) {
+    const tr = document.createElement("tr");
+    tr.dataset.client = client.id;
+    tr.innerHTML = `
+      <th scope="row"><button class="client-pick" type="button"><span><strong></strong><small></small></span><em></em></button></th>
+      <td><a class="client-file" download><svg aria-hidden="true"><use href="#download"/></svg><span></span></a></td>
+      <td><button class="client-copy" type="button">复制</button></td>`;
+    const button = tr.querySelector(".client-pick");
+    const copy = tr.querySelector(".client-copy");
+    const link = tr.querySelector("a");
+    button.querySelector("strong").textContent = client.name;
+    button.querySelector("small").textContent = client.host;
+    button.querySelector("em").textContent = client.type;
+    if (client.type === "社区") tr.classList.add("community");
+    link.querySelector("span").textContent = client.label;
+    link.addEventListener("click", async event => {
+      highlight(client);
+      if (client.file !== "atlas" || link.protocol !== "file:") return;
+      event.preventDefault();
+      const pet = edition(selected);
+      const serial = revision;
+      status.textContent = "正在读取本地图集…";
+      try {
+        const url = await localAtlasURL(client.legacy ? pet.compat : pet, client.legacy);
+        if (serial !== revision || !dialog.open) return;
+        link.href = url;
+        link.click();
+      } catch (error) {
+        if (serial === revision) status.textContent = error.message;
+      }
+    });
+    button.addEventListener("click", () => highlight(client, true));
+    copy.addEventListener("click", () => copyPrompt(client));
+    find("#client-list").append(tr);
+    items.push({client, tr, button, link, copy});
+  }
+  picker.addEventListener("change", () => {
+    selectPet(Number(picker.value));
+    refresh();
+  });
+  mode.addEventListener("change", () => {
+    setEdition(mode.value === "dance");
+    selectPet(selected);
+    refresh();
+  });
+  find("#prompt-copy").addEventListener("click", () => copyPrompt(active));
+  setUpDialog("clients", refresh);
+  dialog.addEventListener("close", () => { revision++; dialog.scrollTop = 0; });
+  find("#clients-footer").addEventListener("click", () => find("#clients-open").click());
+  find("#guide-clients").addEventListener("click", () => {
+    find("#guide").close();
+    find("#clients-open").click();
+  });
+}
+
 function setUpBatch() {
   const list = find("#batch-list");
   const toggle = find("#batch-toggle");
@@ -523,6 +656,7 @@ function init() {
   setUpDialog("credits");
   setUpDancing();
   setUpBatch();
+  setUpClients();
   find("#picker").hidden = false;
   window.addEventListener("hashchange", previewFromLink);
   previewFromLink();

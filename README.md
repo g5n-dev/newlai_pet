@@ -11,7 +11,8 @@
     <a href="downloads/niulai-gallery.zip?raw=true"><strong>下载离线图鉴</strong></a>　·　
     <a href="downloads/niulai-dance-all.zip?raw=true"><strong>舞蹈版合集</strong></a>　·　
     <a href="downloads/niulai-all.zip?raw=true"><strong>日常版合集</strong></a>　·　
-    <a href="#安装">安装指南</a>
+    <a href="#客户端与提示词"><strong>客户端下载表与提示词</strong></a>　·　
+    <a href="#安装">Codex 安装</a>
   </p>
 </div>
 
@@ -19,15 +20,60 @@
 
 **日常版**保留每只牛的小习惯。**舞蹈版**把工作换成摇花手，把复核换成摇肩探头，拖动时还能左右滑步。两版都有抖耳、扑屏和十六向注视，两只黑白奶牛的专属动作也都保留。
 
-| 小牛 | 它在忙什么 | 日常版 | 舞蹈版 |
+| 小牛 | 它在忙什么 | 日常版 | 舞蹈版 | 安装提示词 |
+|:---|:---|:---:|:---:|:---:|
+| [放空版](pets/niulai-fangkong-daily-v2/) | 歪着脑袋举起小粉拳，耳朵先反应过来 | [下载](downloads/niulai-fangkong-daily-v2.zip?raw=true) | [下载](downloads/niulai-fangkong-dance-v2.zip?raw=true) | [日常](docs/install/niulai-fangkong-daily-v2.md) · [舞蹈](docs/install/niulai-fangkong-dance-v2.md) |
+| [问号脸](pets/niulai-bw-blank-daily-v2/) | 头一歪，眼斑和鼻梁拼出问号。身子转了一圈，问号还在原处 | [下载](downloads/niulai-bw-blank-daily-v2.zip?raw=true) | [下载](downloads/niulai-bw-blank-dance-v2.zip?raw=true) | [日常](docs/install/niulai-bw-blank-daily-v2.md) · [舞蹈](docs/install/niulai-bw-blank-dance-v2.md) |
+| [爱心鼻](pets/niulai-bw-cool-daily-v2/) | 指指鼻尖，双手托脸。鼻头红成大爱心，双掌伸向你，再害羞地抱住自己 | [下载](downloads/niulai-bw-cool-daily-v2.zip?raw=true) | [下载](downloads/niulai-bw-cool-dance-v2.zip?raw=true) | [日常](docs/install/niulai-bw-cool-daily-v2.md) · [舞蹈](docs/install/niulai-bw-cool-dance-v2.md) |
+| [高地卷](pets/niulai-highland-daily-v2/) | 扒开厚刘海，从缝里看你 | [下载](downloads/niulai-highland-daily-v2.zip?raw=true) | [下载](downloads/niulai-highland-dance-v2.zip?raw=true) | [日常](docs/install/niulai-highland-daily-v2.md) · [舞蹈](docs/install/niulai-highland-dance-v2.md) |
+| [困困包](pets/niulai-dozy-daily-v2/) | 眼睛都快闭上了，耳朵还在听 | [下载](downloads/niulai-dozy-daily-v2.zip?raw=true) | [下载](downloads/niulai-dozy-dance-v2.zip?raw=true) | [日常](docs/install/niulai-dozy-daily-v2.md) · [舞蹈](docs/install/niulai-dozy-dance-v2.md) |
+| [扭扭舞](pets/niulai-groove-daily-v2/) | 头顶一撮呆毛，等你时偷偷扭屁股 | [下载](downloads/niulai-groove-daily-v2.zip?raw=true) | [下载](downloads/niulai-groove-dance-v2.zip?raw=true) | [日常](docs/install/niulai-groove-daily-v2.md) · [舞蹈](docs/install/niulai-groove-dance-v2.md) |
+| [经典侧眼](pets/niulai-interactive-daily-v2/) | 一脸不情愿，小手敲起空气键盘倒是飞快 | [下载](downloads/niulai-interactive-daily-v2.zip?raw=true) | [下载](downloads/niulai-interactive-dance-v2.zip?raw=true) | [日常](docs/install/niulai-interactive-daily-v2.md) · [舞蹈](docs/install/niulai-interactive-dance-v2.md) |
+
+## 客户端与提示词
+
+**先选小牛，再选客户端。** [离线图鉴](downloads/niulai-gallery.zip?raw=true)解压后打开 `niulai-gallery.html`，点小牛旁的 **复制提示词**。在同一行点文件名下载，点「复制」取得匹配这只小牛、版本和客户端的提示词。需要在网页上传时，直接保存 WebP 原文件。
+
+下表用 **爱心鼻 · 舞蹈版** 举例。换角色请用上表的「安装提示词」，每一版都有单独的下载表和可复制代码块。
+
+| 客户端 | 使用方式 | 下载 | 复制提示词 |
 |:---|:---|:---:|:---:|
-| [放空版](pets/niulai-fangkong-daily-v2/) | 歪着脑袋举起小粉拳，耳朵先反应过来 | [下载](downloads/niulai-fangkong-daily-v2.zip?raw=true) | [下载](downloads/niulai-fangkong-dance-v2.zip?raw=true) |
-| [问号脸](pets/niulai-bw-blank-daily-v2/) | 头一歪，眼斑和鼻梁拼出问号。身子转了一圈，问号还在原处 | [下载](downloads/niulai-bw-blank-daily-v2.zip?raw=true) | [下载](downloads/niulai-bw-blank-dance-v2.zip?raw=true) |
-| [爱心鼻](pets/niulai-bw-cool-daily-v2/) | 指指鼻尖，双手托脸。鼻头红成大爱心，双掌伸向你，再害羞地抱住自己 | [下载](downloads/niulai-bw-cool-daily-v2.zip?raw=true) | [下载](downloads/niulai-bw-cool-dance-v2.zip?raw=true) |
-| [高地卷](pets/niulai-highland-daily-v2/) | 扒开厚刘海，从缝里看你 | [下载](downloads/niulai-highland-daily-v2.zip?raw=true) | [下载](downloads/niulai-highland-dance-v2.zip?raw=true) |
-| [困困包](pets/niulai-dozy-daily-v2/) | 眼睛都快闭上了，耳朵还在听 | [下载](downloads/niulai-dozy-daily-v2.zip?raw=true) | [下载](downloads/niulai-dozy-dance-v2.zip?raw=true) |
-| [扭扭舞](pets/niulai-groove-daily-v2/) | 头顶一撮呆毛，等你时偷偷扭屁股 | [下载](downloads/niulai-groove-daily-v2.zip?raw=true) | [下载](downloads/niulai-groove-dance-v2.zip?raw=true) |
-| [经典侧眼](pets/niulai-interactive-daily-v2/) | 一脸不情愿，小手敲起空气键盘倒是飞快 | [下载](downloads/niulai-interactive-daily-v2.zip?raw=true) | [下载](downloads/niulai-interactive-dance-v2.zip?raw=true) |
+| [Codex / Codex CLI](https://learn.chatgpt.com/docs/pets) | 本地宠物库，CLI 输入 `/pets` 选择 | [11 行 ZIP](downloads/niulai-bw-cool-dance-v2.zip?raw=true) | [安装](docs/install/niulai-bw-cool-dance-v2.md#codex) |
+| [ChatGPT 桌面端](https://learn.chatgpt.com/docs/pets?surface=app) | 支持本地 hatch-pet 时，在「设置 → Pets」创建会话并粘贴提示词。已有同款可直接刷新 | [11 行 ZIP](downloads/niulai-bw-cool-dance-v2.zip?raw=true) | [安装](docs/install/niulai-bw-cool-dance-v2.md#desktop) |
+| [ChatGPT 网页版](https://learn.chatgpt.com/docs/pets) | 在「设置 → 个性化 → 宠物 → 上传宠物」选择 WebP。无需复制提示词 | [9 行 WebP](gallery/v1/niulai-bw-cool-dance-v1.webp?raw=true) | [校验](docs/install/niulai-bw-cool-dance-v2.md#web) |
+| ChatGPT Work | 有 Pets 工具时，以文件形式附上 WebP，先校验和预览 | [11 行 WebP](pets/niulai-bw-cool-dance-v2/spritesheet.webp?raw=true) | [预览](docs/install/niulai-bw-cool-dance-v2.md#work) |
+| DeepSeek Harness | 社区 [dsh-pet](https://github.com/Luv061211/dsh-pet/blob/master/docs/PET_PACKS.md) 导入解压后的目录 | [11 行 ZIP](downloads/niulai-bw-cool-dance-v2.zip?raw=true) | [导入](docs/install/niulai-bw-cool-dance-v2.md#deepseek) |
+| Claude Code | macOS 社区 [claude-pet](https://github.com/daghlny/claude-pet) 加载小牛目录 | [11 行 ZIP](downloads/niulai-bw-cool-dance-v2.zip?raw=true) | [导入](docs/install/niulai-bw-cool-dance-v2.md#claude) |
+| 豆包电脑版 | 独立的社区桌宠 [DoubaoPet](https://github.com/pengchujin/doubao-desktop-pet)，在托盘选择形象 | [11 行 ZIP](downloads/niulai-bw-cool-dance-v2.zip?raw=true) | [导入](docs/install/niulai-bw-cool-dance-v2.md#doubao) |
+| Cursor、Gemini CLI、OpenCode 等 | 需要已接入的 [Agent Pets](https://github.com/ifBars/agent-pets)，遵循其 [9 行格式](https://github.com/ifBars/agent-pets/blob/main/PET_CREATION.md) | [9 行 ZIP](downloads/niulai-bw-cool-dance-v1.zip?raw=true) | [导入](docs/install/niulai-bw-cool-dance-v2.md#agents) |
+
+> [!NOTE]
+> 桌面端的本地宠物和网页上传的宠物分别管理。可用入口取决于账号、工作区和客户端版本。社区条目只适用于表中对应的桌宠系统。普通聊天框粘贴提示词不会自动获得悬浮桌宠功能。第三方兼容性按公开的导入格式和读取逻辑核对，实际事件和动画由宿主决定。
+>
+> 下载包保留了原作的 [LICENSE](LICENSE) 与署名。原许可限定个人非商业 Codex 桌宠用途。请仅在另有相应授权时用于其他客户端。
+
+<details>
+<summary><strong>直接复制示例 · 给 Codex 安装舞蹈版爱心鼻</strong></summary>
+
+在有本地文件操作权限的会话中粘贴下方内容。若不能联网，可以先附上[这只小牛的 ZIP](downloads/niulai-bw-cool-dance-v2.zip?raw=true)。
+
+```text
+目标为 Codex，小牛是「牛来·爱心鼻 · 舞蹈版」。
+请在本机给 Codex 安装这只桌宠。将小牛目录放入 CODEX_HOME 下的 pets，未设置时用用户主目录的 .codex/pets。检查目录内直接包含 pet.json 和 spritesheet.webp，再告诉我怎样刷新宠物列表或在 Codex CLI 输入 /pets 选择。
+先确认已具备对应的 Pet 功能和使用授权。优先用所附原包，缺少时可用下方地址。核对 SHA-256 和目录名，检查包内校验清单。保留 LICENSE 和原署名。同名已存在时跳过。不要覆盖、删除、切换宠物、安装其他软件或运行包内脚本。无法操作本机时给我手动步骤。
+目录  niulai-bw-cool-dance-v2
+原件  https://raw.githubusercontent.com/g5n-dev/newlai_pet/main/downloads/niulai-bw-cool-dance-v2.zip
+SHA-256  029f9189ba35e67d7309d51a735bded9cc9c5b8f833fa40bd5f4dae058e2a56a
+```
+
+</details>
+
+<details>
+<summary>看看客户端下载表</summary>
+
+[![下载表实拍，可切换小牛和日常版、舞蹈版，下载匹配的 ZIP 或 WebP 并复制提示词](docs/niulai-clients.png)](downloads/niulai-gallery.zip?raw=true)
+
+</details>
 
 ## 先看看它们怎么跳
 
@@ -96,7 +142,7 @@ Expand-Archive .\niulai-bw-cool-dance-v2.zip -DestinationPath (Join-Path $codexD
 
 ## 制作与维护
 
-每个安装包使用 Codex v2 的透明 WebP 图集。单格为 192 × 208 像素，8 列 × 11 行，包含 57 帧动作、16 个注视方向和 1 个中立姿势。各角色目录里都有 GIF、完整图集和验收记录。
+标准安装包使用 Codex v2 的透明 WebP 图集。单格为 192 × 208 像素，8 列 × 11 行，包含 57 帧动作、16 个注视方向和 1 个中立姿势。兼容版图集为 8 列 × 9 行，保留原有的 57 帧动作。两种规格的 28 张图集都通过了 [ChatGPT Pets 格式校验](docs/work-pets.json)。各角色目录里都有 GIF、完整图集和验收记录。
 
 - [角色与动作配方](pet-projects/) · [构建图鉴和运行测试](pet-projects/README.md#构建与测试) · [更新记录](CHANGELOG.md)
 - [Pet Factory](skills/pet-factory/) · [从一张角色图开始制作](docs/pet-factory/quickstart.md) · [动作设计](skills/pet-factory/references/motion-directing.md)
