@@ -1,8 +1,6 @@
-NiuLai Combined License
+牛来牧场使用许可
 
 Code and metadata
-
-Copyright (c) 2026 sadlywo
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of the release tooling and metadata files in this repository, to deal in
@@ -11,9 +9,9 @@ merge, publish, distribute, sublicense, and/or sell copies, subject to the
 condition that this notice is included in substantial portions of the code.
 The code and metadata are provided "as is", without warranty of any kind.
 
-Original generated mascot artwork
+Pet artwork
 
-The NiuLai spritesheet, previews, and presentation artwork may be used,
+The spritesheets, previews, and presentation artwork may be used,
 shared, and modified for personal and non-commercial Codex pet use, provided
 that attribution to this repository is retained. Commercial redistribution,
 character merchandising, and resale require separate permission from the
@@ -21,7 +19,6 @@ repository owner.
 
 Reference images
 
-Third-party reference images are not included in this repository and are not
-covered by this license. NiuLai is an original generated mascot inspired only
-by broad mood and proportions; this license grants no rights to third-party
-characters, memes, trademarks, or source artwork.
+Third-party reference images are not covered by this license. This license
+grants no rights to third-party characters, memes, trademarks, or source
+artwork.

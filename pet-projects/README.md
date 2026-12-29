@@ -6,7 +6,7 @@
 
 | 角色 | 造型依据 | 基础表演 | 完成图集 |
 | --- | --- | --- | --- |
-| 放空版 | [经授权导入的原有桌宠](../pets/niulai-fangkong-daily-v2/SOURCE_ATTRIBUTION.md) | 举拳、歪头、背身扭胯 | [日常](../pets/niulai-fangkong-daily-v2/assets/contact-sheet.png) · [舞蹈](../pets/niulai-fangkong-dance-v2/assets/contact-sheet.png) |
+| 放空版 | [小粉拳、歪头和放空的眼神](niulai-fangkong-v2/SOURCE_ATTRIBUTION.md) | 举拳、歪头、背身扭胯 | [日常](../pets/niulai-fangkong-daily-v2/assets/contact-sheet.png) · [舞蹈](../pets/niulai-fangkong-dance-v2/assets/contact-sheet.png) |
 | 问号脸 | [横向问号、粉色光脚](niulai-bw-blank-v2/project.json) | [歪头举拳](niulai-bw-blank-v2/motion-plan.json) | [日常](../pets/niulai-bw-blank-daily-v2/assets/contact-sheet.png) · [舞蹈](../pets/niulai-bw-blank-dance-v2/assets/contact-sheet.png) |
 | 爱心鼻 | [黑白花纹、心形鼻斑](niulai-bw-cool-v2/project.json) | [眯眼侧看、敲键盘](niulai-bw-cool-v2/motion-plan.json) | [日常](../pets/niulai-bw-cool-daily-v2/assets/contact-sheet.png) · [舞蹈](../pets/niulai-bw-cool-dance-v2/assets/contact-sheet.png) |
 | 高地卷 | [长卷毛、横向弯角](niulai-highland-v2/project.json) | [拨开刘海偷看](niulai-highland-v2/motion-plan.json) | [日常](../pets/niulai-highland-daily-v2/assets/contact-sheet.png) · [舞蹈](../pets/niulai-highland-dance-v2/assets/contact-sheet.png) |
@@ -14,7 +14,9 @@
 | 扭扭舞 | [上翘呆毛、半眯眼](niulai-groove-v2/project.json) | [背身扭胯、交叉推手](niulai-groove-v2/motion-plan.json) | [日常](../pets/niulai-groove-daily-v2/assets/contact-sheet.png) · [舞蹈](../pets/niulai-groove-dance-v2/assets/contact-sheet.png) |
 | 经典侧眼 | [橘毛牛互动版](niulai-interactive-v2/project.json) | [空气键盘、抱臂跺蹄](niulai-interactive-v2/motion-plan.json) | [日常](../pets/niulai-interactive-daily-v2/assets/contact-sheet.png) · [舞蹈](../pets/niulai-interactive-dance-v2/assets/contact-sheet.png) |
 
-角色目录的 `project.json` 和 `motion-plan.json` 描述基础样本。[舞蹈及专属动作表](dance.json) 记录新版每一拍的姿势和需要保持稳定的部位。已有图集的放空版直接沿用授权样本。旧的互动版继续作为 Pet Factory 的公开制作样例。
+角色目录的 `project.json` 和 `motion-plan.json` 描述基础样本。[舞蹈及专属动作表](dance.json) 记录新版每一拍的姿势和需要保持稳定的部位。放空版直接沿用已有图集。旧的互动版继续作为 Pet Factory 的公开制作样例。
+
+制作日常版和舞蹈版时，`scripts/package_editions.py` 按 `project.json` 的 `distribution` 配置读取许可和素材说明。放空版没有制作配置，直接读取其角色目录中的 `LICENSE` 和 `SOURCE_ATTRIBUTION.md`。
 
 | 状态 | 帧数 | 日常版 | 舞蹈版 |
 | --- | ---: | --- | --- |

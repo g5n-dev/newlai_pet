@@ -216,7 +216,7 @@ def build(root: Path = ROOT, *, portable: bool = False) -> dict[Path, bytes]:
 - 在 ChatGPT 网页版的「设置 → 个性化 → 宠物」中上传本目录的 spritesheet.webp 原文件。
 - 已配置 Agent Pets 的用户可把本目录放到 ~/.codex/pets/，再在 Agent Pets 中选择 {legacy_id}。已有同款时请先检查，避免同时安装 9 行和 11 行版本。
 
-请保留原署名并遵守 LICENSE 和 SOURCE_ATTRIBUTION.md。格式兼容不改变授权范围。
+请保留并遵循随包的 LICENSE 和 SOURCE_ATTRIBUTION.md。格式兼容不改变授权范围。
 """.encode()
         files["SHA256SUMS"] = checksums(files)
         payload = archive({f"{legacy_id}/{name}": data for name, data in files.items()})

@@ -1,5 +1,5 @@
 # 牛来·高地卷
 
-将项目原有的立体玩偶风格延伸为栗棕长毛的高地牛，配独立表演和注视图。
+高地卷是一只栗棕色长毛高地牛。它会拨开厚刘海偷看，图集包含九组动作和十六向注视。
 
-保留 [sadlywo 的 NiuLai](https://github.com/sadlywo/niulai-codex-pet) 署名与 LICENSE 限制，仅供个人非商业使用。
+美术素材仅供个人非商业 Codex 桌宠使用。使用范围见随包 LICENSE。

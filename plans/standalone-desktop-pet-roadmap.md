@@ -34,15 +34,15 @@ G0a 同时冻结许可分层：新写的 `desktop/` 程序代码使用独立代�
 
 ### G0a/G0b — 产品身份与独立分发权利批准（fail-closed）
 
-当前根目录 `spritesheet.webp`、`assets/`、`previews/` 的上游许可只明确覆盖个人、非商业 **Codex pet** 使用。它们不得因为名称、格式或路径变化而进入独立 EXE/MSI/APP/DMG。
+当前根目录 `spritesheet.webp`、`assets/`、`previews/` 的现有许可只明确覆盖个人、非商业 **Codex pet** 使用。它们不得因为名称、格式或路径变化而进入独立 EXE/MSI/APP/DMG。
 
-G0a 必须先于 S1：选择并冻结产品路线、产品名、角色名和 bundle identifier。路线 A 使用获准的上游衍生角色；路线 B 使用经过非衍生审查的全新角色。若路线 B 需要更名，必须在 S1 之前完成，不能在 alpha 后迁移身份。
+G0a 必须先于 S1：选择并冻结产品路线、产品名、角色名和 bundle identifier。路线 A 使用取得授权的现有角色；路线 B 使用经过非衍生审查的全新角色。若路线 B 需要更名，必须在 S1 之前完成，不能在 alpha 后迁移身份。
 
 G0b 的证据收集可从 G0a 后立即进行；仓库 PR 要等 G10 建立保护后再提交，并可与 S2–S11 通用运行时开发并行，但必须先于 S12。G0b 不是可由普通 PR 自证的布尔值。通过条件必须同时满足：
 
-1. 路线 A：`sadlywo` 的可核验书面授权明确允许修改并以免费、非商业独立 Windows/macOS 桌宠分发；或路线 B：产品负责人批准改用权利完全自有、经过非衍生审查的新角色。
-2. 路线 A 还必须证明当前衍生图集每次修改/生成的作者授权、工具条款、输入来源和输出哈希；上游许可不能替代对新增衍生字节的来源证明。路线 B 对全部视觉字节提供同等级 clean-room chain。
-3. 独立权利审阅者核对授权原件、衍生来源或全新素材来源链；实现者不能自批。
+1. 路线 A：素材权利人的可核验书面授权明确允许修改并以免费、非商业独立 Windows/macOS 桌宠分发；或路线 B：产品负责人批准改用权利完全自有、经过非衍生审查的新角色。
+2. 路线 A 还必须证明当前图集每次修改/生成的作者授权、工具条款、输入来源和输出哈希；现有许可不能替代对新增素材的来源证明。路线 B 对全部视觉字节提供同等级 clean-room chain。
+3. 独立权利审阅者核对授权原件和素材来源链；实现者不能自批。
 4. `rights-review.json` 保存独立审阅结论、被审阅证据摘要与审阅者身份；实现者、素材作者和该次发布触发者不得担任此独立审阅者。
 5. 仓库保存机器可读清单；授权原件可私下保存，但必须保存不可变摘要与审阅者可核验位置。该 PR 由 branch rules 强制要求 rights CODEOWNER 批准，普通字段修改不能绕过。
 
@@ -286,7 +286,7 @@ channel 变更必须来自固定 `desktop-channel.yml`，顺序为 `desktop-rele
 
 | ID | 硬前置 | 消费产物 | Owned paths | 禁止修改 | 可并行组 |
 |---|---|---|---|---|---|
-| G0a | 无 | 上游许可现状、产品决策 | `docs/desktop/product-decision.md` | 代码、素材字节 | 首个串行门禁 |
+| G0a | 无 | 素材许可现状、产品决策 | `docs/desktop/product-decision.md` | 代码、素材字节 | 首个串行门禁 |
 | G0b | G0a,G10 | 固定产品路线、外部证据/clean-room 来源 | `docs/desktop/rights/**`, `scripts/verify-desktop-rights.mjs` | CODEOWNERS、生产 bundle、根素材 | R（可与 S2–S11 并行） |
 | S1 | G0a | 冻结产品身份、本计划 | `desktop/package*.json`, `desktop/*config*`, `desktop/index.html`, `desktop/src/main.ts`, `desktop/src-tauri/{Cargo*,build.rs,tauri.conf.json}`, `desktop/src-tauri/src/{lib.rs,main.rs}`, 基础 capability/目录 | 根宠物包 | 串行 |
 | S10a | S1 | 稳定 scripts/lockfiles | `.github/workflows/{ci,native-webview,native-os}.yml`、`.github/{CODEOWNERS,branch-protection-main.json,pull_request_template.md}`、`.github/checklists/{_schema,_templates}/**`、`docs/desktop/{review-roles,test-hosts}/**`、`scripts/native-test/{engine,drivers,probes,schemas,controller}/**`、`scripts/verify-branch-protection/**`、`validation/desktop/S10a/**` | feature scenarios/checklists、package/lock/Cargo/Tauri config | CI 代码步骤 |
@@ -373,9 +373,9 @@ G15r → S15r2 → G15r2c → S15r2b → G15r2b → S15r2s  # 可选、独立的
 ### G0a — 路线与产品身份冻结
 
 **分支**：`desktop/00a-product-decision`。**模型**：默认 + 产品负责人。
-**输入**：根 `LICENSE`、`SOURCE_ATTRIBUTION.md`、固定上游提交；不得假设用户拥有额外权利。
+**输入**：根 `LICENSE`、`SOURCE_ATTRIBUTION.md`、对应版本的素材记录；不得假设用户拥有额外权利。
 
-先记录失败事实：现有授权文本没有覆盖独立 Windows/macOS 桌宠。随后只做二选一决策：路线 A 保留 `NewLai Pet` 并获取上游授权；路线 B 改用 clean-room original 角色，并在此处冻结最终产品名、角色名、bundle ID、视觉差异准则和素材交付合同。决策文件包含负责人、日期、依据和 superseded 分支列表。
+先记录失败事实：现有授权文本没有覆盖独立 Windows/macOS 桌宠。随后只做二选一决策：路线 A 保留 `NewLai Pet` 并获取素材权利人的授权；路线 B 改用 clean-room original 角色，并在此处冻结最终产品名、角色名、bundle ID、视觉差异准则和素材交付合同。决策文件包含负责人、日期、依据和 superseded 分支列表。
 
 退出：产品负责人签署 `docs/desktop/product-decision.md`，身份字段无占位符；S1 才可创建。此步不代表素材权利已批准。
 回滚：S1 前可用新 G0a 决策 supersede；S1 后变更身份必须另立迁移步骤，不能原地改历史。

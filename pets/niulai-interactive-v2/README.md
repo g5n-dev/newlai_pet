@@ -6,8 +6,6 @@
 
 <p align="center"><strong>还是那头不想营业的牛，只是这次它更会演了。</strong></p>
 
-> 这是基于 [sadlywo/niulai-codex-pet](https://github.com/sadlywo/niulai-codex-pet) 制作的非官方、非商业衍生版。来源、修改说明与许可边界见 [SOURCE_ATTRIBUTION.md](SOURCE_ATTRIBUTION.md) 和 [LICENSE](LICENSE)。
-
 ## 动作设计
 
 这版没有换角色，也没有改变牛来的厌世毛绒气质。重点是把 Codex 已有状态编成更完整、更有喜剧节奏的小表演：
@@ -74,8 +72,4 @@ cp pet.json spritesheet.webp LICENSE SOURCE_ATTRIBUTION.md ~/.codex/pets/niulai-
 
 ## 许可
 
-美术资产仅允许用于个人、非商业的 Codex 宠物使用，并须保留上游署名。商业再分发、角色周边与转售需要另行取得上游作者许可。代码和元数据适用 `LICENSE` 中单独列出的条款；不要将整个包误认为 MIT 或其他宽松许可项目。
-
-- 上游作者：`sadlywo`
-- 上游仓库：[sadlywo/niulai-codex-pet](https://github.com/sadlywo/niulai-codex-pet)
-- 固定来源提交：`177fd67dab1db63c7d82b1c1704e3959312afd17`
+美术素材仅供个人非商业 Codex 桌宠使用。请保留 [LICENSE](LICENSE) 和[版本说明](SOURCE_ATTRIBUTION.md)。代码和元数据适用许可文件中的单独条款。

@@ -41,9 +41,7 @@
     "artworkRights": "licensed",
     "licensePath": "LICENSE",
     "attributionPath": "SOURCE_ATTRIBUTION.md",
-    "attributions": [
-      "Original NiuLai artwork © 2026 sadlywo — https://github.com/sadlywo/niulai-codex-pet"
-    ],
+    "attributions": [],
     "publicReleaseApproved": true
   }
 }

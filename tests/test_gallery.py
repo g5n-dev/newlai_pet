@@ -102,6 +102,30 @@ class GalleryTest(unittest.TestCase):
                 builder.digest(data), builder.digest(path.read_bytes()), path.name
             )
 
+    def test_edition_notices_match_project(self):
+        for entry in ENTRIES:
+            folder = ROOT / "pet-projects" / entry["sourceId"]
+            config = folder / "project.json"
+            dist = (
+                json.loads(config.read_bytes())["distribution"]
+                if config.exists()
+                else {}
+            )
+            license_file = folder / dist.get("licensePath", "LICENSE")
+            notes = folder / dist.get("attributionPath", "SOURCE_ATTRIBUTION.md")
+            for key, _, _ in VARIANTS:
+                package = source(entry[key])
+                with self.subTest(pet=entry[key]):
+                    self.assertEqual(
+                        (package / "LICENSE").read_bytes(), license_file.read_bytes()
+                    )
+                    contents = (package / "SOURCE_ATTRIBUTION.md").read_text(
+                        encoding="utf-8"
+                    )
+                    base, heading, _ = contents.rpartition("\n\n## ")
+                    self.assertTrue(heading)
+                    self.assertEqual(base, notes.read_text(encoding="utf-8").rstrip())
+
     def test_individual_and_combined_archives(self):
         self.assertEqual(len(ENTRIES), 7)
         self.assertEqual(len(set(ALL_IDS)), 14)
@@ -164,7 +188,10 @@ class GalleryTest(unittest.TestCase):
                         manifest["frame"],
                         dict(width=192, height=208, rows=11, columns=8),
                     )
-                    self.assertIn("sadlywo", data["SOURCE_ATTRIBUTION.md"].decode())
+                    notes = data["SOURCE_ATTRIBUTION.md"].decode()
+                    self.assertIn(f"## {manifest['displayName']}\n", notes)
+                    self.assertIn(entry["sourceId"], notes)
+                    self.assertIn("Codex", data["LICENSE"].decode())
             self.assertCountEqual(expected, complete.namelist())
 
     def test_offline_data_matches_real_packages(self):

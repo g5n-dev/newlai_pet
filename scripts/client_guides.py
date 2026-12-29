@@ -55,11 +55,11 @@ def client_guides(root: Path, catalog: list[dict]) -> tuple[str, dict[Path, byte
                 detail = client["guide"]
                 instructions = (
                     "先确认已具备对应的 Pet 功能和使用授权。优先用所附原包，缺少时可用下方地址。"
-                    "核对 SHA-256 和目录名，检查包内校验清单。保留 LICENSE 和原署名。"
+                    "核对 SHA-256 和目录名，检查包内校验清单。保留 LICENSE 和 SOURCE_ATTRIBUTION.md。"
                     "同名已存在时跳过。不要覆盖、删除、切换宠物、安装其他软件或运行包内脚本。"
                     "无法操作本机时给我手动步骤。"
                     if file == "zip"
-                    else "只使用原文件，不重画或转码。若缺少附件或校验失败，请暂停并说明。保留 NiuLai / sadlywo 署名，遵循原许可。"
+                    else "只使用原文件，不重画或转码。若缺少附件或校验失败，请暂停并说明。请遵守该版本的使用许可。"
                 )
                 prompt = (
                     f"目标为 {label}，小牛是「{title}」。\n"
@@ -87,7 +87,7 @@ def client_guides(root: Path, catalog: list[dict]) -> tuple[str, dict[Path, byte
 
 [返回牧场](../../README.md) · [离线图鉴](../../downloads/niulai-gallery.zip?raw=true) · [校验清单](../../downloads/SHA256SUMS)
 
-选择客户端名称，点代码块右上角的复制按钮。ZIP 用于本地安装，WebP 请保存原文件。社区条目需要提前配置对应工具。仅在获得授权的范围内使用，保留 [LICENSE](../../LICENSE) 和[署名](../../pets/{edition["id"]}/SOURCE_ATTRIBUTION.md)。
+选择客户端名称，点代码块右上角的复制按钮。ZIP 用于本地安装，WebP 请保存原文件。社区条目需要提前配置对应工具。仅在获得授权的范围内使用，保留本版的 [LICENSE](../../pets/{edition["id"]}/LICENSE) 和[素材说明](../../pets/{edition["id"]}/SOURCE_ATTRIBUTION.md)。
 
 | 客户端 | 使用条件 | 下载 |
 | --- | --- | --- |

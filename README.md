@@ -55,7 +55,7 @@
 >
 > 社区条目需要表中的第三方桌宠工具。普通聊天窗口粘贴提示词无法启用悬浮桌宠。第三方兼容性按公开的导入格式和读取逻辑核对，实际事件和动画由宿主决定。
 >
-> 下载包保留了原作的 [LICENSE](LICENSE) 与署名。原许可限定个人非商业 Codex 桌宠用途。请仅在另有相应授权时用于其他客户端。
+> 随包的 [LICENSE](LICENSE) 限定美术素材仅供个人非商业 Codex 桌宠使用。用于其他客户端需另获授权。
 
 <details>
 <summary><strong>直接复制示例 · 给 Codex 安装舞蹈版爱心鼻</strong></summary>
@@ -66,10 +66,10 @@
 目标为 Codex，小牛是「牛来·爱心鼻 · 舞蹈版」。
 先按「牛来·爱心鼻」或 niulai-bw-cool- 前缀查重，检查目标宠物列表及 CODEX_HOME 下的 pets 和 avatars 两个目录。同一角色已有任一版本时，说明版本和兼容性，跳过新增。
 请给 Codex 桌面端安装这只本地宠物。将小牛目录放入 CODEX_HOME 下的 pets，未设置时用用户主目录的 .codex/pets。核对 pet.json 和 1536 × 2288 的 spritesheet.webp，告诉我如何在设置里找到它。只安装到本机，不导入账号或分享。
-先确认已具备对应的 Pet 功能和使用授权。优先用所附原包，缺少时可用下方地址。核对 SHA-256 和目录名，检查包内校验清单。保留 LICENSE 和原署名。同名已存在时跳过。不要覆盖、删除、切换宠物、安装其他软件或运行包内脚本。无法操作本机时给我手动步骤。
+先确认已具备对应的 Pet 功能和使用授权。优先用所附原包，缺少时可用下方地址。核对 SHA-256 和目录名，检查包内校验清单。保留 LICENSE 和 SOURCE_ATTRIBUTION.md。同名已存在时跳过。不要覆盖、删除、切换宠物、安装其他软件或运行包内脚本。无法操作本机时给我手动步骤。
 目录  niulai-bw-cool-dance-v2
 原件  https://raw.githubusercontent.com/g5n-dev/newlai_pet/main/downloads/niulai-bw-cool-dance-v2.zip
-SHA-256  029f9189ba35e67d7309d51a735bded9cc9c5b8f833fa40bd5f4dae058e2a56a
+SHA-256  6d5042730266acee550dd3b15e0e9333bcfa517b0d41a11241cf18b120f97f94
 ```
 
 </details>
@@ -183,9 +183,3 @@ if ($existing) {
 - [角色与动作配方](pet-projects/) · [构建图鉴和运行测试](pet-projects/README.md#构建与测试) · [更新记录](CHANGELOG.md)
 - [Pet Factory](skills/pet-factory/) · [从一张角色图开始制作](docs/pet-factory/quickstart.md) · [动作设计](skills/pet-factory/references/motion-directing.md)
 - 旧版留档有[牛来·互动版 v2.1.0](https://github.com/g5n-dev/newlai_pet/releases/tag/v2.1.0)和[毛绒增强版](pet.json)。图鉴中只保留一个经典侧眼形象。
-
-## 署名与许可
-
-牛来牧场是 [sadlywo 的 NiuLai](https://github.com/sadlywo/niulai-codex-pet) 的非官方衍生作品。© 2026 sadlywo。美术仅供个人非商业 Codex 桌宠使用，请保留 [LICENSE](LICENSE)、[来源说明](SOURCE_ATTRIBUTION.md) 和每只小牛的随包署名。[放空版](pets/niulai-fangkong-daily-v2/SOURCE_ATTRIBUTION.md)和[问号脸](pets/niulai-bw-blank-daily-v2/SOURCE_ATTRIBUTION.md)所用素材已获准在本项目分享。
-
-潜水摇的动作灵感见 [TikTok 年度回顾](https://newsroom.tiktok.com/year-on-tiktok-2026-the-moments-we-already-miss?lang=en-GB)。动画为无声逐帧表演。Pet Factory 工厂代码使用[独立软件许可](skills/pet-factory/LICENSE.txt)。

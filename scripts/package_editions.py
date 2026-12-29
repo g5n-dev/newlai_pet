@@ -187,10 +187,24 @@ def package(entry: dict, runs: Path, mode: str) -> dict[str, bytes]:
             )
         )
     )
-    files["LICENSE"] = (base / "LICENSE").read_bytes()
+    # Use the project's current notices, not copies frozen in private art runs.
+    project = ROOT / "pet-projects" / pet
+    config = project / "project.json"
+    distribution = read(config)["distribution"] if config.is_file() else {}
+    for file, field in (
+        ("LICENSE", "licensePath"),
+        ("SOURCE_ATTRIBUTION.md", "attributionPath"),
+    ):
+        path = (project / distribution.get(field, file)).resolve()
+        if not path.is_relative_to(ROOT) or path.name != file or not path.is_file():
+            raise ValueError(f"{pet} 的 {file} 路径无效")
+        files[file] = path.read_bytes()
+        if not files[file].strip():
+            raise ValueError(f"{pet} 的 {file} 不能为空")
     files["SOURCE_ATTRIBUTION.md"] = (
-        (base / "SOURCE_ATTRIBUTION.md").read_text(encoding="utf-8").rstrip()
-        + f"\n\n## {title}\n\n沿用 {pet} 的基础造型和十六向注视。{len(expected)} 组动作共 {frames} 帧为这套新版重新绘制，使用范围见随附的 LICENSE。\n"
+        files["SOURCE_ATTRIBUTION.md"].decode().rstrip()
+        + f"\n\n## {title}\n\n沿用 {pet} 的基础造型和十六向注视。"
+        + f"本版重绘了 {len(expected)} 组动作，共 {frames} 帧。\n"
     ).encode()
     standby = entry.get("waitingName", "扭胯" if is_dance else "等你回应")
     files["README.md"] = f"""# {title}

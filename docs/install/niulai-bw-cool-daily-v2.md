@@ -2,7 +2,7 @@
 
 [返回牧场](../../README.md) · [离线图鉴](../../downloads/niulai-gallery.zip?raw=true) · [校验清单](../../downloads/SHA256SUMS)
 
-选择客户端名称，点代码块右上角的复制按钮。ZIP 用于本地安装，WebP 请保存原文件。社区条目需要提前配置对应工具。仅在获得授权的范围内使用，保留 [LICENSE](../../LICENSE) 和[署名](../../pets/niulai-bw-cool-daily-v2/SOURCE_ATTRIBUTION.md)。
+选择客户端名称，点代码块右上角的复制按钮。ZIP 用于本地安装，WebP 请保存原文件。社区条目需要提前配置对应工具。仅在获得授权的范围内使用，保留本版的 [LICENSE](../../pets/niulai-bw-cool-daily-v2/LICENSE) 和[素材说明](../../pets/niulai-bw-cool-daily-v2/SOURCE_ATTRIBUTION.md)。
 
 | 客户端 | 使用条件 | 下载 |
 | --- | --- | --- |
@@ -29,10 +29,10 @@
 目标为 Codex，小牛是「牛来·爱心鼻 · 日常版」。
 先按「牛来·爱心鼻」或 niulai-bw-cool- 前缀查重，检查目标宠物列表及 CODEX_HOME 下的 pets 和 avatars 两个目录。同一角色已有任一版本时，说明版本和兼容性，跳过新增。
 请给 Codex 桌面端安装这只本地宠物。将小牛目录放入 CODEX_HOME 下的 pets，未设置时用用户主目录的 .codex/pets。核对 pet.json 和 1536 × 2288 的 spritesheet.webp，告诉我如何在设置里找到它。只安装到本机，不导入账号或分享。
-先确认已具备对应的 Pet 功能和使用授权。优先用所附原包，缺少时可用下方地址。核对 SHA-256 和目录名，检查包内校验清单。保留 LICENSE 和原署名。同名已存在时跳过。不要覆盖、删除、切换宠物、安装其他软件或运行包内脚本。无法操作本机时给我手动步骤。
+先确认已具备对应的 Pet 功能和使用授权。优先用所附原包，缺少时可用下方地址。核对 SHA-256 和目录名，检查包内校验清单。保留 LICENSE 和 SOURCE_ATTRIBUTION.md。同名已存在时跳过。不要覆盖、删除、切换宠物、安装其他软件或运行包内脚本。无法操作本机时给我手动步骤。
 目录  niulai-bw-cool-daily-v2
 原件  https://raw.githubusercontent.com/g5n-dev/newlai_pet/main/downloads/niulai-bw-cool-daily-v2.zip
-SHA-256  d71a84df0307219f813debc3ae49c106dd3b71833091153486e882d9ed4e3933
+SHA-256  d34ef1cb2193e7e9168a339d2f5c6ed4631d0fa7046a47999e59e143b617c74b
 ```
 
 <a id="cli"></a>
@@ -46,10 +46,10 @@ SHA-256  d71a84df0307219f813debc3ae49c106dd3b71833091153486e882d9ed4e3933
 目标为 Codex CLI，小牛是「牛来·爱心鼻 · 日常版」。
 先按「牛来·爱心鼻」或 niulai-bw-cool- 前缀查重，检查目标宠物列表及 CODEX_HOME 下的 pets 和 avatars 两个目录。同一角色已有任一版本时，说明版本和兼容性，跳过新增。
 请为 Codex CLI 安装 9 行版。核对 pet.json 和 1536 × 1872 的 spritesheet.webp。仅在没有同款时将完整目录放入 CODEX_HOME（默认 ~/.codex）下的 pets。不要在 avatars 另装一份。请说明如何在支持图形的终端用 /pets 搜索 niulai。若无法验证预览，请明确说明。
-先确认已具备对应的 Pet 功能和使用授权。优先用所附原包，缺少时可用下方地址。核对 SHA-256 和目录名，检查包内校验清单。保留 LICENSE 和原署名。同名已存在时跳过。不要覆盖、删除、切换宠物、安装其他软件或运行包内脚本。无法操作本机时给我手动步骤。
+先确认已具备对应的 Pet 功能和使用授权。优先用所附原包，缺少时可用下方地址。核对 SHA-256 和目录名，检查包内校验清单。保留 LICENSE 和 SOURCE_ATTRIBUTION.md。同名已存在时跳过。不要覆盖、删除、切换宠物、安装其他软件或运行包内脚本。无法操作本机时给我手动步骤。
 目录  niulai-bw-cool-daily-v1
 原件  https://raw.githubusercontent.com/g5n-dev/newlai_pet/main/downloads/niulai-bw-cool-daily-v1.zip
-SHA-256  6d2c5d5038dcc448534c1c7f4f17f7328c2fef94f3f195f7fcf0f5da37ff5308
+SHA-256  47fcc828e4b70656065c63f2ba243b913bef1d0bbeffe79766d8b2fe5d432002
 ```
 
 <a id="desktop"></a>
@@ -63,10 +63,10 @@ SHA-256  6d2c5d5038dcc448534c1c7f4f17f7328c2fef94f3f195f7fcf0f5da37ff5308
 目标为 ChatGPT 桌面端，小牛是「牛来·爱心鼻 · 日常版」。
 先按「牛来·爱心鼻」或 niulai-bw-cool- 前缀查重，检查目标宠物列表及 CODEX_HOME 下的 pets 和 avatars 两个目录。同一角色已有任一版本时，说明版本和兼容性，跳过新增。
 我想在 ChatGPT 桌面端的本地 Pets 列表里使用这只小牛。先核对当前 hatch-pet 的安装目录，在确认兼容时只将现成的小牛文件夹放进该目录。不要重画、另建云端宠物或发布。完成后提醒我在「设置 → Pets」刷新并选择，用 /pet 唤出。
-先确认已具备对应的 Pet 功能和使用授权。优先用所附原包，缺少时可用下方地址。核对 SHA-256 和目录名，检查包内校验清单。保留 LICENSE 和原署名。同名已存在时跳过。不要覆盖、删除、切换宠物、安装其他软件或运行包内脚本。无法操作本机时给我手动步骤。
+先确认已具备对应的 Pet 功能和使用授权。优先用所附原包，缺少时可用下方地址。核对 SHA-256 和目录名，检查包内校验清单。保留 LICENSE 和 SOURCE_ATTRIBUTION.md。同名已存在时跳过。不要覆盖、删除、切换宠物、安装其他软件或运行包内脚本。无法操作本机时给我手动步骤。
 目录  niulai-bw-cool-daily-v2
 原件  https://raw.githubusercontent.com/g5n-dev/newlai_pet/main/downloads/niulai-bw-cool-daily-v2.zip
-SHA-256  d71a84df0307219f813debc3ae49c106dd3b71833091153486e882d9ed4e3933
+SHA-256  d34ef1cb2193e7e9168a339d2f5c6ed4631d0fa7046a47999e59e143b617c74b
 ```
 
 <a id="web"></a>
@@ -80,7 +80,7 @@ SHA-256  d71a84df0307219f813debc3ae49c106dd3b71833091153486e882d9ed4e3933
 目标为 ChatGPT 网页版，小牛是「牛来·爱心鼻 · 日常版」。
 先按「牛来·爱心鼻」或 niulai-bw-cool- 前缀查重，检查目标客户端的宠物列表。同一角色已有任一版本时，说明版本和兼容性，跳过新增。
 我要在 ChatGPT 网页版上传这只自定义宠物。请检查我附上的透明 WebP 原文件，确认是 1536 × 1872、8 列 9 行、静态且不超过 20 MiB。请指导我在「设置 → 个性化 → 宠物」中上传原文件。若无此入口，请如实说明。不要代我上传。
-只使用原文件，不重画或转码。若缺少附件或校验失败，请暂停并说明。保留 NiuLai / sadlywo 署名，遵循原许可。
+只使用原文件，不重画或转码。若缺少附件或校验失败，请暂停并说明。请遵守该版本的使用许可。
 文件  niulai-bw-cool-daily-v1.webp
 原件  https://raw.githubusercontent.com/g5n-dev/newlai_pet/main/gallery/v1/niulai-bw-cool-daily-v1.webp
 SHA-256  ae1a8f82a8188356fb3a1c3322bd2d75df3e98acbb154b8de45d1ff12f7b41c8
@@ -97,7 +97,7 @@ SHA-256  ae1a8f82a8188356fb3a1c3322bd2d75df3e98acbb154b8de45d1ff12f7b41c8
 目标为 ChatGPT Work，小牛是「牛来·爱心鼻 · 日常版」。
 先按「牛来·爱心鼻」或 niulai-bw-cool- 前缀查重，检查私人库的全部分页，包含名称带「终端」的条目。同一角色已有任一版本时，说明版本和兼容性，跳过新增。
 请用 ChatGPT Work 的 Pets 工具校验并预览我附上的小牛 v2 原始图集。使用现有 1536 × 2288 透明 WebP，保留九组动作、中立帧和十六向注视。先查有无同款，展示抖耳、等待和扑屏。等我确认后再创建，不要替换、激活或分享。没有 Pets 工具时请说明。
-只使用原文件，不重画或转码。若缺少附件或校验失败，请暂停并说明。保留 NiuLai / sadlywo 署名，遵循原许可。
+只使用原文件，不重画或转码。若缺少附件或校验失败，请暂停并说明。请遵守该版本的使用许可。
 文件  niulai-bw-cool-daily-v2.webp
 原件  https://raw.githubusercontent.com/g5n-dev/newlai_pet/main/pets/niulai-bw-cool-daily-v2/spritesheet.webp
 SHA-256  42ab377e87c4a20d166e1a041dabefb8fe3b764ccd75b7b1611a6fc8f6473a5d
@@ -114,10 +114,10 @@ SHA-256  42ab377e87c4a20d166e1a041dabefb8fe3b764ccd75b7b1611a6fc8f6473a5d
 目标为 DeepSeek Harness，小牛是「牛来·爱心鼻 · 日常版」。
 先按「牛来·爱心鼻」或 niulai-bw-cool- 前缀查重，检查目标客户端的宠物列表。同一角色已有任一版本时，说明版本和兼容性，跳过新增。
 请帮我为 DeepSeek Harness 已启用的 Luv061211/dsh-pet 导入这只小牛。核对清单的 8 列 11 行和 192 × 208 单格，使用已配置的宠物根目录，刷新「设置 → Pet」。若只提供图形导入，请告诉我该选哪个文件夹。不要假设普通 DeepSeek 聊天窗口有此功能。
-先确认已具备对应的 Pet 功能和使用授权。优先用所附原包，缺少时可用下方地址。核对 SHA-256 和目录名，检查包内校验清单。保留 LICENSE 和原署名。同名已存在时跳过。不要覆盖、删除、切换宠物、安装其他软件或运行包内脚本。无法操作本机时给我手动步骤。
+先确认已具备对应的 Pet 功能和使用授权。优先用所附原包，缺少时可用下方地址。核对 SHA-256 和目录名，检查包内校验清单。保留 LICENSE 和 SOURCE_ATTRIBUTION.md。同名已存在时跳过。不要覆盖、删除、切换宠物、安装其他软件或运行包内脚本。无法操作本机时给我手动步骤。
 目录  niulai-bw-cool-daily-v2
 原件  https://raw.githubusercontent.com/g5n-dev/newlai_pet/main/downloads/niulai-bw-cool-daily-v2.zip
-SHA-256  d71a84df0307219f813debc3ae49c106dd3b71833091153486e882d9ed4e3933
+SHA-256  d34ef1cb2193e7e9168a339d2f5c6ed4631d0fa7046a47999e59e143b617c74b
 ```
 
 <a id="claude"></a>
@@ -131,10 +131,10 @@ SHA-256  d71a84df0307219f813debc3ae49c106dd3b71833091153486e882d9ed4e3933
 目标为 Claude Code，小牛是「牛来·爱心鼻 · 日常版」。
 先按「牛来·爱心鼻」或 niulai-bw-cool- 前缀查重，检查目标客户端的宠物列表。同一角色已有任一版本时，说明版本和兼容性，跳过新增。
 请给 macOS 上已配置的 daghlny/claude-pet 添加这只小牛，用于 Claude Code 桌宠。使用 CLAUDE_PET_HOME 下的 pets，未设置时用 ~/.claude-pet/pets/。仅添加完整的小牛目录。不要执行会自动切换的 import 命令，不改 Claude Code 的 hooks 或 Buddy。
-先确认已具备对应的 Pet 功能和使用授权。优先用所附原包，缺少时可用下方地址。核对 SHA-256 和目录名，检查包内校验清单。保留 LICENSE 和原署名。同名已存在时跳过。不要覆盖、删除、切换宠物、安装其他软件或运行包内脚本。无法操作本机时给我手动步骤。
+先确认已具备对应的 Pet 功能和使用授权。优先用所附原包，缺少时可用下方地址。核对 SHA-256 和目录名，检查包内校验清单。保留 LICENSE 和 SOURCE_ATTRIBUTION.md。同名已存在时跳过。不要覆盖、删除、切换宠物、安装其他软件或运行包内脚本。无法操作本机时给我手动步骤。
 目录  niulai-bw-cool-daily-v2
 原件  https://raw.githubusercontent.com/g5n-dev/newlai_pet/main/downloads/niulai-bw-cool-daily-v2.zip
-SHA-256  d71a84df0307219f813debc3ae49c106dd3b71833091153486e882d9ed4e3933
+SHA-256  d34ef1cb2193e7e9168a339d2f5c6ed4631d0fa7046a47999e59e143b617c74b
 ```
 
 <a id="doubao"></a>
@@ -148,10 +148,10 @@ SHA-256  d71a84df0307219f813debc3ae49c106dd3b71833091153486e882d9ed4e3933
 目标为 豆包电脑版，小牛是「牛来·爱心鼻 · 日常版」。
 先按「牛来·爱心鼻」或 niulai-bw-cool- 前缀查重，检查目标客户端的宠物列表。同一角色已有任一版本时，说明版本和兼容性，跳过新增。
 请给已安装的 pengchujin/doubao-desktop-pet（DoubaoPet）添加小牛。macOS 放到 ~/Library/Application Support/DoubaoPet/pets/，Windows 放到 %APPDATA%\DoubaoPet\pets\。确认 pet.json 的 rows 为 11，单格 192 × 208，保留 frameCounts，再告诉我怎样在托盘选择形象。不要改动豆包应用。
-先确认已具备对应的 Pet 功能和使用授权。优先用所附原包，缺少时可用下方地址。核对 SHA-256 和目录名，检查包内校验清单。保留 LICENSE 和原署名。同名已存在时跳过。不要覆盖、删除、切换宠物、安装其他软件或运行包内脚本。无法操作本机时给我手动步骤。
+先确认已具备对应的 Pet 功能和使用授权。优先用所附原包，缺少时可用下方地址。核对 SHA-256 和目录名，检查包内校验清单。保留 LICENSE 和 SOURCE_ATTRIBUTION.md。同名已存在时跳过。不要覆盖、删除、切换宠物、安装其他软件或运行包内脚本。无法操作本机时给我手动步骤。
 目录  niulai-bw-cool-daily-v2
 原件  https://raw.githubusercontent.com/g5n-dev/newlai_pet/main/downloads/niulai-bw-cool-daily-v2.zip
-SHA-256  d71a84df0307219f813debc3ae49c106dd3b71833091153486e882d9ed4e3933
+SHA-256  d34ef1cb2193e7e9168a339d2f5c6ed4631d0fa7046a47999e59e143b617c74b
 ```
 
 <a id="agents"></a>
@@ -165,8 +165,8 @@ SHA-256  d71a84df0307219f813debc3ae49c106dd3b71833091153486e882d9ed4e3933
 目标为 Agent Pets，小牛是「牛来·爱心鼻 · 日常版」。
 先按「牛来·爱心鼻」或 niulai-bw-cool- 前缀查重，检查目标宠物列表及 CODEX_HOME 下的 pets 和 avatars 两个目录。同一角色已有任一版本时，说明版本和兼容性，跳过新增。
 请给已安装的 ifBars/agent-pets 添加 8 列 9 行的兼容版小牛。确认图集 1536 × 1872，使用 ~/.codex/pets/ 下的独立目录。先检查是否已经有同款 v2，有就先停下提示可能重复。请说明如何在 Agent Pets 选择它，不调整 Cursor、OpenCode、Gemini CLI 或其他客户端的连接设置。
-先确认已具备对应的 Pet 功能和使用授权。优先用所附原包，缺少时可用下方地址。核对 SHA-256 和目录名，检查包内校验清单。保留 LICENSE 和原署名。同名已存在时跳过。不要覆盖、删除、切换宠物、安装其他软件或运行包内脚本。无法操作本机时给我手动步骤。
+先确认已具备对应的 Pet 功能和使用授权。优先用所附原包，缺少时可用下方地址。核对 SHA-256 和目录名，检查包内校验清单。保留 LICENSE 和 SOURCE_ATTRIBUTION.md。同名已存在时跳过。不要覆盖、删除、切换宠物、安装其他软件或运行包内脚本。无法操作本机时给我手动步骤。
 目录  niulai-bw-cool-daily-v1
 原件  https://raw.githubusercontent.com/g5n-dev/newlai_pet/main/downloads/niulai-bw-cool-daily-v1.zip
-SHA-256  6d2c5d5038dcc448534c1c7f4f17f7328c2fef94f3f195f7fcf0f5da37ff5308
+SHA-256  47fcc828e4b70656065c63f2ba243b913bef1d0bbeffe79766d8b2fe5d432002
 ```
