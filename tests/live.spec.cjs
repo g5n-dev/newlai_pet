@@ -83,7 +83,8 @@ async function verifyPlayer(browser,file,{solo=false,portable=false}={}) {
   page.on("console",m=>{if(m.type()==="error") errors.push(m.text().slice(0,200));});
   page.on("request",r=>{if(r.url().startsWith("http") ||
     (portable && r.url().startsWith("file:") && !r.url().startsWith(file))) errors.push(r.url().slice(0,180));});
-  page.setDefaultTimeout(7000);
+  // A nine-actor pounce is rendered entirely in software on some CI hosts.
+  page.setDefaultTimeout(30000);
   try {
     await page.goto(file);
     if(!solo) {
@@ -204,7 +205,7 @@ async function verifyTouch(browser,file) {
   const page=await browser.newPage({isMobile:true,hasTouch:true,reducedMotion:"reduce",
     viewport:{width:375,height:750}});
   const errors=[];
-  page.setDefaultTimeout(6500);
+  page.setDefaultTimeout(30000);
   page.on("pageerror",e=>errors.push(e.message));
   try {
     await page.goto(file+"#live/highland/kemu3");

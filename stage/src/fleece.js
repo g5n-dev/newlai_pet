@@ -202,22 +202,34 @@ export class Fleece {
     const makeMaterial = defines => new ShaderMaterial({vertexShader,fragmentShader,uniforms,defines});
     const fabric = makeMaterial({});
     const fibers = makeMaterial({FIBERS:1});
-    this.large = batch(scene, new SphereGeometry(1,40,28), 256, fabric);
-    this.small = batch(scene, new SphereGeometry(1,18,13), 2100, fabric);
-    this.fluff = batch(scene, tuftGeometry(5000), 180, fibers);
-    this.fine = batch(scene, tuftGeometry(880), 760, fibers);
-    this.batches = [this.large,this.small,this.fluff,this.fine];
+    const level = (large,small,fluff,fine) => ({
+      large:batch(scene,new SphereGeometry(1,...large),256,fabric),
+      small:batch(scene,new SphereGeometry(1,...small),2100,fabric),
+      fluff:fluff ? batch(scene,tuftGeometry(fluff),180,fibers) : null,
+      fine:fine ? batch(scene,tuftGeometry(fine),760,fibers) : null,
+    });
+    this.close = level([40,28],[18,13],5000,880);
+    this.middle = level([24,16],[11,8],680,96);
+    this.far = level([16,12],[8,6],0,0);
+    this.batches = [this.close,this.middle,this.far].flatMap(Object.values).filter(Boolean);
+    this.detail = this.close;
     this.m = new Matrix4();
     this.actor = 0;
   }
   reset() {
     for (const batch of this.batches) batch.count = 0;
   }
+  // A distant tuft projects to a fraction of a pixel. Keep the procedural
+  // coat colour at every size and reserve dense geometry for close-ups.
+  resolution(pixelsPerMetre) {
+    this.detail = pixelsPerMetre<46 ? this.far : pixelsPerMetre<92 ? this.middle : this.close;
+  }
   piece(at, quaternion, scale, rgb, fur=0, pattern=0, gloss=0) {
     this.m.compose(at,quaternion,scale);
     const major = Math.max(scale.x,scale.y,scale.z)>.345 && Math.min(scale.x,scale.y,scale.z)>.165;
-    this.write(major ? this.large : this.small, rgb, fur, pattern, gloss);
-    if (fur>.12) this.write(major ? this.fluff : this.fine, rgb, fur, pattern, gloss);
+    const {large,small,fluff,fine} = this.detail;
+    this.write(major ? large : small, rgb, fur, pattern, gloss);
+    if (fur>.12 && fluff) this.write(major ? fluff : fine, rgb, fur, pattern, gloss);
   }
   write(batch, rgb, fur, pattern, gloss) {
     const i = batch.count++;
@@ -228,13 +240,15 @@ export class Fleece {
   }
   flush() {
     for (const b of this.batches) {
+      b.visible = b.count>0;
+      if (!b.visible) continue;
       b.instanceMatrix.needsUpdate = b.instanceColor.needsUpdate = b.geometry.attributes.finish.needsUpdate = true;
     }
   }
   dispose() {
+    for(const material of new Set(this.batches.map(b=>b.material))) material.dispose();
     for (const batch of this.batches) {
       batch.geometry.dispose();
-      batch.material.dispose();
       batch.dispose();
     }
   }

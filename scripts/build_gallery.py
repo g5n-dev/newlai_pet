@@ -385,13 +385,15 @@ def build(root: Path = ROOT, *, portable: bool = False) -> dict[Path, bytes]:
     downloads["niulai-gallery.zip"] = archive(
         {"niulai-gallery.html": page}, compress=True
     )
+    stage = stage_page(root)
+    downloads["niulai-stage.zip"] = archive({"niulai-stage.html": stage}, compress=True)
     downloads["SHA256SUMS"] = checksums(downloads)
     result.update(
         {root / "downloads" / name: payload for name, payload in downloads.items()}
     )
     if portable:
         result[root / "dist/niulai-gallery.html"] = page
-        result[root / "dist/niulai-stage.html"] = stage_page(root)
+        result[root / "dist/niulai-stage.html"] = stage
     return result
 
 

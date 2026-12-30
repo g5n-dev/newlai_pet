@@ -45,7 +45,7 @@ python3 scripts/build_gallery.py --portable --check
 python3 -m unittest discover -s tests
 ```
 
-- `downloads/` 包含 14 个十一行标准包、14 个九行兼容包、两套标准包合集和离线图鉴。每个安装目录只含清单、透明图集、说明、许可、署名和校验值。可在 `downloads/` 运行 `shasum -a 256 -c SHA256SUMS`。
+- `downloads/` 包含 14 个十一行标准包、14 个九行兼容包、两套标准包合集、离线图鉴和[轻量舞厅](../downloads/niulai-stage.zip)。每个安装目录只含清单、透明图集、说明、许可、署名和校验值。可在 `downloads/` 运行 `shasum -a 256 -c SHA256SUMS`。
 - 构建脚本生成 `gallery/catalog.js`、`gallery/clients.js`、`gallery/pack-data.js`、`gallery/compat-data.js` 和[逐只安装指南](../docs/install/)。双击根目录 `index.html` 时，浏览器在多选或保存原始 WebP 时才读取本地打包数据。经 HTTP 加载时直接下载相应文件。
 - `dist/niulai-gallery.html` 可独立离线使用，和 `downloads/niulai-gallery.zip` 中的文件相同。预览直接使用安装包里的 WebP 字节。
 - `dist/niulai-stage.html` 是只含 33 支立体舞的轻量离线版。完整图鉴有额外的「原画」分类和 [科目三组合包](../downloads/encore/niulai-encore-all.zip)。
@@ -55,10 +55,10 @@ python3 -m unittest discover -s tests
 
 ## 维护客户端下载表
 
-1. [clients.json](../gallery/clients.json) 记录客户端、启用条件、文档和导入流程。先核对实际宿主的读取格式，社区项目标注「社区」。`zip` 和 `atlas` 对应 11 行，`v1-zip` 和 `v1-atlas` 对应 9 行。更新后重建图鉴，网页与 Markdown 将使用同一份提示词。
+1. [clients.json](../gallery/clients.json) 记录客户端、启用条件、文档和导入流程。[clients.en.json](../gallery/clients.en.json) 按客户端 ID 和角色的 `sourceId` 提供英文文案。先核对实际宿主的读取格式，社区项目标注「社区」。`zip` 和 `atlas` 对应 11 行，`v1-zip` 和 `v1-atlas` 对应 9 行。重建图鉴时会同时生成中英文指南，两版共用下载路径和校验值，图鉴沿用中文提示词。
 2. 仅在更换原始图集时，用安装了 Pillow 和 WebP 编码支持的 Python 运行 `python3 scripts/export_v1.py`。它逐行复制 57 帧并保留透明空格，省去 v2 的中立帧及注视行。用 `python3 scripts/export_v1.py --check` 比对逐格像素和 [双版本来源记录](../gallery/v1/sources.json)。未更换图集时可直接使用已入库的 WebP。
 3. 对精确的发布文件运行 ChatGPT Pets 的 `validate_pet_spritesheet`。按 ID 在 [格式校验记录](../docs/work-pets.json) 保存返回的格式字段及文件 SHA-256。测试会检查图集与记录一致。格式通过只表示图集满足要求，不能代替特定客户端的实机测试。
-4. 构建后同步首页示例，核对提示词中的下载地址与校验值。检查第三方说明及授权范围。图鉴在本地生成提示词，不上传文件、不创建云端宠物、不改客户端设置。
+4. 构建后同步[中文首页](../README.md)和[英文首页](../README.en.md)的选牛表、招牌动图和示例提示词。核对提示词中的下载地址与校验值，检查第三方说明及授权范围。图鉴在本地生成提示词，不上传文件、不创建云端宠物、不改客户端设置。
 
 ### 社区桌宠兼容性
 

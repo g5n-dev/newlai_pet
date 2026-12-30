@@ -22,6 +22,7 @@ BUILD = ROOT / ".pet-runs" / "direct"
 IDS = ("bw-blank", "bw-cool", "highland", "dozy", "groove", "interactive", "fangkong")
 PARTS = {"pet.json", "README.md", "LICENSE", "SOURCE_ATTRIBUTION.md", "spritesheet.webp"}
 COUNTS = [4] * 9 + [8, 8] + [4] * 6
+DANCES = 33
 
 
 def need(condition, message):
@@ -59,6 +60,15 @@ def baseline(key):
     return orig
 
 
+def upgradeable(key, data):
+    # The v2 and 32-dance v3 releases share a folder name. Pin their
+    # complete manifests, not just pet.json or the original artwork.
+    previous = json.loads((ROOT / "pet-projects/native-upgrades.json").read_bytes())
+    return data == baseline(key) or (
+        checks(data) == data["SHA256SUMS"] and sha(data["SHA256SUMS"]) in previous[key]
+    )
+
+
 def make(key, verified):
     package = baseline(key)
     meta = json.loads(package["pet.json"])
@@ -68,17 +78,19 @@ def make(key, verified):
     need(report["sourceHash"] == sha(package["spritesheet.webp"]), "原角色不匹配")
     need(report["sha256"] == sha(blob) and len(blob) == report["bytes"], "新图集摘要异常")
     need(not report["edges"] and not report["components"], "请先检查动作轮廓")
-    need(len(report["tracks"]) == len({m["id"] for m in report["tracks"]}) == 32 and
+    moves = {m["id"]: m for m in report["tracks"]}
+    need(len(report["tracks"]) == len(moves) == DANCES and
+         all(moves.get(k, {}).get("bars") == 4 for k in ("shoulder", "love-options")) and
          all(m["distinct"] >= 6 for m in report["tracks"]), "动作不完整")
     need(blob[:4] == b"RIFF" and blob[8:16] == b"WEBPVP8X" and blob[20] & 2 and
          int.from_bytes(blob[24:27], "little") == 1535 and
          int.from_bytes(blob[27:30], "little") == 3535, "缺少动画或画格尺寸错误")
     need(report["durationMs"] == report["tracks"][-1]["end"] and
          report["frames"] == report["tracks"][-1]["endFrame"], "时间轴不完整")
-    title = meta["displayName"].removesuffix(" · 科目三") + " · 32支舞"
+    title = meta["displayName"].removesuffix(" · 科目三") + f" · {DANCES}支舞"
     meta.update(
         displayName=title, name=title,
-        description="原样小牛。待机轮跳 32 支舞，工作摇花手，复核科目三，悬停扑屏。支持八方向拖动和十六向注视。",
+        description=f"待机轮跳 {DANCES} 支舞，含篮球开场的推山舞和 Love Options。工作摇花手，复核科目三，悬停扑屏。支持八方向拖动和十六向注视。",
         spriteVersionNumber=3, rows=17, frameCounts=COUNTS,
     )
     meta["frame"]["rows"] = 17
@@ -86,12 +98,13 @@ def make(key, verified):
     md = f"""# {title}
 
 保留原宠物的本地 ID。此目录使用 1536 × 3536 的 17 行 v3 图集，适用于支持 v3 和动态 WebP 背景的桌面客户端。
-待机从原来的抖耳朵开始，接着轮跳 32 支舞。整轮 {report["durationMs"] / 1000:.1f} 秒，静音循环。
+待机从抖耳朵开始，接着轮跳 {DANCES} 支舞。整轮 {report["durationMs"] / 1000:.1f} 秒，静音循环。
+推山舞（铁山靠）从交叉运球接到转身顶肩。下一支是按 BESTie《Love Options》副歌改编的十六拍小牛舞。
 工作时摇花手，复核时跳科目三。鼠标移入会扑屏。任务状态、拖动和注视会暂时接管待机格。
 
 ## 拖动
 
-水平拖动是原来的左右滑步。向上是海草舞，向下是电摇嘲讽。左上是打车摇，右上是骑马舞，左下是激光雨，右下是铁山靠。
+水平拖动是原来的左右滑步。向上是海草舞，向下是电摇嘲讽。左上是打车摇，右上是骑马舞，左下是激光雨，右下是推山舞的顶肩动作。
 
 ## 待机舞序
 
@@ -99,7 +112,7 @@ def make(key, verified):
 
 ## 使用范围
 
-32 支舞在图集里。超出原生画格的光效由同机的「牛来特效」透明层绘制。无需打开舞厅。
+{DANCES} 支舞都在图集里。超出原生画格的光效由同机的「牛来特效」透明层绘制。无需打开舞厅。
 只在本机使用。仅供个人非商业用途，请保留原始署名和许可。
 """
     package["pet.json"] = (json.dumps(meta, ensure_ascii=False, indent=2) + "\n").encode()
@@ -217,7 +230,7 @@ def activate(home, verified, operation, use_current, restore):
                  f"自备份后有其他修改 {key}")
         else:
             files = make(key, verified)
-            need(data == files or (operation != "check" and data == baseline(key)),
+            need(data == files or (operation != "check" and upgradeable(key, data)),
                  f"当前目录不属于本次升级范围 {key}")
         new[key] = files
     changed = [key for key in IDS if old[key] != digest_tree(new[key])]

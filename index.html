@@ -116,7 +116,7 @@
   </main>
   <footer class="wrap">
     <button id="clients-footer" aria-haspopup="dialog" aria-controls="clients"><svg><use href="#monitor"/></svg>客户端下载表<span class="divider">·</span>Codex / ChatGPT / 更多</button>
-    <span>仅供个人非商业使用<span class="divider">·</span><button id="credits-open">使用许可</button></span>
+    <button id="credits-open" aria-haspopup="dialog" aria-controls="credits">关于牧场</button>
   </footer>
   <section hidden id="live" aria-label="牛来舞厅"></section>
   <dialog id="clients" aria-labelledby="clients-title">
@@ -146,7 +146,7 @@
         <p id="prompt-status" role="status"></p>
       </section>
     </div>
-    <p class="client-foot">每只牛先装一版，已有同款就复用。「社区」条目需要对应的第三方桌宠。下载与复制均在本地完成，请遵守随包许可及署名要求。</p>
+    <p class="client-foot">同一只小牛先选一个版本。已有同款时，先确认版本是否合适。「社区」条目需要提前配置对应的桌宠工具。</p>
   </dialog>
   <dialog id="stage" aria-labelledby="stage-title">
     <div class="dialog-head">
@@ -173,10 +173,11 @@
   </dialog>
   <dialog id="credits" aria-labelledby="credits-title">
     <div class="dialog-head">
-      <h2 id="credits-title">使用许可</h2>
-      <form method="dialog"><button class="circle" aria-label="关闭使用许可" autofocus><svg><use href="#close"/></svg></button></form>
+      <h2 id="credits-title">关于牧场</h2>
+      <form method="dialog"><button class="circle" aria-label="关闭关于牧场" autofocus><svg><use href="#close"/></svg></button></form>
     </div>
-    <p>美术素材仅供个人非商业 Codex 桌宠使用。请保留随包的 LICENSE 和 SOURCE_ATTRIBUTION.md。</p>
+    <p>牛来牧场收录了七只桌宠。切到日常版，看看每只小牛的小习惯。切到舞蹈版，选「全员齐舞」和「串烧」，就能看它们一起跳。打开「破框舞厅」，还能点播推山舞、Love Options 等 33 支立体舞。</p>
+    <p>图鉴里的预览、打包和提示词复制都在本地完成。每只小牛的素材来源和使用范围见安装包内的 <code>SOURCE_ATTRIBUTION.md</code> 和 <code>LICENSE</code>。</p>
   </dialog>
   <dialog id="guide" aria-labelledby="guide-title">
     <div class="dialog-head">

@@ -11,7 +11,9 @@ const work=resolve(process.env.NATIVE_BUILD||join(root,".pet-runs/direct"));
 const renders=resolve(process.env.RENDERS||join(work,"normal"));
 const dest=join(work,"verified");
 await mkdir(dest,{recursive:true});
-const limits={fangkong:248,"bw-blank":256,"bw-cool":256,highland:152,dozy:148,groove:178,interactive:168};
+// Starting palettes for the 916-frame release. Small steps near the
+// size limit keep the ball channels and the original fur shading intact.
+const limits={fangkong:178,"bw-blank":242,"bw-cool":228,highland:122,dozy:118,groove:154,interactive:144};
 const {frames,tracks,durationMs}=score();
 const hash=bytes=>createHash("sha256").update(bytes).digest("hex");
 const only=process.argv.slice(2);
@@ -32,8 +34,9 @@ for(const pet of selected){
   let palette=limits[id],originals=id==="fangkong";
   for(;;){
     execFileSync(join(work,"pack"),[dir,out,String(palette),...(originals?["retain-original"]:[])],{stdio:"inherit"});
-    if((await stat(out)).size<10000000)break;
-    if(palette>=126)palette-=28;
+    const bytes=(await stat(out)).size;
+    if(bytes<10000000)break;
+    if(palette>96)palette=Math.max(96,palette-(bytes<10080000?6:bytes<10250000?14:28));
     else if(originals){originals=false;palette=limits[id];}
     else throw Error("Over size target "+id);
   }

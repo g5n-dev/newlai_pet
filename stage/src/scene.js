@@ -56,11 +56,13 @@ export class Theatre {
       // different fractional tint so no additional draw pass is needed.
       this.fabric.actor = items.length + (delay<0 ? .25 : delay>0 ? .5 : 0);
       const opt = {x,y,z,unit:size,time:time-.2*delay,heading};
+      const scale=size*7.2/(7.2-z);
+      this.fabric.resolution(scale*this.renderer.domElement.height/(4.11*this.apron));
       const joints = calf(this.fabric,pet,movement,opt);
       if(movement.ball) this.balls.add(movement.ball,joints.ball,size,heading);
       items.push({i,lead, joints, movement, center:this.screen(joints.hips),
         floor:this.screen(new Vector3(x+movement.x*size,y,z)),
-        scale:size*7.2/(7.2-z)});
+        scale});
     };
     if(group) {
       const gap = min(1.63,ratio*.97), size = gap*.308;

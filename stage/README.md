@@ -1,6 +1,8 @@
 # 牛来舞厅
 
-打开仓库根目录的 `index.html`，在「日常版」「舞蹈版」旁边点 **破框舞厅**。要带到另一台设备，可下载[离线图鉴](../downloads/niulai-gallery.zip?raw=true)并解压。使用支持 WebGL 2 的浏览器打开。所有演出均为静音。
+只想看舞，下载[轻量舞厅](../downloads/niulai-stage.zip?raw=true)，解压后用支持 WebGL 2 的浏览器打开 `niulai-stage.html`。所有演出均为静音。
+
+想同时预览原画或下载桌宠，打开仓库根目录的 `index.html` 或解压[完整离线图鉴](../downloads/niulai-gallery.zip?raw=true)，在「日常版」「舞蹈版」旁边点 **破框舞厅**。
 
 ## 两支十六拍
 

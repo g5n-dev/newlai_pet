@@ -7,7 +7,7 @@
   --white: #fffefa;
   --mint: #eaf3e6;
   --radius: 26px;
-  font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif;
   color: var(--ink);
   background: var(--paper);
   font-synthesis: none;

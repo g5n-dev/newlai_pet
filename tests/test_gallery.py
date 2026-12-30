@@ -52,23 +52,40 @@ def js_data(filename):
 
 
 class GalleryTest(unittest.TestCase):
+    def test_readme_languages_and_previews(self):
+        previews = []
+        for suffix, switch in [("", "README.en.md"), (".en", "README.md")]:
+            page = (ROOT / f"README{suffix}.md").read_text(encoding="utf-8")
+            self.assertIn(f"]({switch})", page.split("# ", 1)[0])
+            images = re.findall(r'<img [^>]*src="([^"]+)"[^>]*alt="[^"]+"', page)
+            self.assertCountEqual(
+                [Path(p).parts[1] for p in images], [e["danceId"] for e in ENTRIES]
+            )
+            previews.append(images)
+            for entry in ENTRIES:
+                self.assertIn(f"pets/{entry['id']}/previews/{entry['action']}.gif", page)
+            for pet_id in ALL_IDS:
+                self.assertIn(f"downloads/{pet_id}.zip?raw=true", page)
+                self.assertIn(f"docs/install/{pet_id}{suffix}.md", page)
+        self.assertEqual(previews[0], previews[1])
+        # The packaged READMEs link to this section by its original heading.
+        self.assertIn("\n## 客户端与提示词\n", (ROOT / "README.md").read_text(encoding="utf-8"))
+
     def test_public_documentation_and_motion_plan(self):
-        homepage = (ROOT / "README.md").read_text(encoding="utf-8")
-        for pet_id in ALL_IDS:
-            self.assertIn(f"downloads/{pet_id}.zip?raw=true", homepage)
-            self.assertIn(f"docs/install/{pet_id}.md", homepage)
-        for folder in [
-            ROOT,
-            ROOT / "pet-projects",
-            *(source(name) for name in ALL_IDS),
+        for doc in [
+            ROOT / "README.md",
+            ROOT / "README.en.md",
+            ROOT / "pet-projects/README.md",
+            *(source(name) / "README.md" for name in ALL_IDS),
+            *(ROOT / "docs/install").glob("*.md"),
         ]:
-            page = (folder / "README.md").read_text(encoding="utf-8")
+            page = doc.read_text(encoding="utf-8")
             for ref in re.findall(r'(?:\]\(|(?:src|href)=")([^"\s)]+)', page):
                 if ref.startswith(("https://", "#")):
                     continue
                 relative = ref.split("?", 1)[0].split("#", 1)[0]
-                path = (folder / relative).resolve()
-                self.assertTrue(path.is_relative_to(ROOT) and path.exists(), ref)
+                path = (doc.parent / relative).resolve()
+                self.assertTrue(path.is_relative_to(ROOT) and path.exists(), (doc, ref))
         plan = json.loads((ROOT / "pet-projects/dance.json").read_bytes())
         self.assertEqual(
             set(plan["identity"]),
@@ -225,10 +242,17 @@ class GalleryTest(unittest.TestCase):
             {p + ".zip" for p in ALL_IDS}
             | {p.removesuffix("-v2") + "-v1.zip" for p in ALL_IDS}
             | {v[-1] for v in VARIANTS}
-            | {"niulai-gallery.zip"}
+            | {"niulai-gallery.zip", "niulai-stage.zip"}
         )
         self.assertSetEqual(set(manifest), expected)
         self.assertSetEqual({p.name for p in output.glob("*.zip")}, expected)
+        with zipfile.ZipFile(output / "niulai-stage.zip") as z:
+            self.assertEqual(z.namelist(), ["niulai-stage.html"])
+            stage = z.read("niulai-stage.html")
+            self.assertEqual(stage, builder.stage_page(ROOT))
+            self.assertIn(b"love-options", stage)
+            self.assertIn("推山舞".encode(), stage)
+            self.assertNotIn(b"const localPacks", stage)
         with zipfile.ZipFile(output / "niulai-gallery.zip") as z:
             self.assertEqual(z.namelist(), ["niulai-gallery.html"])
             page = z.read("niulai-gallery.html")
@@ -356,6 +380,7 @@ class GalleryTest(unittest.TestCase):
                 doc = (ROOT / "docs/install" / f"{key}.md").read_text(encoding="utf-8")
                 self.assertIn(prompt, doc)
                 self.assertIn(f'<a id="{c["id"]}"></a>', doc)
+                self.assertNotIn(f'\n## {c["id"]}\n', doc.lower())
                 self.assertIn(c["name"], prompt)
                 self.assertNotRegex(prompt, r"(/Users/|\.pet-runs/|blob:|file:///)")
                 target = key.replace("-v2", "-v1") if c["legacy"] else key
@@ -372,6 +397,34 @@ class GalleryTest(unittest.TestCase):
                 )
                 self.assertIn(builder.digest((ROOT / path).read_bytes()), prompt)
                 self.assertIn(f"../../{path}?raw=true", doc)
+
+    def test_english_guides_match_the_same_downloads(self):
+        clients = js_data("clients.js")
+        home = (ROOT / "README.en.md").read_text(encoding="utf-8")
+        for pet_id in ALL_IDS:
+            with self.subTest(pet_id=pet_id):
+                folder = ROOT / "docs/install"
+                zh = (folder / f"{pet_id}.md").read_text(encoding="utf-8")
+                en = (folder / f"{pet_id}.en.md").read_text(encoding="utf-8")
+                self.assertIn(f"]({pet_id}.en.md)", zh)
+                self.assertIn(f"]({pet_id}.md)", en)
+                self.assertIn("](../../README.en.md)", en)
+                self.assertEqual(en.count("```text\n"), len(clients))
+                for client in clients:
+                    anchor = f'<a id="{client["id"]}"></a>'
+                    self.assertIn(anchor, en)
+                    block = en.split(anchor, 1)[1].split("```text\n", 1)
+                    prompt = block[1].split("\n```", 1)[0]
+                    original = client["prompts"][pet_id]
+                    url, digest = original.splitlines()[-2:]
+                    url = url.split()[-1]
+                    self.assertIn(url, prompt)
+                    self.assertIn(digest, prompt)
+                    path = url.split("/main/")[1]
+                    self.assertIn(f"../../{path}?raw=true", block[0])
+                    self.assertIn(pet_id.rsplit("-", 2)[0] + "-", prompt)
+                    if pet_id == "niulai-bw-cool-dance-v2" and client["id"] == "codex":
+                        self.assertIn(prompt, home)
 
     def test_rejected_manifests_and_changes(self):
         with tempfile.TemporaryDirectory() as temp:
