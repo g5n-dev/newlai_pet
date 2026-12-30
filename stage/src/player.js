@@ -17,8 +17,9 @@ export function advance(s,dt) {
   const duration=id=>ORIGINAL.has(id) ? ORIGINAL.get(id).length/1000 : 240/MOVE.get(id).bpm;
   s.time+=elapsed;
   s.bar+=elapsed/duration(s.id);
-  if(!s.mix || s.bar<3) return false;
-  const excess=(s.bar-3)*duration(s.id);
+  const cut = Math.max(3, MOVE.get(s.id)?.bars ?? 1);
+  if(!s.mix || s.bar<cut) return false;
+  const excess=(s.bar-cut)*duration(s.id);
   s.id=nextId(s.id,1);
   s.bar=excess/duration(s.id);
   return true;
@@ -130,18 +131,12 @@ export class Player {
       this.shot+=dt/(this.closeUp ? 2.2 : ORIGINAL.has(s.id) ? .84 : 1.18);
       if(this.shot>=1) this.shot=null;
     }
-    // A two-bar build then one dive. The rest of the time the dance itself
-    // leads, with a short forward accent on the second downbeat.
-    const phase=s.bar%3;
     let pounce=this.shot??0, lift=0;
     if (this.shot!==null && this.closeUp) {
       lift=.95*smooth(this.shot/.19)*smooth((1-this.shot)/.23);
       pounce=0;
     } else if(s.auto && this.shot===null && !s.paused && s.id!=="ink-jumping") {
-      if (phase>=2.13 && phase<2.81) pounce=(phase-2.13)/.68;
-      else if (phase>.82 && phase<1.37) {
-        lift=.88*smooth((phase-.82)/.22)*smooth((1.37-phase)/.26);
-      }
+      ({pounce,lift}=cameraCue(s.id,s.bar));
     }
     const picture={...s,desktop:this.desktop,pounce,lift,effect:MOVE.get(s.id)?.effect};
     this.draw(picture);
@@ -176,4 +171,19 @@ export class Player {
     this.theatre.dispose();
     this.container.remove();
   }
+}
+
+// Keep both hands free for an uninterrupted long phrase. Bring the ear
+// gesture / shoulder hit forward instead of replacing it with a dive.
+export function cameraCue(id,bar) {
+  const bars=MOVE.get(id)?.bars ?? 1;
+  if(bars>1) {
+    const beat=(bar%bars)*4, peak=id==="shoulder"?8:6.5;
+    return {pounce:0,lift:.62*smooth((beat-peak+1)/.9)*smooth((peak+1.7-beat)/1.05)};
+  }
+  const phase=bar%3;
+  return {
+    pounce:phase>=2.13 && phase<2.81 ? (phase-2.13)/.68 : 0,
+    lift:.88*smooth((phase-.82)/.22)*smooth((1.37-phase)/.26),
+  };
 }

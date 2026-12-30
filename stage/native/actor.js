@@ -3,6 +3,7 @@ import {
   LinearFilter, Mesh, PerspectiveCamera, Quaternion, Scene, ShaderMaterial, Texture, Vector3, WebGLRenderer,
 } from "three";
 import {cuts,closedEdge} from "./registrations.js";
+import {Basketballs} from "../src/basketball.js";
 import {lerp, smooth, TAU} from "../src/program.js";
 
 const {cos,sin,min,max,sqrt,hypot,PI,abs}=Math;
@@ -245,6 +246,8 @@ function arm(g,reg,body,p,h,d,id) {
   const wrist=body(h.x*52,reg.hip[1]-y-10+h.y*49,h.z*51+9);
   if(abs(wrist.x-start.x+d*l)<36 && h.z>0) wrist.z=max(wrist.z,34);
   if(wrist.y>=start.y+8 && abs(wrist.x)<34) wrist.z=max(wrist.z,47);
+  const grip=p.ball?.grips[(d+1)/2];
+  if(grip?.weight) wrist.lerp(vec(grip.x,grip.y,grip.z).multiplyScalar(52),grip.weight);
   const pole=body(d*38,-38,13).sub(body(0,0,0));
   const elbow=joint(start,wrist,pole,24.6);
   if(h.z>=0) elbow.z=max(elbow.z,abs(elbow.x)<34?21:8);
@@ -268,6 +271,7 @@ export class Actor {
     this.camera.position.set(0,98,1100);this.camera.updateMatrixWorld();
     this.skin=new Skin();
     this.scene.add(this.skin.mesh);
+    this.balls=new Basketballs(this.skin.mesh);
   }
   bind(id,img) {
     this.id=id;
@@ -293,12 +297,19 @@ export class Actor {
     g.end();
     g.mesh.position.set(55*p.x,p.y*55,p.z*55);
     g.mesh.rotation.y=heading;
+    this.balls.reset();
+    let ball;
+    if(p.ball){
+      const {x,y,z}=p.ball;
+      ball=vec(x,y,z).multiplyScalar(52);
+      this.balls.add(p.ball,ball,52);
+    }
     this.render.render(this.scene,this.camera);
     const project=v=>{
       const u=v.clone().applyMatrix4(g.mesh.matrixWorld).project(this.camera);
       return {x:384*(1+u.x),y:368*(1-u.y)};
     };
-    return {canvas:this.render.domElement,feet:feet.map(project),hands:hands.map(project),
+    return {canvas:this.render.domElement,feet:feet.map(project),hands:hands.map(project),ball:ball&&project(ball),
       center:project(c),floor:project(vec()),hip:project(center)};
   }
 }

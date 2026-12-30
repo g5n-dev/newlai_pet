@@ -105,6 +105,20 @@ export function lightStage(back,front,scene,actors,state) {
     back.globalAlpha=1-.67*clip(movement.y*2);
     pool(back,floor.x,ty,size*.93,size*.152,"#23102f98","#14062800");
     back.globalAlpha=1;
+    if(movement.ball) {
+      const ball=movement.ball, shadow=scene.screen(actor.joints.ballFloor);
+      const contact=1-smooth((ball.y-ball.radius)/1.45);
+      const r=size*ball.scale*(.56-.22*contact);
+      back.globalAlpha=contact*.78;
+      pool(back,shadow.x,shadow.y,r,r*.27,"#211038e8","#21103800");
+      back.globalAlpha=1;
+      if(effects && ball.squash>.001) {
+        ellipse(back,shadow.x,shadow.y,r*1.24,r*.28);
+        back.lineWidth=1.8;
+        back.strokeStyle="#ffe797";
+        back.stroke();
+      }
+    }
     if(!effects || !actor.lead) continue;
     const focus=scene.screen(actor.joints.head);
     const hands=actor.joints.hands.map(p=>scene.screen(p));
@@ -150,7 +164,7 @@ export function lightStage(back,front,scene,actors,state) {
         front.globalAlpha=1;
       }
     });
-    if (effect==="punch" && kick>.04) {
+    if (effect==="punch" && !movement.ball && kick>.04) {
       back.globalAlpha=.75*kick;
       for(let j=0;j<5;j++) {
         const a=TAU*(.16*j+.12+bar*.5);

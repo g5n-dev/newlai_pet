@@ -77,7 +77,8 @@ try {
     onError:()=>post({event:"error",reason:"无法打开原画图集"})});
   player.set({index:2});
   post({event:"ready",pets:Niulai.PETS.map(p=>p.name),
-        moves:Niulai.MOVES.map(({id,name,category})=>({id,name,category})),
+        moves:Niulai.MOVES.map(({id,name,category})=>({id,category,
+          name:id==="shoulder"?"推山舞（铁山靠）":id==="love-options"?"Love Options · BESTie":name})),
         originals:Niulai.ORIGINALS.map(({id,name})=>({id,name})),
         categories:Niulai.STYLES});
 } catch(e) { post({event:"error",reason:String(e)}); }

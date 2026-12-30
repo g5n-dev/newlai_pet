@@ -207,6 +207,11 @@ export function calf(draw, pet, p, { x=0, y=0, z=0, unit=1, heading=0, time=0 } 
     [.056,.049,.041],coat,.25);
   hips.ball([.69,-.01+.13*sin(p.phase*2-1),-.33],[.073,.109,.064],tint(coat,.57),.69,[0,0,-.29]);
   const landmarks = {head:head.center, hips:hips.center, hands:[], feet:[]};
+  if(p.ball) {
+    const {x,y,z}=p.ball;
+    landmarks.ball=root.at(x,y,z);
+    landmarks.ballFloor=root.at(x,-p.y,z);
+  }
   for(let index=0;index<2;index++) {
     const d = index*2-1;
     const f = p.feet[index], h = p.arms[index];
@@ -227,6 +232,8 @@ export function calf(draw, pet, p, { x=0, y=0, z=0, unit=1, heading=0, time=0 } 
 
     const start = chest.at(.345*d,p.shrug*d,.004);
     const wrist = chest.at(h.x,h.y,h.z);
+    const target=p.ball?.grips[index];
+    if(target?.weight) wrist.lerp(root.at(target.x,target.y,target.z),target.weight);
     // The fold follows the hand out in a wide swing, and stays lateral when crossed.
     const armPole = chest.at(.94*d,-.68,.18).sub(chest.center);
     const elbow = hinge(start,wrist,armPole,.445*unit);

@@ -161,7 +161,7 @@ def stage_page(root: Path) -> bytes:
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#171329">
-<title>牛来舞厅 · 32 支舞</title>
+<title>牛来舞厅 · 33 支舞</title>
 <style>{style}</style>
 </head>
 <body>

@@ -132,6 +132,7 @@ export function studio() {
       return {cell:out.canvas,bounds:scan(out,64)};
     }
     const {id,bar,transition,next,lift}=state;
+    let ball;
     function paint(delay,offset,scale) {
       const p=pose(id,bar+delay,who);
       if(transition>0)transfer(p,pose(next,0,who),transition);
@@ -146,7 +147,8 @@ export function studio() {
       x=max(4-bounds.x0*real,min(x,W-4-bounds.x1*real));
       y=max(5-bounds.y0*real,min(y,H-5-bounds.y1*real));
       const map=pt=>({x:x+pt.x*real,y:y+pt.y*real});
-      if(delay===0)accents(out,state,f.hands.map(map),f.feet.map(map),map(f.center));
+      if(f.ball) ball=map(f.ball);
+      else if(delay===0)accents(out,state,f.hands.map(map),f.feet.map(map),map(f.center));
       out.save();
       out.globalAlpha=delay===0?1:.76;
       out.drawImage(raw.canvas,x,y,768*real,736*real);out.restore();
@@ -157,6 +159,7 @@ export function studio() {
     }
     paint(0,0,id==="shadow"?.71:1);
     const bounds=scan(matte,64);
+    if(ball) bounds.ball=ball;
     if(bounds.x0<2||bounds.y0<2||bounds.x1>190||bounds.y1>206) throw Error("guard "+id);
     return {cell:out.canvas,bounds};
   }

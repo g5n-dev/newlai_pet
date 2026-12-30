@@ -129,6 +129,7 @@ html:has(.nl-immersive) { overflow:hidden; }
 .nl-moves { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px; }
 .nl-moves button { position:relative; min-height:clamp(36px,4.83vh,45px); font-size:14px; border-radius:12px;
   font-weight:530; line-height:1.15; background:#ffffff0a; border:1px solid #ffffff0c; white-space:nowrap; }
+.nl-moves [data-move="love-options"] { white-space:normal; letter-spacing:-.02em; }
 .nl-moves button[aria-pressed=true] { font-weight:700; color:var(--nl-gold); border-color:#ffcf72b8; background:#ffce7312; }
 .nl-moves button[aria-pressed=true] i { position:absolute; top:5px; right:6px; width:4px; height:4px; border-radius:50%; background:currentColor; }
 .nl-tip { font-size:12px; margin-top:16px; color:var(--nl-dim); flex-wrap:wrap; gap:5px; }

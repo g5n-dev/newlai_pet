@@ -94,7 +94,7 @@ function roomHTML(embedded,download,originals) {
     </main>
     <footer class="nl-foot">
       <span>牛来牧场 · 仅供个人非商业使用</span>
-      <span>${download?"32 支舞和破框在舞厅播放。桌宠包内工作摇花手，复核跳科目三。":"点小牛试试扑屏。选择齐舞，当前小牛站中间。"}</span>
+      <span>${download?MOVES.length+" 支舞和破框在舞厅播放。桌宠包内工作摇花手，复核跳科目三。":"点小牛试试扑屏。选择齐舞，当前小牛站中间。"}</span>
     </footer>
     <div class="nl-message" role="alert" hidden></div>
   </div>`;
@@ -156,7 +156,7 @@ export function mount(host,{portraits,download,leave,atlases}={}) {
     $(".nl-live").classList.toggle("stopped",s.paused);
     surface.setAttribute("aria-label",pet.name+(s.group?"领舞，七只小牛齐跳":"跳")+move.name);
     hint.textContent=original ? (s.mix?"原画串烧":"桌宠原画")+" · "+move.durations.length+" 帧" :
-      (s.mix?"每三轮切舞":STYLES[move.category])+" · "+Math.round(move.bpm*s.rate)+" BPM";
+      (s.mix?"串烧":STYLES[move.category])+(move.bars>1?" · "+move.bars*4+" 拍":"")+" · "+Math.round(move.bpm*s.rate)+" BPM";
     for (const b of thumbs) b.setAttribute("aria-pressed",b.dataset.pet===pet.id);
     for (const b of moves) b.setAttribute("aria-pressed",b.dataset.move===move.id);
     for (const b of cells) b.setAttribute("aria-pressed",b.dataset.original===move.id);

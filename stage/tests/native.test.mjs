@@ -14,10 +14,11 @@ test("原图角色绑定一对一，眼斑、角和闭眼轮廓不混用",()=>{
     assert.ok(r.leg[3]<r.leg[4]&&r.leg[4]<=208);
   }
 });
-test("32 段完整时间轴，入口、循环和落拍可复现",()=>{
+test("33 段完整时间轴，入口、循环和落拍可复现",()=>{
   const {frames,tracks,durationMs}=score();
   assert.deepEqual(tracks.map(t=>t.id),MOVES.map(m=>m.id));
-  assert.equal(durationMs,83007);
+  assert.equal(durationMs,94745);
+  assert.equal(frames.length,916);
   assert.deepEqual(frames[0].original,[0,0]);
   let clock=0;
   for(const f of frames){assert.equal(f.at,clock);assert.ok(f.ms>40);clock+=f.ms}
@@ -28,6 +29,13 @@ test("32 段完整时间轴，入口、循环和落拍可复现",()=>{
     assert.ok(clip.every(f=>f.id===t.id));
     assert.equal(clip[0].at,t.start);
     assert.equal(clip.at(-1).at+clip.at(-1).ms,t.end);
+    if(t.id==="shoulder" || t.id==="love-options") {
+      assert.equal(t.bars,4);
+      assert.equal((t.dive??t.end)-t.start,4*Math.round(240000/t.bpm));
+      assert.ok(clip.filter(f=>!f.original).at(-1).bar>3.9);
+      if(t.id==="shoulder") for(const beat of [.5,1.5,2.5,3.5])
+        assert.ok(clip.some(f=>f.bar*4===beat));
+    }
     if(t.dive!==null){
       assert.deepEqual(clip.slice(-6).map(f=>f.original),[0,1,2,3,1,4].map(c=>[4,c]));
     }
@@ -49,6 +57,7 @@ test("v3 的 17 行和 8 个拖动方向",()=>{
   assert.deepEqual([...drag.keys()],[11,12,13,14,15,16]);
   for(const [id,keys] of drag.values()) {
     assert.ok(MOVE.has(id));assert.equal(new Set(keys).size,4);
-    for(const t of keys) assert.ok(t>=0&&t<1);
+    for(const t of keys) assert.ok(t>=0&&t<MOVE.get(id).bars);
   }
+  assert.ok(drag.get(15)[1].every(t=>t>1.75&&t<2.5));
 });

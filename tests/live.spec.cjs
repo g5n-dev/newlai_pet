@@ -18,11 +18,15 @@ async function verifyPixels(page) {
     const gl=model.renderer.getContext(), w=surface.width, h=surface.height;
     const data=new Uint8Array(w*h*4);
     let count=0, overflow=0;
-    for(const [index] of Niulai.PETS.entries()) for(const {id} of Niulai.MOVES) {
+    for(const [index] of Niulai.PETS.entries()) for(const {id,bars} of Niulai.MOVES) {
       const poses=[
         [false,0,0,0],[false,.25,0,0],[false,.72,0,0],[true,.11,0,0],
         [false,.275,.48,0],[false,.68,.52,0],[true,.19,.46,0],[false,.08,0,.88],
       ];
+      if(bars===4) poses.push(
+        [false,1.32,0,0],[true,1.385,0,0],[false,2,0,0],[false,3.5,0,0],
+        [false,1.25,.49,0],[false,2,0,.62],
+      );
       let normal=0;
       for (const [group,bar,pounce,lift] of poses) {
         const detail=JSON.stringify({index,id,bar,pounce,lift,group});
@@ -30,6 +34,8 @@ async function verifyPixels(page) {
         const leads=actors.filter(p=>p.lead);
         if(leads.length!==1 || leads[0].i!==index ||
            actors.length!== (group?7:1)+(id==="shadow"?2:0)) throw Error("cast "+detail);
+        if(!pounce && model.balls.mesh.count!==(id==="shoulder" && bar<1.6 ? actors.length:0))
+          throw Error("basketball count "+detail);
         gl.readPixels(0,0,w,h,gl.RGBA,gl.UNSIGNED_BYTE,data);
         if(gl.getError()!==gl.NO_ERROR) throw Error("WebGL "+detail);
         let solid=0, outside=0, edge=0;
@@ -53,8 +59,8 @@ async function verifyPixels(page) {
     model.dispose();
     return {count,overflow};
   });
-  assert.deepEqual(result,{count:1792,overflow:896});
-  console.log("224 combinations: 1,792 pixel samples, including 896 outside the stage");
+  assert.deepEqual(result,{count:231*8+14*6,overflow:231*4+14*2});
+  console.log("231 combinations:",result.count,"pixel samples, including",result.overflow,"outside the stage");
 }
 
 async function checkLayout(page) {
@@ -94,12 +100,21 @@ async function verifyPlayer(browser,file,{solo=false,portable=false}={}) {
     assert.equal(new URL(page.url()).hash,"#live/bw-cool/kemu3");
     assert.equal((await view()).paused,true);
     assert.equal((await view()).auto,false);
-    assert.equal(await page.locator("[data-move]").count(),32);
+    assert.equal(await page.locator("[data-move]").count(),33);
     assert.equal(await page.locator("[data-pet]").count(),7);
-    for (const [f,total] of [[0,10],[1,10],[2,12],[3,8],[-1,32]]) {
+    for (const [f,total] of [[0,11],[1,10],[2,13],[3,8],[-1,33]]) {
       await page.click('[data-filter="'+f+'"]');
       assert.equal(await page.locator("[data-move]:visible").count(),total);
     }
+    await page.click("[data-move=shoulder]");
+    assert.equal(new URL(page.url()).hash,"#live/bw-cool/shoulder");
+    assert.equal(await page.textContent(".nl-now h2"),"推山舞");
+    assert.match(await page.textContent(".nl-cue"),/铁山靠.*运球/);
+    await cmd("next").click();
+    assert.equal(new URL(page.url()).hash,"#live/bw-cool/love-options");
+    assert.equal(await page.textContent(".nl-now h2"),"Love Options");
+    assert.match(await page.textContent(".nl-cue"),/BESTie/);
+    await checkLayout(page);
     await page.click("[data-move=cement]");
     await checkLayout(page);
     await page.click("[data-move=flower]");
