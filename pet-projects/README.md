@@ -48,7 +48,7 @@ python3 -m unittest discover -s tests
 - `downloads/` 包含 14 个十一行标准包、14 个九行兼容包、两套标准包合集和离线图鉴。每个安装目录只含清单、透明图集、说明、许可、署名和校验值。可在 `downloads/` 运行 `shasum -a 256 -c SHA256SUMS`。
 - 构建脚本生成 `gallery/catalog.js`、`gallery/clients.js`、`gallery/pack-data.js`、`gallery/compat-data.js` 和[逐只安装指南](../docs/install/)。双击根目录 `index.html` 时，浏览器在多选或保存原始 WebP 时才读取本地打包数据。经 HTTP 加载时直接下载相应文件。
 - `dist/niulai-gallery.html` 可独立离线使用，和 `downloads/niulai-gallery.zip` 中的文件相同。预览直接使用安装包里的 WebP 字节。
-- `dist/niulai-stage.html` 是只含 32 支立体舞的轻量离线版。完整图鉴有额外的「原画」分类和 [科目三组合包](../downloads/encore/niulai-encore-all.zip)。
+- `dist/niulai-stage.html` 是只含 33 支立体舞的轻量离线版。完整图鉴有额外的「原画」分类和 [科目三组合包](../downloads/encore/niulai-encore-all.zip)。
 - 安装 Pillow 后会额外检查实际图集、每个动作的帧数、两版的共用行、爱心鼻的红色面积与手势位置。
 
 浏览器测试使用 Node.js、Playwright 和 Chromium。按[播放器的构建步骤](../stage/README.md#开发与核对)安装依赖后，运行 `node tests/gallery.spec.cjs`，会检查两版的 254 种非空下载组合、客户端下载、提示词与剪贴板回退、十六向注视、单次扑屏、齐舞、串烧、触控及九种窗口宽度。可通过 `CHROME_PATH` 指定浏览器，通过 `GALLERY_TEST_URL` 加测静态站点。
