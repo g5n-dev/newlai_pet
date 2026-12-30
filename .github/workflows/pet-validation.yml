@@ -57,9 +57,9 @@ jobs:
         run: stage/node_modules/.bin/playwright install --with-deps --only-shell chromium
       - name: Test animated pets and gaze from the published v3 ZIP
         run: |
-          unzip -q downloads/native/niulai-pets-32-v3.zip -d "$RUNNER_TEMP/pets"
+          unzip -q downloads/native/niulai-pets-33-v3.zip -d "$RUNNER_TEMP/pets"
           node stage/native/browser-check.cjs "$RUNNER_TEMP/pets"
-      - name: Test 224 dance combinations and effects
+      - name: Test all dance combinations and effects
         run: node tests/live.spec.cjs
       - name: Test the gallery, offline downloads and touch controls
         run: node tests/gallery.spec.cjs
