@@ -1,3 +1,5 @@
+**简体中文**　·　[English](README.en.md)
+
 # 牧场的角色与动作
 
 图鉴按角色展示，下载按版本分开。每个角色在 [collection.json](../gallery/collection.json) 中占一项。`sourceId` 记录基础样本并兼容旧的预览地址，`id` 和 `danceId` 分别指向日常版、舞蹈版的安装目录。
@@ -37,7 +39,7 @@
 
 [Pets CI](https://github.com/g5n-dev/newlai_pet/actions/workflows/pet-validation.yml) 在每次推送后并行检查图集与安装包、舞步与浏览器播放、macOS 越框特效。点击仓库首页的状态徽章可查看运行记录。检查失败时对应提交会显示失败，仍可直接向 `main` 推送修复。
 
-从仓库根目录运行以下命令。构建下载包只依赖 Python 标准库，建议使用 Python 3.10 或更高版本。各版本已经随仓库提供，无需重画角色。
+从仓库根目录运行以下命令。构建下载包只依赖 Python 标准库，建议使用 Python 3.10 或更高版本。完整测试需要支持 WebP 的 Pillow。各版本已经随仓库提供，无需重画角色。
 
 ```bash
 python3 scripts/build_gallery.py --portable
@@ -45,10 +47,10 @@ python3 scripts/build_gallery.py --portable --check
 python3 -m unittest discover -s tests
 ```
 
-- `downloads/` 包含 14 个十一行标准包、14 个九行兼容包、两套标准包合集、离线图鉴和[轻量舞厅](../downloads/niulai-stage.zip)。每个安装目录只含清单、透明图集、说明、许可、署名和校验值。可在 `downloads/` 运行 `shasum -a 256 -c SHA256SUMS`。
+- `downloads/` 包含 14 个十一行标准包、14 个九行兼容包、两套标准包合集、离线图鉴和[轻量舞厅](../downloads/niulai-stage.zip?raw=true)。每个安装目录只含清单、透明图集、说明、许可、署名和校验值。可在 `downloads/` 运行 `shasum -a 256 -c SHA256SUMS`。
 - 构建脚本生成 `gallery/catalog.js`、`gallery/clients.js`、`gallery/pack-data.js`、`gallery/compat-data.js` 和[逐只安装指南](../docs/install/)。双击根目录 `index.html` 时，浏览器在多选或保存原始 WebP 时才读取本地打包数据。经 HTTP 加载时直接下载相应文件。
 - `dist/niulai-gallery.html` 可独立离线使用，和 `downloads/niulai-gallery.zip` 中的文件相同。预览直接使用安装包里的 WebP 字节。
-- `dist/niulai-stage.html` 是只含 33 支立体舞的轻量离线版。完整图鉴有额外的「原画」分类和 [科目三组合包](../downloads/encore/niulai-encore-all.zip)。
+- `dist/niulai-stage.html` 是只含 33 支立体舞的轻量离线版。完整图鉴有额外的「原画」分类和 [科目三组合包](../downloads/encore/niulai-encore-all.zip?raw=true)。
 - 安装 Pillow 后会额外检查实际图集、每个动作的帧数、两版的共用行、爱心鼻的红色面积与手势位置。
 
 浏览器测试使用 Node.js、Playwright 和 Chromium。按[播放器的构建步骤](../stage/README.md#开发与核对)安装依赖后，运行 `node tests/gallery.spec.cjs`，会检查两版的 254 种非空下载组合、客户端下载、提示词与剪贴板回退、十六向注视、单次扑屏、齐舞、串烧、触控及九种窗口宽度。可通过 `CHROME_PATH` 指定浏览器，通过 `GALLERY_TEST_URL` 加测静态站点。
@@ -80,3 +82,5 @@ python3 -m unittest discover -s tests
 4. 重建并校验下载目录。用浏览器打开本地 `index.html`。在地址末尾加 `#niulai-bw-cool-dance-v2/waiting/4` 可停在爱心鼻张开双手的那一帧。`#niulai-fangkong-v2/running/6` 仍会定位到放空版原来的举拳姿势。
 
 构建只写入仓库内的产物。美术和署名按各包内的 `LICENSE` 和 `SOURCE_ATTRIBUTION.md` 处理。
+
+[返回牛来牧场](../README.md)

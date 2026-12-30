@@ -1,8 +1,10 @@
+**简体中文**　·　[English](README.en.md)
+
 # 本地 Pets · 33 支舞
 
 ## 直接使用
 
-解压[七只牛的 33 支舞合集](../../downloads/native/niulai-pets-33-v3.zip?raw=true)，把需要的 `niulai-*-encore-v2` 文件夹放到 `~/.codex/pets/`。设置过 CODEX_HOME 时，使用它下面的 `pets/` 目录。若已装过同名科目三版或 32 支舞版，请先将旧目录完整移到宠物目录以外备份，再放入新目录。
+解压[七只牛的 33 支舞合集](../../downloads/native/niulai-pets-33-v3.zip?raw=true)，把需要的 `niulai-*-encore-v2` 文件夹放到 `~/.codex/pets/`（macOS 或 Linux）或 `%USERPROFILE%\.codex\pets\`（Windows）。设置过 `CODEX_HOME` 时，使用它下面的 `pets/` 目录。若已装过同名科目三版或 32 支舞版，请先将旧目录完整移到宠物目录以外备份，再放入新目录。
 
 合集包含本机宠物和舞步，跳舞无需编译。想开启额外的越框光效，可在仓库根目录用 Node.js 22 和 macOS 的 Xcode 命令行工具运行 `scripts/build_pet_effects.sh`，然后按下方「透明特效」一节配置。
 
@@ -69,3 +71,5 @@ test -e "$support/牛来特效.app" || ditto ".pet-runs/direct/牛来特效.app"
 ```
 
 双击 `dist/Pets/原画核对/启动特效.command` 即可开启。双击同目录的 `只关特效.command` 即可停止。注销或重启 Mac 后，需要再次启动越框特效。舞步保存在本机 Pets 里。
+
+[返回牛来牧场](../../README.md)

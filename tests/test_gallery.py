@@ -67,15 +67,46 @@ class GalleryTest(unittest.TestCase):
             for pet_id in ALL_IDS:
                 self.assertIn(f"downloads/{pet_id}.zip?raw=true", page)
                 self.assertIn(f"docs/install/{pet_id}{suffix}.md", page)
+            for folder in ("stage", "stage/native", "pet-projects"):
+                path = f"{folder}/README{suffix}.md"
+                self.assertIn(f"]({path})", page)
+                guide = (ROOT / path).read_text(encoding="utf-8")
+                self.assertIn(f"]({switch})", guide.split("# ", 1)[0])
+                home = "../" * len(Path(folder).parts) + f"README{suffix}.md"
+                self.assertIn(f"]({home})", guide)
         self.assertEqual(previews[0], previews[1])
         # The packaged READMEs link to this section by its original heading.
         self.assertIn("\n## 客户端与提示词\n", (ROOT / "README.md").read_text(encoding="utf-8"))
+
+    @unittest.skipUnless(Image, "Pillow required for GIF decoding")
+    def test_dance_previews(self):
+        for name, frames, duration in [
+            ("highland-shoulder.gif", 110, 8908),
+            ("bw-cool-love-options.gif", 80, 7805),
+        ]:
+            path = ROOT / "docs/previews" / name
+            for folder in (ROOT, ROOT / "stage"):
+                for doc in ("README.md", "README.en.md"):
+                    self.assertIn(f"docs/previews/{name})", (folder / doc).read_text(encoding="utf-8"))
+            with Image.open(path) as gif:
+                self.assertEqual(gif.size, (192, 208))
+                self.assertEqual(gif.n_frames, frames)
+                self.assertEqual(gif.info["loop"], 0)
+                elapsed = 0
+                for i in range(frames):
+                    gif.seek(i)
+                    gif.load()
+                    self.assertTrue(gif.convert("RGBA").getbbox(), (name, i))
+                    elapsed += gif.info["duration"]
+                # The concat demuxer samples PNGs on a 40 ms grid.
+                self.assertAlmostEqual(elapsed, duration, delta=40)
 
     def test_public_documentation_and_motion_plan(self):
         for doc in [
             ROOT / "README.md",
             ROOT / "README.en.md",
-            ROOT / "pet-projects/README.md",
+            *(ROOT / folder / name for folder in ("stage", "stage/native", "pet-projects")
+              for name in ("README.md", "README.en.md")),
             *(source(name) / "README.md" for name in ALL_IDS),
             *(ROOT / "docs/install").glob("*.md"),
         ]:

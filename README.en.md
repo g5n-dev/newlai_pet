@@ -29,11 +29,11 @@ Seven calves for Codex, each with a Daily and a Dance edition.
 | [推山舞 · Shoulder Bump](docs/previews/highland-shoulder.gif) | Highland Curls gets low for two crossovers, gathers the ball and takes a jump shot. Watch for the double shoulder hit and the push with both paws. |
 | [BESTie · Love Options](docs/previews/bw-cool-love-options.gif) | Heart Nose sways and flicks both wrists, reaches up high, then brings one paw to the ear. A pair of toe taps leads into a heart. |
 
-**[Download the 33-dance desktop pack](downloads/native/niulai-pets-33-v3.zip?raw=true)** for Codex desktop clients that support 17-row v3 sheets and animated WebP. Pick a calf whose name ends in **33支舞**. Move the pointer away to start a roughly 95-second loop. The calf rolls its wrists during work, dances Kemusan during review and leaps forward on hover. Back up any matching Kemusan or 32-dance folder before replacing it.
+**[Download the 33-dance desktop pack](downloads/native/niulai-pets-33-v3.zip?raw=true)** for Codex desktop clients that support 17-row v3 sheets and animated WebP. Pick a calf whose name ends in **33支舞**. Move the pointer away to start a roughly 95-second loop. Watch for the basketball at **0:34** and *Love Options* at **0:43**. The calf rolls its wrists during work, dances Kemusan during review and leaps forward on hover. Back up any matching Kemusan or 32-dance folder before replacing it.
 
-[Install, restore and add Mac effects](stage/native/README.md) · [Compare the seven calves](docs/niulai-pets-33.png) · [Pack checksum](downloads/native/SHA256SUMS)
+[Install, restore and add Mac effects](stage/native/README.en.md) · [Compare the seven calves](docs/niulai-pets-33.png) · [Pack checksum](downloads/native/SHA256SUMS)
 
-Open 破框舞厅 in the [full offline gallery](downloads/niulai-gallery.zip?raw=true) to play the original sprite animations or download the [Kemusan pack](downloads/encore/niulai-encore-all.zip?raw=true). Choose 舞步特写 for a close-up or click the calf to make it jump toward you. All routines play silently. [Dance list and Mac overlay](stage/README.md) · [Stage screenshot](docs/niulai-stage.png)
+Open 破框舞厅 in the [full offline gallery](downloads/niulai-gallery.zip?raw=true) to play the original sprite animations or download the [Kemusan pack](downloads/encore/niulai-encore-all.zip?raw=true). Choose 舞步特写 for a close-up or click the calf to make it jump toward you. All routines play silently. [Dance list and Mac overlay](stage/README.en.md) · [Stage screenshot](docs/niulai-stage.png)
 
 ## Meet the calves
 
@@ -173,7 +173,7 @@ For a group performance, open the [offline gallery](downloads/niulai-gallery.zip
 The Daily and Dance editions use 192 × 208 pixel cells with 57 frames across nine animations. The 9-row sheet measures 1536 × 1872. The 11-row sheet measures 1536 × 2288 and adds a neutral pose and 16 gaze directions. The separate 33-dance pack uses a 17-row sheet with 916 frames per calf.
 
 - [SHA-256 checksums](downloads/SHA256SUMS) · [Validation results for all 28 sprite sheets](docs/work-pets.json)
-- [Character designs](pet-projects/) · [Build and test instructions](pet-projects/README.md#构建与测试) · [Changelog](CHANGELOG.md) (in Chinese)
+- [Character designs](pet-projects/README.en.md) · [Build and test instructions](pet-projects/README.en.md#build-and-test) · [Changelog](CHANGELOG.md) (in Chinese)
 - [Pet Factory](skills/pet-factory/) · [Start with one character image](docs/pet-factory/quickstart.md) · [Plan a motion sequence](skills/pet-factory/references/motion-directing.md)
 
 [Back to top](#newlai-ranch)　·　[简体中文](README.md)

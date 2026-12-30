@@ -1,3 +1,5 @@
+**简体中文**　·　[English](README.en.md)
+
 # 牛来舞厅
 
 只想看舞，下载[轻量舞厅](../downloads/niulai-stage.zip?raw=true)，解压后用支持 WebGL 2 的浏览器打开 `niulai-stage.html`。所有演出均为静音。
@@ -10,8 +12,8 @@
 
 | 舞步 | 前八拍 | 后八拍 |
 | --- | --- | --- |
-| 推山舞（铁山靠） | 压低重心运球，两次换手，收球起跳，顺势转身 | 两次顶肩，换边再靠，踏步推掌，接回传球 |
-| BESTie《Love Options》 | 摆胯翻腕，单手比高，手腕落到耳边 | 左右斜指，点脚换边，双手合到胸前再打开 |
+| [推山舞（铁山靠）](../docs/previews/highland-shoulder.gif) | 压低重心运球，两次换手，收球起跳，顺势转身 | 两次顶肩，换边再靠，踏步推掌，接回传球 |
+| [BESTie《Love Options》](../docs/previews/bw-cool-love-options.gif) | 摆胯翻腕，单手比高，手腕落到耳边 | 左右斜指，点脚换边，双手合到胸前再打开 |
 
 推山舞沿用原来的 `shoulder` 链接。打开本地页面时可在文件名后加 `#live/highland/shoulder` 或 `#live/bw-cool/love-options/group`，分别看高地卷独舞和爱心鼻领舞。
 
@@ -54,6 +56,8 @@ open dist/牛来舞厅.app
 
 ## 安装原画桌宠
 
+想让桌宠轮跳全部 33 支舞，请看 [v3 动态合集安装指南](native/README.md)。
+
 Codex v2 单只桌宠有固定动作格，工作时摇花手，复核时跳科目三。单独安装可把解压后的一个 `niulai-*-encore-v2` 目录复制到本机 Pets 下。先检查是否已有同名版本。需要安装七只时，可在仓库根目录显式指定已存在的本机目录。安装脚本依赖 Pillow。
 
 ```bash
@@ -89,3 +93,5 @@ node tests/gallery.spec.cjs
 Mac 的 `--check` 会启动短暂的透明测试窗，在本应用内核对菜单、贴边位置、图集解码、七只齐舞、扑屏前后的 WebGL 像素和播放时钟，然后退出。整个流程无需录屏。
 
 Three.js 的 MIT 许可位于生成的 [live.js](../gallery/live.js) 文件头。请保留[项目许可](../LICENSE)和各个角色的来源说明。
+
+[返回牛来牧场](../README.md)

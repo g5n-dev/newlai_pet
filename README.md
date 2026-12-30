@@ -29,7 +29,7 @@
 | [推山舞（铁山靠）](docs/previews/highland-shoulder.gif) | 高地卷先压低身子，左右交叉运球。收球起跳，转身连顶两下，再换边推掌。 |
 | [BESTie《Love Options》](docs/previews/bw-cool-love-options.gif) | 爱心鼻跟着副歌翻腕摆胯，抬手比高，再把手收回耳边。最后点脚换边，送出一颗心。 |
 
-**[下载本地桌宠的 33 支舞合集](downloads/native/niulai-pets-33-v3.zip?raw=true)**　想让小牛自己跳，选这个版本。需要支持 17 行 v3 图集和动态 WebP 的 Codex 桌面端。选名称以「33支舞」结尾的小牛，移开鼠标，约 95 秒轮跳一遍。工作时摇花手，复核时跳科目三，悬停会扑屏。已装科目三版或 32 支舞版，请先备份同名目录。
+**[下载本地桌宠的 33 支舞合集](downloads/native/niulai-pets-33-v3.zip?raw=true)**　想让小牛自己跳，选这个版本。需要支持 17 行 v3 图集和动态 WebP 的 Codex 桌面端。选名称以「33支舞」结尾的小牛，移开鼠标，约 95 秒轮跳一遍。连续待机约 **34 秒** 开始运球，约 **43 秒** 切到《Love Options》。工作时摇花手，复核时跳科目三，悬停会扑屏。已装科目三版或 32 支舞版，请先备份同名目录。
 
 [安装、还原与 Mac 特效](stage/native/README.md) · [七只小牛动作对照](docs/niulai-pets-33.png) · [合集校验值](downloads/native/SHA256SUMS)
 
@@ -173,7 +173,7 @@ SHA-256  6d5042730266acee550dd3b15e0e9333bcfa517b0d41a11241cf18b120f97f94
 日常版和舞蹈版的单格都是 192 × 208 像素，包含 9 组动作、57 帧动画。9 行版为 1536 × 1872，11 行版为 1536 × 2288，额外包含中立姿势和 16 个注视方向。33 支舞合集使用独立的 17 行图集，每只 916 帧。
 
 - [下载包 SHA-256](downloads/SHA256SUMS) · [28 张图集的格式校验记录](docs/work-pets.json)
-- [角色与动作设计](pet-projects/) · [构建与测试](pet-projects/README.md#构建与测试) · [更新记录](CHANGELOG.md)
+- [角色与动作设计](pet-projects/README.md) · [构建与测试](pet-projects/README.md#构建与测试) · [更新记录](CHANGELOG.md)
 - [Pet Factory](skills/pet-factory/) · [从一张角色图开始制作](docs/pet-factory/quickstart.md) · [编排动作](skills/pet-factory/references/motion-directing.md)
 
 [回到顶部](#牛来牧场)　·　[English](README.en.md)
