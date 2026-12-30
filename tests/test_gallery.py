@@ -59,8 +59,21 @@ class GalleryTest(unittest.TestCase):
             self.assertIn(f"]({switch})", page.split("# ", 1)[0])
             images = re.findall(r'<img [^>]*src="([^"]+)"[^>]*alt="[^"]+"', page)
             self.assertCountEqual(
-                [Path(p).parts[1] for p in images], [e["danceId"] for e in ENTRIES]
+                [Path(p).parts[1] for p in images if p.startswith("pets/")],
+                [e["danceId"] for e in ENTRIES],
             )
+            self.assertEqual(len(images), len(ENTRIES)+2)
+            self.assertIn("](downloads/native/niulai-pets-33-v3.zip?raw=true)", page)
+            for name in ("Blank-Rhythm", "Stage"):
+                movie = f"docs/previews/NewLai-{name}.mp4"
+                self.assertIn(f"]({movie}?raw=true)", page)
+                with (ROOT / movie).open("rb") as stream:
+                    self.assertEqual(stream.read(8)[4:], b"ftyp")
+            for routine in ("highland-shoulder", "bw-blank-love-options"):
+                thumb = f"docs/previews/{routine}-intro.gif"
+                self.assertIn(thumb, images)
+                self.assertLess((ROOT / thumb).stat().st_size, 1_500_000)
+                self.assertRegex(page, rf'\[<img src="{re.escape(thumb)}"[^>]+>\]\(docs/previews/{routine}\.gif\)')
             previews.append(images)
             for entry in ENTRIES:
                 self.assertIn(f"pets/{entry['id']}/previews/{entry['action']}.gif", page)
@@ -81,13 +94,22 @@ class GalleryTest(unittest.TestCase):
     @unittest.skipUnless(Image, "Pillow required for GIF decoding")
     def test_dance_previews(self):
         for name, frames, duration in [
+            ("highland-shoulder-intro.gif", 56, 3934),
             ("highland-shoulder.gif", 110, 8908),
-            ("bw-cool-love-options.gif", 80, 7805),
+            ("bw-blank-love-options-intro.gif", 96, 7804),
+            ("bw-blank-love-options.gif", 416, 39020),
+            ("bw-cool-love-options.gif", 416, 39020),
         ]:
             path = ROOT / "docs/previews" / name
-            for folder in (ROOT, ROOT / "stage"):
+            if "-intro." in name:
+                folders = [ROOT]
+            elif name.startswith("bw-cool"):
+                folders = [ROOT / "stage"]
+            else:
+                folders = [ROOT, ROOT / "stage"]
+            for folder in folders:
                 for doc in ("README.md", "README.en.md"):
-                    self.assertIn(f"docs/previews/{name})", (folder / doc).read_text(encoding="utf-8"))
+                    self.assertIn(f"docs/previews/{name}", (folder / doc).read_text(encoding="utf-8"))
             with Image.open(path) as gif:
                 self.assertEqual(gif.size, (192, 208))
                 self.assertEqual(gif.n_frames, frames)
@@ -98,8 +120,8 @@ class GalleryTest(unittest.TestCase):
                     gif.load()
                     self.assertTrue(gif.convert("RGBA").getbbox(), (name, i))
                     elapsed += gif.info["duration"]
-                # The concat demuxer samples PNGs on a 40 ms grid.
-                self.assertAlmostEqual(elapsed, duration, delta=40)
+                # GIF delays are in hundredths of a second.
+                self.assertAlmostEqual(elapsed, duration, delta=10)
 
     def test_public_documentation_and_motion_plan(self):
         for doc in [

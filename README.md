@@ -22,14 +22,21 @@
 
 ## 点一支舞
 
-**[下载轻量舞厅](downloads/niulai-stage.zip?raw=true)**（约 690 KiB）　解压后用浏览器打开 `niulai-stage.html`。七只小牛都能跳 **33 支舞**。在「推荐」里点舞，选「齐舞」让七只一起上场。两支十六拍的舞排在一起，按右方向键就能切换。
+**[下载离线舞厅](downloads/niulai-stage.zip?raw=true)**（约 1.7 MiB）　解压后打开 `niulai-stage.html`，在「推荐」里选舞。七只小牛都能跳 **33 支舞**。从高地卷的刘海到爱心鼻的鼻尖，舞厅和桌宠用的是同一套原画。
 
-| 点击看动图 | 小牛怎么跳 |
-| --- | --- |
-| [推山舞（铁山靠）](docs/previews/highland-shoulder.gif) | 高地卷先压低身子，左右交叉运球。收球起跳，转身连顶两下，再换边推掌。 |
-| [BESTie《Love Options》](docs/previews/bw-cool-love-options.gif) | 爱心鼻跟着副歌翻腕摆胯，抬手比高，再把手收回耳边。最后点脚换边，送出一颗心。 |
+**点动图看全段**，或[下载两支舞的完整视频](docs/previews/NewLai-Stage.mp4?raw=true)（MP4，46.9 秒，约 9.8 MB）。先看高地卷运球，约第 8 秒换问号脸上场。想看七只小牛一起跳，在舞厅打开「齐舞」。
 
-**[下载本地桌宠的 33 支舞合集](downloads/native/niulai-pets-33-v3.zip?raw=true)**　想让小牛自己跳，选这个版本。需要支持 17 行 v3 图集和动态 WebP 的 Codex 桌面端。选名称以「33支舞」结尾的小牛，移开鼠标，约 95 秒轮跳一遍。连续待机约 **34 秒** 开始运球，约 **43 秒** 切到《Love Options》。工作时摇花手，复核时跳科目三，悬停会扑屏。已装科目三版或 32 支舞版，请先备份同名目录。
+| [推山舞（铁山靠）](docs/previews/highland-shoulder.gif) | [BESTie《Love Options》](docs/previews/bw-blank-love-options.gif) |
+| :---: | :---: |
+| [<img src="docs/previews/highland-shoulder-intro.gif" width="168" alt="高地卷压低重心，交叉运球后收球起跳">](docs/previews/highland-shoulder.gif) | [<img src="docs/previews/bw-blank-love-options-intro.gif" width="168" alt="问号脸平伸右臂，左手探到右侧，分三拍往回收，再换边">](docs/previews/bw-blank-love-options.gif) |
+| **16 拍** · 交叉运球，收球起跳，转身顶肩，双掌前推。 | **80 拍** · 轻点三下再换边，翻腕摆胯，抬手贴耳，转身回眸。 |
+
+问号脸跳的是 BESTie《Love Options》副歌的静音改编，全长约 **39 秒**。它平伸右臂，左手探到右侧，分三拍往左收。脚尖一点，脑袋轻轻一转，胯也跟着提起来。换边时花瓣飞开，小爱心从耳朵两旁飘落。**睁眼的那一刻**，两颗小星星从眼角闪出来。
+
+**[下载问号脸的开场视频](docs/previews/NewLai-Blank-Rhythm.mp4?raw=true)**（MP4，7.8 秒，约 1.9 MB）。如果点开后直接播放，在播放器菜单里选「下载」或「保存视频」。想慢看左右两组手势，在舞厅选 **轻轻连点** 或 **换边轻点**，调到 **0.75×**，也可以暂停后拖动进度条。
+
+
+**[下载 33 支舞桌宠包](downloads/native/niulai-pets-33-v3.zip?raw=true)**　适用于支持 17 行 v3 图集和动态 WebP 的 Codex 桌面端。选名称以「33支舞」结尾的小牛，移开鼠标。约 **34 秒** 开始运球，约 **43 秒** 进入《Love Options》的 80 拍，接着跳海草舞。待机一轮约 **2 分 6 秒**。工作时摇花手，复核时跳科目三，悬停会扑屏。更新前请先备份同名的旧版文件夹。
 
 [安装、还原与 Mac 特效](stage/native/README.md) · [七只小牛动作对照](docs/niulai-pets-33.png) · [合集校验值](downloads/native/SHA256SUMS)
 
@@ -51,7 +58,7 @@
 | [**扭扭舞**](pets/niulai-groove-daily-v2/previews/waiting.gif)　等你回话的工夫，又忍不住扭了两下。 | [ZIP](downloads/niulai-groove-daily-v2.zip?raw=true)　[指南](docs/install/niulai-groove-daily-v2.md) | [ZIP](downloads/niulai-groove-dance-v2.zip?raw=true)　[指南](docs/install/niulai-groove-dance-v2.md) |
 | [**经典侧眼**](pets/niulai-interactive-daily-v2/previews/running.gif)　眼皮懒得抬，空气键盘倒是敲得飞快。 | [ZIP](downloads/niulai-interactive-daily-v2.zip?raw=true)　[指南](docs/install/niulai-interactive-daily-v2.md) | [ZIP](downloads/niulai-interactive-dance-v2.zip?raw=true)　[指南](docs/install/niulai-interactive-dance-v2.md) |
 
-**动图没显示？** 如果已下载整个仓库，直接打开根目录的 `index.html`。也可以[下载离线图鉴](downloads/niulai-gallery.zip?raw=true)（约 68 MiB），解压后双击 `niulai-gallery.html`。点播放键试动作，再用「多选下载」把喜欢的几只打成一个包。
+**动图没显示？** 如果已下载整个仓库，直接打开根目录的 `index.html`。也可以[下载离线图鉴](downloads/niulai-gallery.zip?raw=true)（约 69 MiB），解压后双击 `niulai-gallery.html`。点播放键试动作，再用「多选下载」把喜欢的几只打成一个包。
 
 ## 安装
 
@@ -170,7 +177,7 @@ SHA-256  6d5042730266acee550dd3b15e0e9333bcfa517b0d41a11241cf18b120f97f94
 
 ## 制作与校验
 
-日常版和舞蹈版的单格都是 192 × 208 像素，包含 9 组动作、57 帧动画。9 行版为 1536 × 1872，11 行版为 1536 × 2288，额外包含中立姿势和 16 个注视方向。33 支舞合集使用独立的 17 行图集，每只 916 帧。
+日常版和舞蹈版的单格都是 192 × 208 像素，包含 9 组动作、57 帧动画。9 行版为 1536 × 1872，11 行版为 1536 × 2288，额外包含中立姿势和 16 个注视方向。33 支舞合集使用独立的 17 行图集，每只 1,252 帧。
 
 - [下载包 SHA-256](downloads/SHA256SUMS) · [28 张图集的格式校验记录](docs/work-pets.json)
 - [角色与动作设计](pet-projects/README.md) · [构建与测试](pet-projects/README.md#构建与测试) · [更新记录](CHANGELOG.md)

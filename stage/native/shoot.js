@@ -1,6 +1,8 @@
 // Offline only. The installed pet is a WebP; playback has no WebGL dependency.
 import {pose} from "../src/choreography.js";
+import {loveAccents,closingHearts,tapGlint,eyeGlint} from "../src/lights.js";
 import {PETS,MOVE,lerp,TAU,smooth} from "../src/program.js";
+import {cuts} from "../src/registrations.js";
 import {Actor} from "./actor.js";
 import {width as W,height as H,phases,slots,drag} from "./score.mjs";
 const {min,max,sin,cos,abs}=Math;
@@ -13,6 +15,7 @@ function surface(w=W,h=H) {
 }
 function transfer(from,to,t) {
   for(const key in from) {
+    if(key==="beat") continue; // Never rewind the blink clock during a crossfade.
     const x=from[key],y=to[key];
     if(typeof x==="number" && typeof y==="number"){
       from[key]=(key==="roll"||key==="phase"||key==="yaw")?
@@ -129,6 +132,10 @@ export function studio() {
       const [row,col]=state.original;
       originalFX(out,index,row,col);
       out.drawImage(art,col*W,row*H,W,H,0,0,W,H);
+      if(row===0 && col===5) {
+        const [x,y]=cuts[who].eyes[1];
+        eyeGlint(out,{x,y},{side:1,age:.07},60);
+      }
       return {cell:out.canvas,bounds:scan(out,64)};
     }
     const {id,bar,transition,next,lift}=state;
@@ -136,7 +143,6 @@ export function studio() {
     function paint(delay,offset,scale) {
       const p=pose(id,bar+delay,who);
       if(transition>0)transfer(p,pose(next,0,who),transition);
-      if(who==="bw-blank") p.tilt-=.18; // the tilt is already in the reference
       const f=actor.animate(p,state);
       raw.clearRect(0,0,768,736);raw.drawImage(f.canvas,0,0);
       const bounds=scan(raw,60);
@@ -147,11 +153,21 @@ export function studio() {
       x=max(4-bounds.x0*real,min(x,W-4-bounds.x1*real));
       y=max(5-bounds.y0*real,min(y,H-5-bounds.y1*real));
       const map=pt=>({x:x+pt.x*real,y:y+pt.y*real});
+      const love=id==="love-options";
+      if(love) loveAccents(out,bar*4,W/2,H*.5,54,true);
       if(f.ball) ball=map(f.ball);
-      else if(delay===0)accents(out,state,f.hands.map(map),f.feet.map(map),map(f.center));
+      else if(delay===0&&!f.contact&&(!love||closingHearts(bar)))
+        accents(out,state,f.hands.map(map),f.feet.map(map),map(f.center));
+      if(f.contact) tapGlint(out,map(f.contact),7,p.trace);
       out.save();
       out.globalAlpha=delay===0?1:.76;
       out.drawImage(raw.canvas,x,y,768*real,736*real);out.restore();
+      if(f.glint && delay===0) {
+        const eye=map(f.glint.corner);
+        const margin=f.glint.side>0?W-eye.x:eye.x;
+        const unit=min(real*120,(eye.y-4)/.72,(margin-4)/.8);
+        if(unit>0) eyeGlint(out,eye,f.glint,unit);
+      }
       matte.drawImage(raw.canvas,x,y,768*real,736*real);
     }
     if(id==="shadow"){

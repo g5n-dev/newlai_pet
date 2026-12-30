@@ -103,6 +103,12 @@ export class Player {
   step(delta) {
     this.set({id:nextId(this.state.id,delta)});
   }
+  seek(beat) {
+    const move=MOVE.get(this.state.id);
+    if(!move || !Number.isFinite(beat) || beat<0 || beat>=move.bars*4) return;
+    this.shot=null;
+    this.set({bar:beat/4,time:beat*60/move.bpm});
+  }
   jump(closeUp=false) {
     if (!this.active) return;
     this.closeUp=closeUp;
@@ -153,7 +159,7 @@ export class Player {
     const pop=state.pounce>0 || state.lift>.05 || state.id==="ink-jumping";
     this.surface.classList.toggle("nl-pop",pop);
     this.surface.classList.toggle("nl-dim",!state.effects);
-    this.onFrame(fract(state.bar),pop);
+    this.onFrame(fract(state.bar),pop,state);
   }
   refresh() { if (this.active) this.frame(performance.now(),true); }
   show(visible) {
@@ -173,13 +179,15 @@ export class Player {
   }
 }
 
-// Keep both hands free for an uninterrupted long phrase. Bring the ear
-// gesture / shoulder hit forward instead of replacing it with a dive.
+// Keep both hands free during the extended phrases. A close-up only
+// changes the camera. No automatic pounce can interrupt the arm taps.
 export function cameraCue(id,bar) {
   const bars=MOVE.get(id)?.bars ?? 1;
   if(bars>1) {
-    const beat=(bar%bars)*4, peak=id==="shoulder"?8:6.5;
-    return {pounce:0,lift:.62*smooth((beat-peak+1)/.9)*smooth((peak+1.7-beat)/1.05)};
+    const beat=(bar%bars)*4;
+    const peaks=id==="shoulder"?[8]:[6.5,35,59,75.4];
+    const lift=peak=>.62*smooth((beat-peak+1)/.9)*smooth((peak+1.7-beat)/1.05);
+    return {pounce:0,lift:Math.max(...peaks.map(lift))};
   }
   const phase=bar%3;
   return {

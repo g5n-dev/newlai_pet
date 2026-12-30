@@ -86,7 +86,7 @@ html:has(.nl-immersive) { overflow:hidden; }
 .nl-meter { display:flex; gap:4px; }
 .nl-meter i { display:block; width:7px; height:7px; border-radius:9px; background:#62576f; }
 .nl-meter .on { width:16px; background:var(--nl-gold); }
-.nl-cue { color:var(--nl-dim); margin-top:5px!important; font-size:15px; line-height:1.55; }
+.nl-cue { color:var(--nl-dim); margin-top:5px!important; font-size:15px; line-height:1.55; text-wrap:pretty; }
 .nl-actions { flex:none; display:flex; align-items:center; gap:10px; }
 .nl-actions [data-cmd=close] { border:1px solid #ffffff32; padding:0 15px; min-height:49px;
   border-radius:16px; color:#efdcff; }
@@ -96,6 +96,17 @@ html:has(.nl-immersive) { overflow:hidden; }
   box-shadow:inset 0 -3px 0 #f2a351,0 5px 22px #d8962224;
 }
 .nl-rush svg { stroke-width:2.4; width:20px; height:20px; }
+.nl-timeline {
+  display:flex; align-items:center; gap:14px; margin:0 4px 14px;
+  color:var(--nl-dim); font-size:13px; font-variant-numeric:tabular-nums;
+}
+.nl-timeline select {
+  flex:none; font:inherit; font-weight:650; color:var(--nl-gold); color-scheme:dark;
+  background:#372b48; border:1px solid var(--nl-edge); border-radius:10px; padding:6px 8px;
+  min-height:36px; cursor:pointer;
+}
+.nl-timeline input { flex:1; width:0; min-width:0; height:32px; margin:0; cursor:pointer; accent-color:var(--nl-gold); }
+.nl-timeline span { flex:none; min-width:68px; text-align:right; }
 .nl-transport { background:#ffffff0c; border:1px solid var(--nl-edge); padding:11px 16px; gap:13px; border-radius:19px; }
 .nl-transport > div, .nl-tip > span { display:flex; align-items:center; gap:8px; }
 .nl-skip button { width:37px; height:39px; }
@@ -156,6 +167,12 @@ html:has(.nl-immersive) { overflow:hidden; }
   .nl-modes button { gap:5px; padding:0 7px; }
   .nl-cast button span:last-child { font-size:13px; }
   .nl-options { gap:14px; }
+  .nl-info { gap:4px; display:grid; grid-template-columns:minmax(0,1fr) auto; }
+  .nl-info>div:first-child { display:contents; }
+  .nl-info .nl-actions { grid-row:1; grid-column:2; justify-self:end; }
+  .nl-cue { grid-column:1/-1; margin:0!important; }
+  .nl-now { gap:9px; }
+  .nl-now h2 { font-size:23px; }
   .nl-actions { gap:6px; }
   .nl-actions [data-cmd=close], .nl-room .nl-rush { font-size:14px; padding-inline:13px; min-height:44px; }
   .nl-tip .nl-keys { display:none; }
@@ -193,14 +210,11 @@ html:has(.nl-immersive) { overflow:hidden; }
   .nl-live { height:27px; font-size:11px; padding:0 9px; gap:6px; top:10px; left:10px; }
   .nl-viewport [data-cmd=full] { top:9px; right:9px; width:31px; height:31px; }
   .nl-viewport [data-cmd=full] svg { width:16px; height:16px; }
-  .nl-info { padding:12px 0; gap:4px; display:grid; grid-template-columns:minmax(0,1fr) auto; }
-  .nl-info>div:first-child { display:contents; }
-  .nl-info .nl-actions { grid-row:1; grid-column:2; justify-self:end; }
-  .nl-now { gap:9px; }
+  .nl-info { padding:12px 0; }
   .nl-now h2 { font-size:22px; }
   .nl-meter i { width:6px; height:6px; }
   .nl-meter .on { width:11px; }
-  .nl-cue { grid-column:1/-1; font-size:12px; min-height:19px; margin:0!important; }
+  .nl-cue { font-size:12px; min-height:19px; }
   .nl-actions [data-cmd=close] { min-height:40px; font-size:13px; padding-inline:10px; border-radius:12px; }
   .nl-actions [data-cmd=close] svg { display:none; }
   .nl-room .nl-rush { padding-inline:13px; min-height:43px; font-size:14px; gap:5px; border-radius:13px; }

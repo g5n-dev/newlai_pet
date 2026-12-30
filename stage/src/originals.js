@@ -1,5 +1,6 @@
-import {fract, smooth, TAU} from "./program.js";
-import {burst} from "./lights.js";
+import {fract, smooth, TAU, PETS} from "./program.js";
+import {burst,eyeGlint} from "./lights.js";
+import {cuts} from "./registrations.js";
 
 // The local edition is played from the same WebP cells as the installed pets.
 // Row 9 continues into row 10. The empty end of row 8 is never displayed.
@@ -21,6 +22,7 @@ export const ORIGINALS = [
 }));
 // The fourth entry corresponds to Codex's waiting state on each pet.
 export const ORIGINAL = new Map(ORIGINALS.map(track=>[track.id,track]));
+const eyesOpen=ORIGINAL.get("ink-idle").durations.slice(0,5).reduce((a,b)=>a+b);
 
 export function frameCell(track,bar) {
   let ms=fract(bar)*track.length;
@@ -79,6 +81,11 @@ export class OriginalCast {
       const top=cy*(1-amount)+y*amount-size*(.50+.021*amount);
       const w=size*192/208;
       front.drawImage(bitmap,col*192,row*208,192,208,cx-w*.5,top,w,size);
+      if(effects && row===0 && col===5) {
+        const [u,v]=cuts[PETS[i].id].eyes[1];
+        const age=(fract(bar)*track.length-eyesOpen)/1000;
+        eyeGlint(front,{x:cx+(u-96)*size/208,y:top+v*size/208},{side:1,age},60*size/208);
+      }
       drawn++;
     };
     if(group) {

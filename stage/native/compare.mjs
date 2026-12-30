@@ -9,10 +9,11 @@ const root=fileURLToPath(new URL("../..",import.meta.url));
 const target=resolve(process.env.RENDERS || join(root,".pet-runs/direct/normal"));
 const output=resolve(process.env.PROOF || join(root,"dist/Pets/原画核对"));
 const images=process.argv.includes("--raw")?"": "-sample";
-const {tracks}=score(Number(process.env.FPS||10));
+const {tracks,frames}=score(Number(process.env.FPS||10));
 const labels=["原待机","摇花手","电摇嘲讽","海草舞","推山舞","Love Options"];
 const indices=[null, ...["flower","electric","seaweed","shoulder","love-options"].map(id=>{
   const t=tracks.find(t=>t.id===id);
+  if(images===""&&id==="love-options") return frames.findIndex(f=>f.id===id&&f.bar===.75);
   return id==="shoulder"?t.first:t.first+Math.floor((t.endFrame-t.first)*.32);
 })];
 const browser=await chromium.launch({executablePath:process.env.CHROME_PATH,headless:true});
@@ -33,7 +34,7 @@ try{
     const g=cv.getContext("2d");
     g.fillStyle="#fbf5ec";g.fillRect(0,0,cv.width,cv.height);
     g.fillStyle="#432d28";g.font="bold 30px PingFang SC, sans-serif";
-    g.fillText("牛来   /   七只原角色动作对照",38,53);
+    g.fillText("牛来牧场  ·  七只小牛动作对照",38,53);
     g.font="18px PingFang SC, sans-serif";g.textAlign="right";g.fillStyle="#945a3c";
     g.fillText("同一列 · 同一只小牛",1338,50);
     g.font="bold 19px PingFang SC, sans-serif";

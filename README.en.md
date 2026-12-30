@@ -22,16 +22,23 @@ Seven calves for Codex, each with a Daily and a Dance edition.
 
 ## Pick a dance
 
-**[Download the offline stage](downloads/niulai-stage.zip?raw=true)** (about 690 KiB). Unzip it and open `niulai-stage.html` in a browser. All seven calves know **33 dances**. Choose 推荐 (Highlights) and turn on 齐舞 (Group) to bring the herd onstage. The two 16-count routines are next to each other. Press the right arrow to switch between them.
+**[Download the offline stage](downloads/niulai-stage.zip?raw=true)** (about 1.7 MiB). Unzip the file, open `niulai-stage.html` and choose **推荐** (Highlights). All seven calves can perform **33 dances**. The stage uses the same artwork as the desktop pets, right down to Highland Curls’ fringe and Heart Nose’s pink muzzle.
 
-| Click for a GIF | What to watch for |
-| --- | --- |
-| [推山舞 · Shoulder Bump](docs/previews/highland-shoulder.gif) | Highland Curls gets low for two crossovers, gathers the ball and takes a jump shot. Watch for the double shoulder hit and the push with both paws. |
-| [BESTie · Love Options](docs/previews/bw-cool-love-options.gif) | Heart Nose sways and flicks both wrists, reaches up high, then brings one paw to the ear. A pair of toe taps leads into a heart. |
+**Select a GIF for the full routine** or [download both dances in one video](docs/previews/NewLai-Stage.mp4?raw=true) (MP4, 46.9 seconds, 9.8 MB). Highland Curls opens with a crossover. Question Mark takes the stage at 0:08. Turn on **齐舞** (Group) to see all seven dance together.
 
-**[Download the 33-dance desktop pack](downloads/native/niulai-pets-33-v3.zip?raw=true)** for Codex desktop clients that support 17-row v3 sheets and animated WebP. Pick a calf whose name ends in **33支舞**. Move the pointer away to start a roughly 95-second loop. Watch for the basketball at **0:34** and *Love Options* at **0:43**. The calf rolls its wrists during work, dances Kemusan during review and leaps forward on hover. Back up any matching Kemusan or 32-dance folder before replacing it.
+| [推山舞 · Shoulder Bump](docs/previews/highland-shoulder.gif) | [BESTie · Love Options](docs/previews/bw-blank-love-options.gif) |
+| :---: | :---: |
+| [<img src="docs/previews/highland-shoulder-intro.gif" width="168" alt="Highland Curls dribbles low, crosses over and takes a jump shot">](docs/previews/highland-shoulder.gif) | [<img src="docs/previews/bw-blank-love-options-intro.gif" width="168" alt="Question Mark holds the right arm out, draws the left paw back in three taps, then switches sides">](docs/previews/bw-blank-love-options.gif) |
+| **16 counts** · Two crossovers, a jump shot, shoulder hits and a two-paw push. | **80 counts** · Three taps on each side, wrist rolls, a hip sway, a paw to the ear and a glance back. |
 
-[Install, restore and add Mac effects](stage/native/README.en.md) · [Compare the seven calves](docs/niulai-pets-33.png) · [Pack checksum](downloads/native/SHA256SUMS)
+This silent take on the chorus of BESTie’s *Love Options* runs for about **39 seconds**. Question Mark holds the right arm out and reaches across with the left paw. Three little taps bring the paw back to the left. Each toe tap lands with a small head turn and hip lift. Petals scatter as the calf switches sides, and tiny hearts drift past its ears. Watch for two little stars at the corner of one eye **just as it opens**.
+
+**[Download Question Mark’s opening sequence](docs/previews/NewLai-Blank-Rhythm.mp4?raw=true)** (MP4, 7.8 seconds, 1.9 MB). If the video starts playing, use **Download** or **Save Video** in the player menu. To study the hand movements, open **轻轻连点** (Three taps) or **换边轻点** (Switch sides) on the offline stage. Play at **0.75×** or pause and drag the slider.
+
+
+**[Download the 33-dance desktop pack](downloads/native/niulai-pets-33-v3.zip?raw=true)** for Codex desktop clients that support 17-row v3 sheets and animated WebP. Select a calf whose name ends in **33支舞** and move the pointer away. The idle loop lasts about **2 minutes 6 seconds**. Look for the basketball at **0:34** and the 80-count *Love Options* at **0:43**, followed by Seaweed. The calf rolls its wrists during work, dances Kemusan during review and leaps on hover. Back up any older folder with the same name before replacing it.
+
+[Install, restore and add Mac effects](stage/native/README.en.md) · [Compare the seven calves](docs/niulai-pets-33.png) · [Checksums](downloads/native/SHA256SUMS)
 
 Open 破框舞厅 in the [full offline gallery](downloads/niulai-gallery.zip?raw=true) to play the original sprite animations or download the [Kemusan pack](downloads/encore/niulai-encore-all.zip?raw=true). Choose 舞步特写 for a close-up or click the calf to make it jump toward you. All routines play silently. [Dance list and Mac overlay](stage/README.en.md) · [Stage screenshot](docs/niulai-stage.png)
 
@@ -51,7 +58,7 @@ Click a **name** to see a signature move. Choose **ZIP** for Codex desktop or **
 | [**Wiggle**](pets/niulai-groove-daily-v2/previews/waiting.gif)<br>Sneaks in a hip wiggle while waiting for your reply. | [ZIP](downloads/niulai-groove-daily-v2.zip?raw=true)　[Guide](docs/install/niulai-groove-daily-v2.en.md) | [ZIP](downloads/niulai-groove-dance-v2.zip?raw=true)　[Guide](docs/install/niulai-groove-dance-v2.en.md) |
 | [**Side-Eye**](pets/niulai-interactive-daily-v2/previews/running.gif)<br>Gives you the side-eye without missing a keystroke. | [ZIP](downloads/niulai-interactive-daily-v2.zip?raw=true)　[Guide](docs/install/niulai-interactive-daily-v2.en.md) | [ZIP](downloads/niulai-interactive-dance-v2.zip?raw=true)　[Guide](docs/install/niulai-interactive-dance-v2.en.md) |
 
-**GIFs missing?** If you have a local copy of this repository, open `index.html` at the root. You can also [download the offline gallery](downloads/niulai-gallery.zip?raw=true) (about 68 MiB), unzip it and open `niulai-gallery.html`. The controls are in Chinese. Press play if paused, choose Daily (日常版) or Dance (舞蹈版), then use **多选下载** to put your favorites in one ZIP.
+**GIFs missing?** If you have a local copy of this repository, open `index.html` at the root. You can also [download the offline gallery](downloads/niulai-gallery.zip?raw=true) (about 69 MiB), unzip it and open `niulai-gallery.html`. The controls are in Chinese. Press play if paused, choose Daily (日常版) or Dance (舞蹈版), then use **多选下载** to put your favorites in one ZIP.
 
 ## Install
 
@@ -170,7 +177,7 @@ For a group performance, open the [offline gallery](downloads/niulai-gallery.zip
 
 ## Build and verify
 
-The Daily and Dance editions use 192 × 208 pixel cells with 57 frames across nine animations. The 9-row sheet measures 1536 × 1872. The 11-row sheet measures 1536 × 2288 and adds a neutral pose and 16 gaze directions. The separate 33-dance pack uses a 17-row sheet with 916 frames per calf.
+The Daily and Dance editions use 192 × 208 pixel cells with 57 frames across nine animations. The 9-row sheet measures 1536 × 1872. The 11-row sheet measures 1536 × 2288 and adds a neutral pose and 16 gaze directions. The separate 33-dance pack uses a 17-row sheet with 1,252 frames per calf.
 
 - [SHA-256 checksums](downloads/SHA256SUMS) · [Validation results for all 28 sprite sheets](docs/work-pets.json)
 - [Character designs](pet-projects/README.en.md) · [Build and test instructions](pet-projects/README.en.md#build-and-test) · [Changelog](CHANGELOG.md) (in Chinese)

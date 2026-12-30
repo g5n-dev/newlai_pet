@@ -23,10 +23,16 @@ async function verifyPixels(page) {
         [false,0,0,0],[false,.25,0,0],[false,.72,0,0],[true,.11,0,0],
         [false,.275,.48,0],[false,.68,.52,0],[true,.19,.46,0],[false,.08,0,.88],
       ];
-      if(bars===4) poses.push(
+      if(bars>1) poses.push(
         [false,1.32,0,0],[true,1.385,0,0],[false,2,0,0],[false,3.5,0,0],
         [false,1.25,.49,0],[false,2,0,.62],
       );
+      if(id==="love-options") {
+        // All 80 beats plus seven out-of-phase stops and two close-ups.
+        for(let beat=0;beat<80;beat++) poses.push([false,beat/4,0,0]);
+        for(const beat of [2.5,3.5,11.5,32.5,35.25,53.75,75.5]) poses.push([true,beat/4,0,0]);
+        for(const beat of [35,75.4]) poses.push([false,beat/4,0,.62]);
+      }
       let normal=0;
       for (const [group,bar,pounce,lift] of poses) {
         const detail=JSON.stringify({index,id,bar,pounce,lift,group});
@@ -59,8 +65,68 @@ async function verifyPixels(page) {
     model.dispose();
     return {count,overflow};
   });
-  assert.deepEqual(result,{count:231*8+14*6,overflow:231*4+14*2});
+  assert.deepEqual(result,{count:231*8+14*6+7*89,overflow:231*4+14*2+7*2});
   console.log("231 combinations:",result.count,"pixel samples, including",result.overflow,"outside the stage");
+}
+
+async function verifyDanceEffects(page) {
+  const samples=await page.evaluate(()=>{
+    const player=room.player;
+    const read=(beat,effects=true,id="love-options")=>{
+      const move=Niulai.MOVE.get(id);
+      player.draw({...player.state,id,index:1,bar:beat/4,time:beat*60/move.bpm,
+        pounce:0,lift:0,effect:move.effect,effects,desktop:true});
+      const counts={left:0,right:0,hearts:0,drops:0,y:0,ball:player.theatre.balls.mesh.count};
+      // Read the transparent backdrop, independent of the face texture.
+      const ctx=player.back,{width,height}=ctx.canvas;
+      const data=ctx.getImageData(0,0,width,height).data;
+      for(let i=0;i<data.length;i+=4) {
+        if(data[i+3]<100 || data[i]<250) continue;
+        const g=data[i+1],b=data[i+2];
+        if(Math.abs(g-184)<4 && Math.abs(b-206)<4)
+          counts[i/4%width<width/2?"left":"right"]++;
+        if(Math.abs(g-112)<4 && Math.abs(b-131)<4) counts.hearts++;
+        if(Math.abs(g-99)<4 && Math.abs(b-136)<4) {
+          counts.drops++;
+          counts.y+=Math.floor(i/4/width);
+        }
+      }
+      if(counts.drops) counts.y/=counts.drops;
+      return counts;
+    };
+    const shots=[read(3.25),read(11.25),read(3.25,false),read(75),read(155),
+      read(2,false,"shoulder"),read(.75),read(2.25),read(2.25,true,"shoulder")];
+    // At these beats the only foreground effect is the catchlight. Check
+    // the actual transparent layer, including the first frame after a seek.
+    const glints=[7,7.14,7.42,7.95,15,15.14,15.42,15.95,7.14,87.14].map((beat,j)=>{
+      read(beat,j!==8);
+      const ctx=player.front,{width,height}=ctx.canvas;
+      const data=ctx.getImageData(0,0,width,height).data;
+      let n=0,x=0,y=0;
+      for(let i=0;i<data.length;i+=4) {
+        if(data[i+3]<130) continue;
+        n++;x+=i/4%width;y+=Math.floor(i/4/width);
+      }
+      return n ? {x:x/n-width/2,y:y/n-height/2} : null;
+    });
+    player.refresh();
+    return {shots,glints};
+  });
+  const [first,mirror,off,finish,repeat,dribble,high,low,ball]=samples.shots;
+  assert.ok(first.left>20 && first.right===0 && first.hearts===0);
+  assert.ok(mirror.right>20 && mirror.left===0 && mirror.hearts===0);
+  assert.deepEqual(off,{left:0,right:0,hearts:0,drops:0,y:0,ball:0});
+  assert.ok(high.drops>20 && low.drops>20 && low.y>high.y+20);
+  assert.ok(finish.hearts>20 && repeat.hearts>20);
+  assert.equal(dribble.ball,1);
+  assert.equal(ball.drops,0);
+  const stars=samples.glints;
+  for(const i of [0,3,4,7,8]) assert.equal(stars[i],null);
+  for(const [j,d] of [[1,1],[5,-1]]) {
+    assert.ok(stars[j].x*d>0 && stars[j].y<0);
+    assert.ok(stars[j+1].x*d>stars[j].x*d && stars[j+1].y<stars[j].y);
+  }
+  assert.deepEqual(stars[1],stars[9]);
 }
 
 async function checkLayout(page) {
@@ -111,12 +177,38 @@ async function verifyPlayer(browser,file,{solo=false,portable=false}={}) {
     assert.equal(new URL(page.url()).hash,"#live/bw-cool/shoulder");
     assert.equal(await page.textContent(".nl-now h2"),"推山舞");
     assert.match(await page.textContent(".nl-cue"),/铁山靠.*运球/);
+    const timeline=page.locator(".nl-timeline"),jump=timeline.locator("select");
+    assert.equal(await jump.locator("option").count(),4);
+    await jump.selectOption({label:"转身顶肩"});
+    assert.equal((await view()).bar,2);
     await cmd("next").click();
     assert.equal(new URL(page.url()).hash,"#live/bw-cool/love-options");
     assert.equal(await page.textContent(".nl-now h2"),"Love Options");
     assert.match(await page.textContent(".nl-cue"),/BESTie/);
+    assert.equal(await page.locator("[data-move]").count(),33);
+    assert.equal(await page.locator('.nl-moves button').filter({hasText:/Love Options/}).count(),1);
+    assert.equal(await jump.locator("option").count(),10);
+    assert.equal(await jump.inputValue(),"0");
+    await jump.selectOption({label:"比高贴耳"});
+    assert.equal((await view()).bar,8);
+    assert.equal(await timeline.locator("span").textContent(),"33 / 80 拍");
+    const slider=timeline.locator("input");
+    await slider.fill("3");
+    assert.equal(await jump.inputValue(),"0");
+    assert.equal((await view()).bar,.75);
+    await slider.press("ArrowRight");
+    assert.equal((await view()).bar,.8125);
+    assert.equal((await view()).paused,true);
+    assert.equal((await view()).id,"love-options");
+    if(solo) await verifyDanceEffects(page);
     await checkLayout(page);
+    await cmd("next").click();
+    assert.equal((await view()).id,"seaweed");
+    await page.click("[data-move=guoma]");
+    await cmd("next").click();
+    assert.equal((await view()).id,"kemu3");
     await page.click("[data-move=cement]");
+    assert.equal(await timeline.isVisible(),false);
     await checkLayout(page);
     await page.click("[data-move=flower]");
     for(let i=0;i<pets.length;i++) {

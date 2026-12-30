@@ -6,9 +6,14 @@ struct Track:Decodable {
     let effect:String
     let dive:Int?
 }
+struct Blossom:Decodable {
+    let beat:Double, side:Double, duration:Double
+    let heart:Bool
+}
 struct Program:Decodable {
     let durationMs:Int
     let tracks:[Track]
+    let blossoms:[Blossom]
     static func read()->Program? {
         guard let url=Bundle.main.url(forResource:"motion",withExtension:"json"),
               let data=try? Data(contentsOf:url),
@@ -52,8 +57,11 @@ struct Program:Decodable {
             return Flash(mode:hit<4 ? "stomp":"punch",progress:beat-hit,seed:i+Int(hit))
         }
         if item.id=="love-options" {
-            guard let hit=[0.0,2.0,4.0,6.0,8.0,10.0,12.0,14.0].last(where:{$0<=beat}) else{return nil}
-            return Flash(mode:"heart",progress:(beat-hit)/2,seed:i+Int(hit))
+            guard let cue=blossoms.last(where:{$0.beat<=beat+0.11}) else{return nil}
+            let progress=(beat+0.11-cue.beat)/cue.duration
+            guard progress<1 else{return nil}
+            return Flash(mode:cue.heart ? "heart":"petals",progress:progress,
+                         seed:i+Int(cue.beat),side:cue.side)
         }
         let start=0.21
         guard elapsed>start,elapsed<start+1.07 else{return nil}
@@ -64,6 +72,7 @@ struct Flash {
     var mode:String
     var progress:Double
     var seed:Int
+    var side:Double=0
 }
 let tau = Double.pi*2
 func ease(_ x:Double)->Double {
@@ -96,6 +105,40 @@ private func star(_ ctx:CGContext,_ p:CGPoint,_ r:Double,_ angle:Double,_ color:
     }
     ctx.closePath()
     ctx.fillPath()
+}
+// Continue the small in-cell sprays past the desktop frame. Positive
+// screen x is the calf's left. Use the same cue and side as the stage.
+private func petals(_ ctx:CGContext,_ flash:Flash,_ alpha:Double) {
+    let p=flash.progress
+    for j in 0..<6 {
+        let direction=flash.side==0 ? (j%2==0 ? -1.0:1.0) : (j%3==2 ? -flash.side:flash.side)
+        let a=Double(j)*2.4+Double(flash.seed)*2.3
+        let x=direction*(0.47+0.30*p*(2-p)+0.05*cos(a+4*p))
+        if j==4 {
+            ctx.setAlpha(alpha)
+            star(ctx,CGPoint(x:x,y:0.36-0.69*p*p),0.039,0.28*sin(a+5*p),colors[2],true)
+            continue
+        }
+        let y=0.09*sin(a)+(0.41+0.22*cos(a))*p-0.55*p*p
+        let whole=j==0 || (flash.side==0 && j==1)
+        let r=whole ? 0.043:0.030
+        ctx.saveGState()
+        ctx.setAlpha(alpha)
+        ctx.translateBy(x:x,y:y)
+        ctx.rotate(by:direction*(a+3*p))
+        ctx.setFillColor(colors[j%2==0 ? 2:4].cgColor)
+        if whole {
+            for _ in 0..<5 {
+                ctx.fillEllipse(in:CGRect(x:-0.36*r,y:0,width:0.72*r,height:r))
+                ctx.rotate(by:tau/5)
+            }
+            ctx.setFillColor(colors[0].cgColor)
+            ctx.fillEllipse(in:CGRect(x:-0.25*r,y:-0.25*r,width:0.50*r,height:0.50*r))
+        } else {
+            ctx.fillEllipse(in:CGRect(x:-0.43*r,y:-r,width:0.86*r,height:2*r))
+        }
+        ctx.restoreGState()
+    }
 }
 private func trail(_ ctx:CGContext,_ color:NSColor,_ line:Double,_ alpha:Double,_ a:CGPoint,_ b:CGPoint){
     ctx.setAlpha(alpha);ctx.setStrokeColor(color.cgColor);ctx.setLineWidth(line)
@@ -134,6 +177,10 @@ final class Sparks:NSView {
         c.setLineCap(.round)
         c.setLineJoin(.round)
         c.setShadow(offset:CGSize(width:0,height:-0.5),blur:1.6,color:NSColor(srgbRed:0.16,green:0.10,blue:0.25,alpha:0.30).cgColor)
+        if flash.mode=="petals" {
+            petals(c,flash,alpha)
+            return
+        }
         if spin {
             for j in 0...1 {
                 let angle = tau*(0.5*Double(j)-p*2)

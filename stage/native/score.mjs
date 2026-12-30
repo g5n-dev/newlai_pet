@@ -52,8 +52,10 @@ export function score(fps=10) {
         original(id==="kemu3"?8:7,cols,barSec,id,i);
         continue;
       }
-      // Even subdivisions capture the instant each crossover hits the floor.
-      const count=id==="shoulder" ? Math.max(i===0?32:24,samples) : samples;
+      // Even subdivisions capture the ball's floor contacts, and each
+      // touch and rebound in the two opening eight-counts of Love Options.
+      const count=id==="shoulder" ? Math.max(i===0?32:24,samples) :
+        id==="love-options" && i<4 ? Math.max(24,samples) : samples;
       cut(barSec,count,t=>({
         id,bar:i+t,effect,pounce:0,
         lift:close.has(id) && i===bars-1 ? .61*smooth((t-.39)/.24)*smooth((.98-t)/.23):0,
