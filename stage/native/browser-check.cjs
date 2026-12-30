@@ -9,6 +9,29 @@ const assert=require("node:assert/strict");
 const root=process.argv[2] || join(process.env.CODEX_HOME || join(homedir(),".codex"),"pets");
 const key=data=>createHash("sha256").update(data).digest("hex");
 
+// Take one screenshot of the painted CSS grid per sample. On a software
+// renderer a separate page.screenshot for each tile repaints the whole grid.
+async function captureGrid(page) {
+  const png=await page.screenshot({animations:"allow"});
+  return page.evaluate(async data=>{
+    const image=new Image();
+    image.src="data:image/png;base64,"+data;
+    await image.decode();
+    const canvas=document.createElement("canvas");
+    canvas.width=112;
+    canvas.height=121;
+    const ctx=canvas.getContext("2d");
+    return [...document.querySelectorAll("section")].map(section=>
+      [...section.children].map(cell=>{
+        const {x,y,width,height}=cell.getBoundingClientRect();
+        if(width!==canvas.width||height!==canvas.height)throw new Error("bad tile size");
+        ctx.drawImage(image,x,y,width,height,0,0,width,height);
+        return canvas.toDataURL().split(",")[1];
+      })
+    );
+  },png.toString("base64"));
+}
+
 (async()=>{
   const {PETS}=await import("../src/program.js");
   const browser=await chromium.launch({headless:true,executablePath:process.env.CHROME_PATH});
@@ -37,17 +60,22 @@ const key=data=>createHash("sha256").update(data).digest("hex");
       },url);
     }
     const shots=PETS.map(()=>new Set()),eyes=PETS.map(()=>new Set());
-    const tile=(x,y)=>page.screenshot({clip:{x:x*128,y:y*125,width:112,height:121},animations:"allow"});
-    for(let j=0;j<6;j++) {
+    for(let j=0;j<10;j++) {
       await page.evaluate(j=>{
         for(const box of document.querySelectorAll("section>.cell:first-child"))
           box.style.backgroundPosition=(j%4)/7*100+"% 0%";
       },j);
+      // The six opening frames last 225 ms each. Allow extra samples for
+      // delayed decodes on busy runners, still requiring three distinct poses.
+      if(j) await page.waitForTimeout(230);
+      const tiles=await captureGrid(page);
+      assert.equal(tiles.length,PETS.length);
       for(let i=0;i<PETS.length;i++) {
-        const img=await tile(i,0), gaze=await tile(i,1);
-        assert(img.byteLength>1800&&gaze.byteLength>1800,"missing body");
+        const [img,gaze]=tiles[i].map(data=>Buffer.from(data,"base64"));
+        assert(img.byteLength>1800&&gaze.byteLength>1800,"missing body "+PETS[i].name);
         shots[i].add(key(img));eyes[i].add(key(gaze));
       }
+      if(j>=5&&shots.every(frames=>frames.size>=3))break;
     }
     for(let i=0;i<PETS.length;i++){
       assert(shots[i].size>=3,"animation not advancing "+PETS[i].name);
