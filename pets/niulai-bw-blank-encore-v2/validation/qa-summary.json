@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "projectId": "niulai-bw-blank-encore-v2",
+  "atlasSha256": "3f8aae1cddb8a5ac6e60c3e69485c91afdf875ea1118a61598918b54cfa4c393",
+  "hard_failures": [],
+  "standard_frames": 57,
+  "edition": "encore",
+  "source": "niulai-bw-blank-dance-v2",
+  "changed_rows": [
+    "review"
+  ],
+  "redrawn_frames": 6,
+  "look_directions": 16,
+  "neutral_unchanged": true,
+  "blind_reviewers_on_unchanged_directions": 3,
+  "final_visual_qa": "pass",
+  "review_note": "侧扫和提腿完整，问号斑在头部。左上近正面的一格偏转较轻。"
+}

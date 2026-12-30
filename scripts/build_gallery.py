@@ -134,6 +134,51 @@ def encoded(data: bytes) -> str:
     return base64.b64encode(data).decode("ascii")
 
 
+def stage_assets(root: Path) -> tuple[str, str]:
+    gallery = root / "gallery"
+    backdrop = "data:image/webp;base64," + encoded((gallery / "festival.webp").read_bytes())
+    style = (gallery / "live.css").read_text(encoding="utf-8").replace("festival.webp", backdrop)
+    entries = json.loads((gallery / "collection.json").read_bytes())
+    photos = [
+        "data:image/png;base64," + encoded(
+            (root / "pets" / e["danceId"] / "assets/preview.png").read_bytes()
+        )
+        for e in entries
+    ]
+    script = (gallery / "live.js").read_text(encoding="utf-8")
+    return style, "const stagePhotos = " + json.dumps(photos) + ";\n" + script
+
+
+def stage_page(root: Path) -> bytes:
+    """Lightweight self-contained player. No ZIPs or network dependencies."""
+    style, script = stage_assets(root)
+    license_text = (root / "LICENSE").read_text(encoding="utf-8")
+    return f"""<!doctype html>
+<!--
+{license_text}-->
+<html lang="zh-CN" class="nl-view">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#171329">
+<title>牛来舞厅 · 32 支舞</title>
+<style>{style}</style>
+</head>
+<body>
+<div id="live"></div>
+<script>
+{script}
+</script>
+<script>
+const room=Niulai.mount(document.querySelector("#live"), {{portraits:stagePhotos}});
+room.show(location.hash || "#live/bw-cool/kemu3");
+window.addEventListener("hashchange",()=>room.route(location.hash));
+</script>
+</body>
+</html>
+""".encode()
+
+
 def portable_page(
     root: Path, catalog: str, packs: str, clients: str, compat: str
 ) -> bytes:
@@ -158,6 +203,20 @@ def portable_page(
     page = page.replace(
         '<link rel="stylesheet" href="gallery/styles.css">', f"<style>{css}</style>"
     )
+    live_style, live_script = stage_assets(root)
+    page = page.replace(
+        '<link rel="stylesheet" href="gallery/live.css">', f"<style>{live_style}</style>"
+    )
+    encore = root / "downloads/encore"
+    extra = {"niulai-encore-all.zip": (encore / "niulai-encore-all.zip").read_bytes()}
+    if checksums(extra) != (encore / "SHA256SUMS").read_bytes():
+        raise ValueError("科目三组合包未通过校验")
+    encore_zip = extra["niulai-encore-all.zip"]
+    offsets = []
+    for entry in json.loads((gallery / "collection.json").read_bytes()):
+        pet_id = entry["danceId"].removesuffix("-dance-v2") + "-encore-v2"
+        body = package_files(root / "pets" / pet_id, pet_id)[f"{pet_id}/spritesheet.webp"]
+        offsets.append((encore_zip.index(body), len(body)))
     page = re.sub(r'  <script src="gallery/[a-z-]+\.js" defer></script>\n', "", page)
     page = re.sub(
         r"<noscript>.*?</noscript>",
@@ -172,6 +231,9 @@ def portable_page(
         compat,
         (gallery / "pack.js").read_text(encoding="utf-8"),
         "mountPortableGallery();",
+        live_script,
+        'const encoreData = "' + encoded(encore_zip) + '";',
+        "const encoreOffsets = " + json.dumps(offsets) + ";",
         (gallery / "app.js").read_text(encoding="utf-8"),
     ]
     return page.replace(
@@ -329,6 +391,7 @@ def build(root: Path = ROOT, *, portable: bool = False) -> dict[Path, bytes]:
     )
     if portable:
         result[root / "dist/niulai-gallery.html"] = page
+        result[root / "dist/niulai-stage.html"] = stage_page(root)
     return result
 
 

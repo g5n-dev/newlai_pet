@@ -7,9 +7,11 @@
   <title>牛来牧场 · 桌宠图鉴与安装提示词</title>
   <link rel="icon" href="gallery/brand.svg" type="image/svg+xml">
   <link rel="stylesheet" href="gallery/styles.css">
+  <link rel="stylesheet" href="gallery/live.css">
   <script src="gallery/catalog.js" defer></script>
   <script src="gallery/clients.js" defer></script>
   <script src="gallery/pack.js" defer></script>
+  <script src="gallery/live.js" defer></script>
   <script src="gallery/app.js" defer></script>
 </head>
 <body>
@@ -45,9 +47,12 @@
         <h1>今天，谁陪你<span><span id="verb">上班</span><svg viewBox="0 0 130 16" aria-hidden="true"><path d="M5 12Q53 0 125 8" fill="none" stroke="#f2ad4c" stroke-width="7" stroke-linecap="round"/></svg></span>？</h1>
         <p id="description">点一下小牛，看它歪着头扑过来。</p>
       </div>
-      <div id="editions" role="group" aria-label="预览与下载版本" hidden>
-        <button id="daily" aria-pressed="true"><svg><use href="#sun"/></svg>日常版</button>
-        <button id="dance-mode" aria-pressed="false"><svg><use href="#dance"/></svg>舞蹈版</button>
+      <div class="versions">
+        <div id="editions" role="group" aria-label="预览与下载版本" hidden>
+          <button id="daily" aria-pressed="true"><svg><use href="#sun"/></svg>日常版</button>
+          <button id="dance-mode" aria-pressed="false"><svg><use href="#dance"/></svg>舞蹈版</button>
+        </div>
+        <button id="live-open" hidden><svg><use href="#spark"/></svg>破框舞厅<span>32 支</span></button>
       </div>
     </div>
     <noscript>启用 JavaScript 即可预览动作。也可以直接<a href="downloads/niulai-all.zip">下载全部桌宠</a>。</noscript>
@@ -113,6 +118,7 @@
     <button id="clients-footer" aria-haspopup="dialog" aria-controls="clients"><svg><use href="#monitor"/></svg>客户端下载表<span class="divider">·</span>Codex / ChatGPT / 更多</button>
     <span>仅供个人非商业使用<span class="divider">·</span><button id="credits-open">使用许可</button></span>
   </footer>
+  <section hidden id="live" aria-label="牛来舞厅"></section>
   <dialog id="clients" aria-labelledby="clients-title">
     <div class="dialog-head">
       <h2 id="clients-title">按客户端下载</h2>
@@ -150,7 +156,8 @@
     <p><strong>移到小牛身上</strong>　两版都会蹲下、迎面扑近、歪头再落地。近景的大鼻子和双手直接画进了桌宠的五帧跳跃动作，始终在桌宠画面内。</p>
     <p><strong>发呆和等待</strong>　七只都会轮流抖耳朵。问号脸等你回应时，身子会原地转一圈，脸上的问号留在原位。爱心鼻会指指鼻尖、双手托脸，接着向你张开双掌。红心从鼻尖鼓起来，最后它会害羞地抱住自己。</p>
     <p><strong>舞蹈版</strong>　工作时摇花手，复核时摇肩，等你时扭胯、转圈或红鼻子，左右拖动时跳滑步。遇到招手和受挫状态，还有潜水摇和跺脚抱臂。</p>
-    <p>实际播放由客户端状态决定。在图鉴里可以手动选动作、逐帧回看，试试齐舞、串烧和变速。</p>
+    <p><strong>破框舞厅</strong>　点小牛或「扑出画框」，让它跳到你面前。舞厅能点播 32 支舞。舞厅里的科目三桌宠包工作时摇花手，复核时跳科目三。</p>
+    <p>实际播放由客户端状态决定。图鉴和独立舞台可以越过画框，Codex 桌宠在固定格内表演。</p>
   </dialog>
   <dialog id="batch" aria-labelledby="batch-title">
     <div class="dialog-head">

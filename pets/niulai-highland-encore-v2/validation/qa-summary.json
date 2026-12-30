@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "projectId": "niulai-highland-encore-v2",
+  "atlasSha256": "d331d398bae92937bd089eb2f6084f575d8e718284c8a275ed1c3322a45f61e0",
+  "hard_failures": [],
+  "standard_frames": 57,
+  "edition": "encore",
+  "source": "niulai-highland-dance-v2",
+  "changed_rows": [
+    "review"
+  ],
+  "redrawn_frames": 6,
+  "look_directions": 16,
+  "neutral_unchanged": true,
+  "blind_reviewers_on_unchanged_directions": 3,
+  "final_visual_qa": "pass",
+  "review_note": "扫手、扫腿明确，保留长角和卷毛。向上和向下的近中线相邻角度较轻。"
+}

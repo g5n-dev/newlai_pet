@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "projectId": "niulai-bw-cool-encore-v2",
+  "atlasSha256": "8187bfadb90a617fa39054af45d7de462a3792b3b05d5b1d2d3579e7a79d9e78",
+  "hard_failures": [],
+  "standard_frames": 57,
+  "edition": "encore",
+  "source": "niulai-bw-cool-dance-v2",
+  "changed_rows": [
+    "review"
+  ],
+  "redrawn_frames": 6,
+  "look_directions": 16,
+  "neutral_unchanged": true,
+  "blind_reviewers_on_unchanged_directions": 3,
+  "final_visual_qa": "pass",
+  "review_note": "提脚、交叉、侧扫完整，心形鼻斑保留。左向的两个斜视角度较近。"
+}

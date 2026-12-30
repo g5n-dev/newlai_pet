@@ -1,0 +1,27 @@
+{
+  "id": "niulai-interactive-encore-v2",
+  "displayName": "牛来·经典侧眼 · 科目三",
+  "description": "工作摇花手，复核跳科目三。保留舞蹈版的扑屏、滑步、等待和十六向注视。",
+  "spriteVersionNumber": 2,
+  "spritesheetPath": "spritesheet.webp",
+  "name": "牛来·经典侧眼 · 科目三",
+  "columns": 8,
+  "rows": 11,
+  "frame": {
+    "width": 192,
+    "height": 208,
+    "columns": 8,
+    "rows": 11
+  },
+  "frameCounts": [
+    6,
+    8,
+    8,
+    4,
+    5,
+    8,
+    6,
+    6,
+    6
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "projectId": "niulai-dozy-encore-v2",
+  "atlasSha256": "3c6288346686921c98be38a5a0e60668edb31815dd958323f328a160557e32b7",
+  "hard_failures": [],
+  "standard_frames": 57,
+  "edition": "encore",
+  "source": "niulai-dozy-dance-v2",
+  "changed_rows": [
+    "review"
+  ],
+  "redrawn_frames": 6,
+  "look_directions": 16,
+  "neutral_unchanged": true,
+  "blind_reviewers_on_unchanged_directions": 3,
+  "final_visual_qa": "pass",
+  "review_note": "动作与垂耳稳定。横向附近两个向下的分量较轻，未见显著底色残留。"
+}

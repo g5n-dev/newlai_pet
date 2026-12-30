@@ -435,3 +435,62 @@ code { font-size: .95em; color: var(--green); overflow-wrap: anywhere; }
   .client-pick strong { font-size: 12px; }
   .client-copy { min-width: 40px; }
 }
+
+/* The theater is a player, separate from the two installable editions. */
+.nl-view body > :is(.top, main.wrap, footer.wrap) { display:none; }
+.versions { display:flex; align-items:center; gap:12px; }
+#live-open {
+  min-height:54px; padding:0 18px; background:#352747; color:#fff9e9; font-size:15px;
+  box-shadow:inset 0 -2px 0 #241735;
+}
+#live-open svg { color:#ffcf74; width:18px; }
+#live-open span { font-size:12px; font-weight:700; color:#ffce73; }
+#live-open:hover { background:#513973; }
+@media (max-width:965px){
+  .versions { gap:8px; }
+  #editions button { padding-inline:14px; }
+  #live-open { padding-inline:13px; font-size:14px; gap:6px; }
+}
+@media (max-width:790px){
+  #live-open { min-height:48px; }
+  .versions { gap:10px; }
+}
+@media (max-width:600px) {
+  .versions { width:100%; gap:7px; }
+  #live-open { flex:none; padding-inline:13px; min-height:46px; font-size:13px; gap:5px; }
+  #editions { flex:1; min-width:0; }
+  #editions button { font-size:13px; padding-inline:5px; gap:4px; }
+  #editions svg { width:15px; }
+}
+@media (max-width:415px) {
+  #editions svg, #live-open svg { display:none; }
+  #live-open { padding-inline:10px; }
+}
+@media (max-width:348px) { #live-open span { display:none; } }
+
+/* The original five illustrated jumping frames stay intact. Only the lead
+   crosses the crop, and only during the one-shot, so the gallery stays still. */
+@media (prefers-reduced-motion:no-preference) {
+  body:has(.pouncing) { overflow-x: clip; }
+  .showcase:has(.pouncing) { overflow:visible; }
+  .pouncing { z-index:3; border-radius:calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0 0; }
+  .pouncing .toy, .pouncing .lead { z-index:3; }
+  .pouncing .toy .sprite, .pouncing .lead .sprite {
+    background-size:0 0;
+  }
+  .pouncing .toy .sprite::after, .pouncing .lead .sprite::after {
+    content:""; position:absolute; inset:0;
+    background-image:inherit; background-position:inherit; background-size:800% 1100%; background-repeat:no-repeat;
+    pointer-events:none; animation:leap-out .84s both; transform-origin:50% 51%;
+    filter:drop-shadow(0 14px 14px #331b412d);
+  }
+  .pouncing .lead .sprite { --peak:3.05; }
+  @keyframes leap-out {
+    0%, 100% { transform:scale(1); }
+    15% { transform:translateY(3%) scale(.93); }
+    30% { transform:translateY(-5%) scale(1.28); }
+    44% { transform:translateY(-8%) scale(var(--peak, 1.94)); }
+    62% { transform:translateY(-4%) scale(var(--peak, 1.94)); }
+    74% { transform:translateY(2%) scale(.96); }
+  }
+}

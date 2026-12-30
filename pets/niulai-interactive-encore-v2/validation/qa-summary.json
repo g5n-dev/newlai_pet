@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "projectId": "niulai-interactive-encore-v2",
+  "atlasSha256": "6a8164c3e3fb4903c0ee81da651690f4305e7acf4266d9fa877d199ee9920ec0",
+  "hard_failures": [],
+  "standard_frames": 57,
+  "edition": "encore",
+  "source": "niulai-interactive-dance-v2",
+  "changed_rows": [
+    "review"
+  ],
+  "redrawn_frames": 6,
+  "look_directions": 16,
+  "neutral_unchanged": true,
+  "blind_reviewers_on_unchanged_directions": 3,
+  "final_visual_qa": "pass",
+  "review_note": "科目三的双向扫手与提脚清楚。两格左下方向差异较小，左上接近正面。"
+}

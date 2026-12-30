@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "projectId": "niulai-fangkong-encore-v2",
+  "atlasSha256": "15ec7310e853931acd47f8b05d112e9e384af8248b827c38012c6079b900eb15",
+  "hard_failures": [],
+  "standard_frames": 57,
+  "edition": "encore",
+  "source": "niulai-fangkong-dance-v2",
+  "changed_rows": [
+    "review"
+  ],
+  "redrawn_frames": 6,
+  "look_directions": 16,
+  "neutral_unchanged": true,
+  "blind_reviewers_on_unchanged_directions": 3,
+  "final_visual_qa": "pass",
+  "review_note": "交叉手和两侧扫腿分开可辨。部分翻脚用抬脚代替。左上和偏左下的俯仰较轻。"
+}

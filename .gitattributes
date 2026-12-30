@@ -6,3 +6,9 @@ docs/install/*.md text eol=lf linguist-generated=true
 gallery/catalog.js text eol=lf linguist-generated=true
 downloads/*.zip binary
 downloads/SHA256SUMS text eol=lf
+gallery/live.js -diff -text linguist-generated=true
+downloads/encore/*.zip binary
+downloads/encore/SHA256SUMS text eol=lf
+downloads/native/*.zip binary
+downloads/native/SHA256SUMS text eol=lf
+stage/package-lock.json text eol=lf

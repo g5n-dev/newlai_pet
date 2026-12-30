@@ -3,3 +3,6 @@ __pycache__/
 *.py[cod]
 dist/
 .pet-runs/
+
+# Local dependencies for the live stage
+/stage/node_modules/

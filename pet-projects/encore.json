@@ -1,0 +1,82 @@
+{
+  "title": "科目三＋摇花手",
+  "state": "review",
+  "row": 8,
+  "frames": 6,
+  "source": "niulai-*-dance-v2",
+  "anchor": "重心滑向支撑脚，骨盆保持低位，换脚时经过双手交叉的中间姿势。",
+  "beats": [
+    "交叉双手、两脚分开",
+    "重心移向左脚，右脚内扣",
+    "手向侧面打开，翻脚外扫",
+    "双脚并拢，交叉换手",
+    "重心移向右脚，左脚翻出",
+    "向另一侧扫手、伸脚再收回"
+  ],
+  "provenance": "基于仓库舞蹈版的自有形象。内置 image_gen 对每个角色独立制作一条六帧动作，沿用已验收的其他格子。三份独立方向盲测的图与原版逐字节核对，七份新增联络表逐帧复核。",
+  "versions": {
+    "fangkong": {
+      "id": "niulai-fangkong-encore-v2",
+      "sourceId": "niulai-fangkong-dance-v2",
+      "sourceSha256": "42835474df653b5653dfb6416007d15abcb3b1f495380f1e6c9977ae30e99319",
+      "rowSha256": "665adf718bad11fde6d2e7b33c2e9e0b1a5373dae31b62701b5dad0c2202b19f",
+      "rgbaSha256": "09faa7edc15016cd8a6decb7599248735a460a6c4a0917e37ce382bf2e0400ec",
+      "visualReview": "pass",
+      "reviewNote": "交叉手和两侧扫腿分开可辨。部分翻脚用抬脚代替。左上和偏左下的俯仰较轻。"
+    },
+    "bw-blank": {
+      "id": "niulai-bw-blank-encore-v2",
+      "sourceId": "niulai-bw-blank-dance-v2",
+      "sourceSha256": "e306e2b27677ee0788a2eaaeff577551f2dd27bb336ee8947cac4480094a847f",
+      "rowSha256": "624866a54ee781759cca0a9bbe1121b0f61eae1478d71334d301e4e835c2592d",
+      "rgbaSha256": "de0927f52907b07cdb30279ff22388412c54c823dac1e501b6226c6534e614bb",
+      "visualReview": "pass",
+      "reviewNote": "侧扫和提腿完整，问号斑在头部。左上近正面的一格偏转较轻。"
+    },
+    "bw-cool": {
+      "id": "niulai-bw-cool-encore-v2",
+      "sourceId": "niulai-bw-cool-dance-v2",
+      "sourceSha256": "8410432c7e8e12ddef752354f48354fba32cf7871cf03cef83fd0eca1920d051",
+      "rowSha256": "4bebde7f3ce02ba6268cfe4729f3b97be2bf7dc95ab9391628ea502f02f44155",
+      "rgbaSha256": "a549ad42a5b6d5e893b56a3d5ebac41c88570747fdd28f9a1ee419a609e4da01",
+      "visualReview": "pass",
+      "reviewNote": "提脚、交叉、侧扫完整，心形鼻斑保留。左向的两个斜视角度较近。"
+    },
+    "highland": {
+      "id": "niulai-highland-encore-v2",
+      "sourceId": "niulai-highland-dance-v2",
+      "sourceSha256": "0c2b6a9169675527563a1eb2b7525329e9ed931dbe17d35e43e5d478e16b43b4",
+      "rowSha256": "6ad0d6cdb2f3fecfe59bd592178c7c35ec20b446ad0a5f062c4cb75a988b88cc",
+      "rgbaSha256": "626c365e8e125e5f6901872ae283063bedb666bcc5a85e87797958c8b8accb35",
+      "visualReview": "pass",
+      "reviewNote": "扫手、扫腿明确，保留长角和卷毛。向上和向下的近中线相邻角度较轻。"
+    },
+    "dozy": {
+      "id": "niulai-dozy-encore-v2",
+      "sourceId": "niulai-dozy-dance-v2",
+      "sourceSha256": "8bc85596b79b4f28a48e55dacc0bdc16ad3aa3c04984b3ce93fae10874ce1603",
+      "rowSha256": "bedc5a64fa9e3ad3e9c9fb6047424b35462ad016b1d52492a498d3a77f7d073e",
+      "rgbaSha256": "320b84d030e95218c520017774f79744b4d92d7d27150267a380cd6bb0b4acc5",
+      "visualReview": "pass",
+      "reviewNote": "动作与垂耳稳定。横向附近两个向下的分量较轻，未见显著底色残留。"
+    },
+    "groove": {
+      "id": "niulai-groove-encore-v2",
+      "sourceId": "niulai-groove-dance-v2",
+      "sourceSha256": "24281fe1073bf259d029b131e9cbb7ddc74d8d6d1510bba0bf39199d53a4a308",
+      "rowSha256": "0ca0bffd5950008ed4c1e67bdc367482a58d4f663872489d78b449bf7149ec04",
+      "rgbaSha256": "d7478f74e979350f45c1f0735cfe525274f3826d2d37f9673c9ff1914ccd4804",
+      "visualReview": "pass",
+      "reviewNote": "双向扫手和提脚可辨，上翘额毛保留，横向附近的三格俯仰较轻。"
+    },
+    "interactive": {
+      "id": "niulai-interactive-encore-v2",
+      "sourceId": "niulai-interactive-dance-v2",
+      "sourceSha256": "cbd0987f01f998e2c971815a4028fc6cc6f3244c4bedb2c41c67b303f4e046eb",
+      "rowSha256": "4b8c52c1028a622b29967cde8a4212a3432ca8cd0b2ca807ff709afe6a2767c3",
+      "rgbaSha256": "bb345c315c385abf453774d1094e4472c4070af6a6664fb5769c2acff3a591bc",
+      "visualReview": "pass",
+      "reviewNote": "科目三的双向扫手与提脚清楚。两格左下方向差异较小，左上接近正面。"
+    }
+  }
+}

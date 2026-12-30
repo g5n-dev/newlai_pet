@@ -53,6 +53,10 @@ let lastTick = performance.now();
 let timer;
 let touchReset;
 let shownFrame = 0;
+let liveRoom;
+let returnHash = "";
+let previousScroll = 0;
+const inRoom = () => !find("#live").hidden;
 
 const edition = i => dancing ? pets[i].dance : pets[i];
 const sizeLabel = item => (item.bytes / 1048576).toFixed(1) + " MB";
@@ -103,6 +107,7 @@ function stageDancers() {
     const position = isBack ? slot - (back - 1) / 2 : slot - back - (front - 1) / 2;
     const el = document.createElement("div");
     el.className = isBack ? "dancer back" : "dancer";
+    if (i === selected) el.classList.add("lead");
     el.style.left = (50 + position * (isBack ? 18 : 20)) + "%";
     el.innerHTML = '<div class="shadow"></div><div class="sprite"></div>';
     const sprite = el.lastElementChild;
@@ -237,7 +242,7 @@ function update() {
 // Update only at frame boundaries. Tiles share one clock when comparing an action.
 function tick() {
   clearTimeout(timer);
-  if (oneShot) return;
+  if (oneShot || inRoom()) return;
   const now = performance.now();
   if (!paused && !document.hidden && direction === null) elapsed += (now - lastTick) * speed;
   lastTick = now;
@@ -557,6 +562,11 @@ function setUpBatch() {
 }
 
 function previewFromLink() {
+  if (/^#live(?:\/|$)/.test(location.hash) && typeof Niulai !== "undefined") {
+    openRoom(location.hash);
+    return;
+  }
+  if (inRoom()) hideRoom();
   const [id, action, pose] = location.hash.slice(1).split("/");
   const index = pets.findIndex(pet => pet.id === id || pet.sourceId === id || pet.dance?.id === id);
   setEdition(index >= 0 && pets[index].dance?.id === id);
@@ -570,6 +580,51 @@ function previewFromLink() {
     elapsed = frameStart(commonAction, frame - 1);
   }
   selectPet(Math.max(0, index));
+}
+
+// Keep the original gallery's game clock, version and download links intact
+// while the independent 3D performance occupies the page.
+function hideRoom() {
+  liveRoom?.hide();
+  find("#live").hidden = true;
+  document.documentElement.classList.remove("nl-view");
+  window.scrollTo(0, previousScroll);
+}
+
+function openRoom(hash) {
+  if (!inRoom()) {
+    stopPounce();
+    clearTimeout(timer);
+    clearTimeout(touchReset);
+    direction = null;
+    previousScroll = window.scrollY;
+    returnHash = /^#live(?:\/|$)/.test(location.hash) ? "" : location.hash;
+    find("#live").hidden = false;
+    document.documentElement.classList.add("nl-view");
+    window.scrollTo(0,0);
+    if (!liveRoom) {
+      const portraits = typeof stagePhotos !== "undefined" ? stagePhotos :
+        pets.map(p => "pets/" + p.dance.id + "/assets/preview.png");
+      const packed = typeof encoreData === "undefined" ? null :
+        new Blob([fromBase64(encoreData)], {type:"application/zip"});
+      const download = packed ? URL.createObjectURL(packed) : "downloads/encore/niulai-encore-all.zip";
+      const atlases = packed ? encoreOffsets.map(([start, len]) =>
+        URL.createObjectURL(packed.slice(start, start+len, "image/webp"))) :
+        Niulai.PETS.map(p => "pets/niulai-" + p.id + "-encore-v2/spritesheet.webp");
+      liveRoom = Niulai.mount(find("#live"), {portraits, atlases, download, leave() {
+        const index = liveRoom.player?.state.index ?? selected;
+        hideRoom();
+        if (returnHash) {
+          selectPet(index);
+        } else {
+          setEdition(true);
+          selectPet(index);
+        }
+        find("#live-open").focus({preventScroll:true});
+      }});
+    }
+  }
+  liveRoom.show(hash);
 }
 
 function setUpDancing() {
@@ -642,7 +697,11 @@ function init() {
     direction = null;
     update();
   });
-  reduced.addEventListener("change", e => { stopPounce(); paused = e.matches; update(); });
+  reduced.addEventListener("change", e => {
+    stopPounce();
+    paused = e.matches;
+    if (!inRoom()) update();
+  });
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) stopPounce();
     lastTick = performance.now();
@@ -655,6 +714,13 @@ function init() {
   setUpDialog("guide");
   setUpDialog("credits");
   setUpDancing();
+  if (canDance && typeof Niulai !== "undefined") {
+    find("#live-open").hidden = false;
+    find("#live-open").addEventListener("click", () => {
+      const key = pets[selected].sourceId.slice(7,-3);
+      openRoom("#live/" + key + "/kemu3" + (group ? "/group" : ""));
+    });
+  }
   setUpBatch();
   setUpClients();
   find("#picker").hidden = false;

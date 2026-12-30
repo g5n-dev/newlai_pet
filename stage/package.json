@@ -1,0 +1,13 @@
+{
+  "name": "niulai-stage",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "check": "node build.mjs --check",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "dependencies": { "three": "0.182.0" },
+  "devDependencies": { "esbuild": "0.27.3" }
+}
