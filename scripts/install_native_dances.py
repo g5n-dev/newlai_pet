@@ -61,7 +61,7 @@ def baseline(key):
 
 
 def upgradeable(key, data):
-    # The v2 and 32-dance v3 releases share a folder name. Pin their
+    # The v2, 32-dance and earlier 33-dance releases share a folder name. Pin their
     # complete manifests, not just pet.json or the original artwork.
     previous = json.loads((ROOT / "pet-projects/native-upgrades.json").read_bytes())
     return data == baseline(key) or (
@@ -80,7 +80,10 @@ def make(key, verified):
     need(not report["edges"] and not report["components"], "请先检查动作轮廓")
     moves = {m["id"]: m for m in report["tracks"]}
     need(len(report["tracks"]) == len(moves) == DANCES and
-         all(moves.get(k, {}).get("bars") == 4 for k in ("shoulder", "love-options")) and
+         moves.get("shoulder", {}).get("bars") == 4 and
+         moves.get("love-options", {}).get("bars") == 20 and
+         moves["love-options"]["distinct"] >= 380 and
+         [m["id"] for m in report["tracks"][12:15]] == ["shoulder", "love-options", "seaweed"] and
          all(m["distinct"] >= 6 for m in report["tracks"]), "动作不完整")
     need(blob[:4] == b"RIFF" and blob[8:16] == b"WEBPVP8X" and blob[20] & 2 and
          int.from_bytes(blob[24:27], "little") == 1535 and
@@ -90,30 +93,54 @@ def make(key, verified):
     title = meta["displayName"].removesuffix(" · 科目三") + f" · {DANCES}支舞"
     meta.update(
         displayName=title, name=title,
-        description=f"待机轮跳 {DANCES} 支舞，含篮球开场的推山舞和 Love Options。工作摇花手，复核科目三，悬停扑屏。支持八方向拖动和十六向注视。",
+        description=f"待机轮跳 {DANCES} 支舞，推山舞从运球开始，Love Options 全长 80 拍。工作摇花手，复核科目三，悬停扑屏。支持八方向拖动和十六向注视。",
         spriteVersionNumber=3, rows=17, frameCounts=COUNTS,
     )
     meta["frame"]["rows"] = 17
     songs = "、".join(t["name"] for t in report["tracks"])
-    md = f"""# {title}
+    md = f"""**简体中文** · [English](#english)
+
+# {title}
+
+## 简体中文
 
 保留原宠物的本地 ID。此目录使用 1536 × 3536 的 17 行 v3 图集，适用于支持 v3 和动态 WebP 背景的桌面客户端。
 待机从抖耳朵开始，接着轮跳 {DANCES} 支舞。整轮 {report["durationMs"] / 1000:.1f} 秒，静音循环。
-推山舞（铁山靠）从交叉运球接到转身顶肩。下一支是按 BESTie《Love Options》副歌改编的十六拍小牛舞。
+
+约 34 秒进入推山舞（铁山靠），交叉运球、起跳投篮，再转身顶肩。约 43 秒开始按 BESTie《Love Options》副歌改编的 80 拍舞段。小牛平伸右臂，左手探到右侧，分三拍往左收，再换边。每次轻点都配合小幅扭头、提胯和脚尖落地。花瓣跟着换边，小爱心从两边飘落。眨眼后，睁眼的一瞬间，眼角会闪出两颗小星星。
+
 工作时摇花手，复核时跳科目三。鼠标移入会扑屏。任务状态、拖动和注视会暂时接管待机格。
 
-## 拖动
+### 拖动
 
 水平拖动是原来的左右滑步。向上是海草舞，向下是电摇嘲讽。左上是打车摇，右上是骑马舞，左下是激光雨，右下是推山舞的顶肩动作。
 
-## 待机舞序
+### 待机舞序
 
 {songs}
 
-## 使用范围
+### 使用范围
 
 {DANCES} 支舞都在图集里。超出原生画格的光效由同机的「牛来特效」透明层绘制。无需打开舞厅。
 只在本机使用。仅供个人非商业用途，请保留原始署名和许可。
+
+## English
+
+[简体中文](#简体中文) · **English**
+
+This edition keeps the original pet ID. Use a desktop client that supports 17-row v3 sheets and animated WebP backgrounds. Each 1536 × 3536 sheet includes all {DANCES} routines. The silent loop starts with an ear twitch and lasts {report["durationMs"] / 1000:.1f} seconds.
+
+At 0:34 the calf dribbles, crosses over and takes a jump shot before turning into the shoulder bump. At 0:43 the 80-count adaptation of BESTie’s *Love Options* begins. With the right arm held out, the left paw reaches across and taps its way back in three beats. A small head turn and hip lift accompany each toe tap. Petals follow as the calf switches sides, and little hearts drift down past its ears. After each blink, two little stars appear just as the eye opens.
+
+During a task the calf rolls its wrists. During review it dances Kemusan. Hover to make it leap. Tasks, dragging and gaze can interrupt the loop.
+
+### Drag directions
+
+Drag horizontally for a side step, up for Seaweed or down for Electric Shuffle. The diagonals are Hail a Taxi (upper left), Horse Dance (upper right), Laser Rain (lower left) and Shoulder Bump (lower right). The [dance list](#待机舞序) uses the names shown in the player.
+
+### Usage
+
+The pet includes the basketball, petals and hearts. The optional Mac helper adds effects outside the frame. The dance hall can stay closed. For local, personal, non-commercial use only. Keep the original credits and license.
 """
     package["pet.json"] = (json.dumps(meta, ensure_ascii=False, indent=2) + "\n").encode()
     package["README.md"] = md.encode()

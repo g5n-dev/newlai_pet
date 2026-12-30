@@ -1,4 +1,5 @@
 import { TAU, clip, fract, smooth } from "./program.js";
+import {glintDuration} from "./blink.js";
 
 const {cos,sin,min,max} = Math;
 const palette = ["#ffc768","#80edff","#fd8999","#fff4ca","#caacff"];
@@ -20,10 +21,15 @@ function sparkle(g, x, y, scale, turn, color) {
   g.fill();
   g.restore();
 }
-function heart(g,x,y,s,angle) {
+function heart(g,x,y,s,angle,shade) {
   g.save(); g.translate(x,y); g.rotate(angle); g.scale(s,s);
   g.beginPath(); g.moveTo(0,1); g.bezierCurveTo(-2,-.51,-.65,-1.44,0,-.54);
-  g.bezierCurveTo(.65,-1.44,2,-.51,0,1); g.fillStyle="#ff7083"; g.fill();
+  g.bezierCurveTo(.65,-1.44,2,-.51,0,1); g.fillStyle=shade||"#ff7083"; g.fill();
+  if(shade) {
+    g.strokeStyle="#ffe2e8";g.lineWidth=.085;g.stroke();
+    g.beginPath();g.ellipse(-.57,-.52,.18,.09,-.60,0,TAU);
+    g.fillStyle="#fff7e8";g.fill();
+  }
   g.restore();
 }
 function pool(g,x,y,w,h,start,end) {
@@ -33,6 +39,135 @@ function pool(g,x,y,w,h,start,end) {
   glow.addColorStop(1,end);
   g.fillStyle=glow;
   g.fillRect(-1,-1,2,2);
+  g.restore();
+}
+
+// Catch the light on the newly opened eye, then let a smaller star follow.
+// All distances scale with this calf, including a close-up.
+export function eyeGlint(g,{x,y},{side,age},unit) {
+  const t=age/glintDuration;
+  if(t<0 || t>=1) return;
+  const lift=smooth(t),flash=smooth((1-t)/.64);
+  const px=x+side*(.046+.405*lift)*unit,py=y-(.023+.43*smooth(t/.82))*unit;
+  const r=unit*(.111+.026*smooth(t/.13))*(1-.63*lift);
+  const tilt=side*(.07+.48*lift);
+  g.save();
+  g.globalAlpha=flash;
+  pool(g,px,py,r*1.54,r*1.47,"#ffe987ba","#ffac3300");
+  // A very short ray along the eye line reads even in the 192 px sprite.
+  g.save();
+  g.translate(px,py);g.rotate(-side*.13);
+  g.scale(1.25+1.38*(1-lift),.155);
+  sparkle(g,0,0,r,0,"#fff5bb");
+  g.restore();
+  sparkle(g,px,py,r*1.09,tilt,"#ffbd3d");
+  sparkle(g,px,py,r*.84,tilt,"#fff5a3");
+  sparkle(g,px,py,r*.59,tilt,"#ffffff");
+  const tail=smooth((t-.17)/.23)*smooth((1-t)/.46);
+  if(tail>0) {
+    const sx=px+side*unit*(.13+.055*lift),sy=py-unit*(.11+.032*lift);
+    g.globalAlpha=tail;
+    sparkle(g,sx,sy,unit*.072,tilt-.24*side,"#ffdb68");
+    sparkle(g,sx,sy,unit*.043,tilt-.24*side,"#fffdf2");
+  }
+  g.restore();
+}
+
+// A small sparkle follows the wrist. Keep the little sweep readable
+// without covering the paw or putting a target on the arm.
+export function tapGlint(g,{x,y},r,trace) {
+  const touch=trace.weight*(1-trace.air);
+  if(touch<.01) return;
+  g.save();
+  g.globalAlpha=touch*.84;
+  sparkle(g,x+trace.side*1.14*r,y-.71*r,r*(.23+.14*touch),.2,"#fff6ca");
+  g.restore();
+}
+
+// Beat and screen direction. The second eight-count mirrors the first.
+// Later sprays follow the raised hand, the turns and the final open arms.
+const taps=[.78,2,3,4,6.15];
+export const sprays=[
+  ...taps.map(t=>[t,-1]),...taps.map(t=>[t+8,1]),
+  [17,0],[20,1],[22,-1],[25,-1],[28,1],[30,-1],
+  [32,-1],[34,-1],[37,-1],[39,1],[41,1],[43,-1],[45,1],
+  [48,0],[49,-1],[51,1],[54,0],[57,1],[59,1],[61,-1],[63,-1],
+  [64,-1],[66,1],[70,0],[72,1],[74,-1],[76.5,0],[78,-1],
+].map(([beat,side])=>({beat,side,duration:beat<16?1.68:1.87}));
+
+export function closingHearts(bar) {
+  const beat=4*bar%80;
+  return beat>=74 && beat<78;
+}
+
+// A soft shower behind the ears, with a few more hearts at the handoff
+// and the closing pose. Each heart has its own drift and fall time.
+const drops=Array.from({length:10},(_,part)=>{
+  const times=part<2 ? [0,1.25,2.75,4.25,5.75,6.55,7.4] :
+    part===9 ? [0,1.25,2.5,3.25,4,4.8,5.65,6.55] : [0,2,4,6];
+  return times.map((offset,i)=>({
+    start:8*part+offset,side:(i+part)%2?-1:1,seed:2.65*i+.8*part,
+  }));
+}).flat();
+
+function heartShower(g,beat,cx,cy,unit,compact) {
+  for(const {start,side,seed} of drops) {
+    const t=(beat-start)/(3.54+.42*cos(seed));
+    if(t<=0 || t>=1) continue;
+    const wind=sin(t*6+seed);
+    const lane=1.29+.135*wind+.07*cos(seed)+(compact?0:.16+.16*sin(seed));
+    const height=-1.40+.10*sin(seed)+1.36*t+1.12*t*t;
+    const size=unit*(.082+.016*cos(seed))*min(1,.6+4*t);
+    g.globalAlpha=smooth(t/.12)*smooth((1-t)/.28)*smooth((80-beat)/.7);
+    heart(g,cx+side*lane*unit,cy+height*unit,size,.28*wind,
+      cos(seed)>0?"#ff6388":"#ff99b4");
+  }
+}
+
+function flower(g,x,y,r,turn,shade,whole) {
+  g.save();g.translate(x,y);g.rotate(turn);g.scale(r,r);
+  g.fillStyle=shade;
+  g.beginPath();
+  for(let j=0;j<(whole?5:1);j++) {
+    g.moveTo(0,whole?.04:.85);
+    g.bezierCurveTo(-.8,-.55,-.39,-1.23,0,-.86);
+    g.bezierCurveTo(.39,-1.23,.8,-.55,0,whole?.04:.85);
+    g.rotate(TAU/5);
+  }
+  g.fill();
+  if(whole) {
+    ellipse(g,0,0,.245,.245);
+    g.fillStyle="#ffae42";g.fill();
+  }
+  g.restore();
+}
+
+// Evaluate the arc from the beat alone so seeking, pausing and native
+// playback agree. Keep a shorter throw inside the 192 px desktop cell.
+export function loveAccents(g,beat,cx,cy,unit,compact=false) {
+  const b=80*fract(beat/80);
+  g.save();
+  heartShower(g,b,cx,cy,unit,compact);
+  for(const {beat:cue,side,duration} of sprays) {
+    const age=b-cue+.11;
+    if(age<0 || age>2) continue;
+    const seed=cue<16?cue%8:cue;
+    for(let i=0;i<(compact?4:6);i++) {
+      const t=(age-.034*(i%3))/duration;
+      if(t<=0 || t>=1) continue;
+      const opposite=i%3===2;
+      const d=(side||-1)*(opposite? -1:1);
+      const whole=i===0 || (!side && opposite && i===2);
+      const a=seed*2.3+i*2.4;
+      const ease=t*(2-t);
+      const radius=1.12+.08*cos(a)+ease*(compact?.31:.61)+.055*sin(7*t+a);
+      const y=.06+.32*sin(a)-(.94+.63*cos(a))*t+1.14*t*t;
+      const size=(whole?.103:.063)*(.76+.24*sin(a+1))*(.52+.48*smooth(t/.18));
+      g.globalAlpha=smooth(t/.09)*smooth((1-t)/.37);
+      const shade=whole?"#ffb8ce":["#ff859f","#ffe2a4","#ffe2ef"][i%3];
+      flower(g,cx+d*radius*unit,cy+y*unit,size*unit,d*(a+3*t),shade,whole);
+    }
+  }
   g.restore();
 }
 
@@ -119,11 +254,22 @@ export function lightStage(back,front,scene,actors,state) {
         back.stroke();
       }
     }
-    if(!effects || !actor.lead) continue;
+    if(!effects) continue;
+    const w=height*actor.scale/4.11;
+    const {glint}=actor.joints;
+    if(glint) eyeGlint(front,scene.screen(glint.corner),glint,w);
+    if(!actor.lead) continue;
     const focus=scene.screen(actor.joints.head);
     const hands=actor.joints.hands.map(p=>scene.screen(p));
     const feet=actor.joints.feet.map(p=>scene.screen(p));
-    const w=height*actor.scale/4.11;
+    const love=state.id==="love-options";
+    if(love) loveAccents(back,bar*4,floor.x,floor.y-1.79*w,w);
+    if(movement.trace) {
+      tapGlint(back,scene.screen(actor.joints.contact),.14*w,movement.trace);
+      continue;
+    }
+    // The extra hearts at the wrists mark the closing gesture.
+    if(love && !closingHearts(bar)) continue;
     if(effect==="stomp" || effect==="slide" || effect==="jump") {
       const f=feet[Math.floor(bar*4)%2];
       back.globalAlpha=(1-beat)**1.55;
@@ -157,11 +303,12 @@ export function lightStage(back,front,scene,actors,state) {
           const a=swirl+d*j*.75, b=fract(2*bar+j/3);
           const px=h.x+d*(.23+b*.31+cos(a)*.14)*w;
           const py=h.y+(.27*sin(a)-.53*b)*w;
-          front.globalAlpha=.82*(1-b);
-          if(effect==="heart") heart(front,px,py,6+4*b,d*b*.4);
+          const layer=love?back:front;
+          layer.globalAlpha=.82*(1-b);
+          if(effect==="heart") heart(layer,px,py,6+4*b,d*b*.4);
           else sparkle(front,px,py,max(2,w*(.065-.018*j)),a,color);
         }
-        front.globalAlpha=1;
+        front.globalAlpha=back.globalAlpha=1;
       }
     });
     if (effect==="punch" && !movement.ball && kick>.04) {

@@ -138,7 +138,15 @@ private func runCheck(_ score:Program) {
         precondition(score.at(t,hoverSince:nil,movingSince:nil) != nil)
         precondition(score.at(t+Double(score.durationMs)/1000,hoverSince:nil,movingSince:nil)?.mode==score.at(t,hoverSince:nil,movingSince:nil)?.mode)
     }
-    let modes=Set(score.tracks.map(\.effect)+["flower","pop","welcome"])
+    let song=score.tracks.first(where:{$0.id=="love-options"})!
+    func cue(_ beat:Double)->Flash? {
+        let t=Double(song.start)/1000+beat*60/Double(song.bpm)
+        return score.at(t,hoverSince:nil,movingSince:nil)
+    }
+    precondition(cue(3.25)?.mode=="petals" && cue(3.25)?.side == -1)
+    precondition(cue(11.25)?.mode=="petals" && cue(11.25)?.side == 1)
+    precondition(cue(75)?.mode=="heart")
+    let modes=Set(score.tracks.map(\.effect)+["flower","pop","welcome","petals"])
     let dim=504
     var maxExtent=0
     for mode in modes {

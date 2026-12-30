@@ -80,13 +80,43 @@ static void palette(Bytes& pixels,int count){
         require(m>g.start && m<g.end,"unbalanced colour partition");
         groups.emplace(g.start,m);groups.emplace(m,g.end);
     }
+    // Reassign pixels after splitting. A neighbour can be reused only
+    // if its squared error is close to the nearest centre. This favours
+    // short WebP runs without mixing separate cells or dithering in time.
+    std::array<std::array<int,4>,256> colors{};
+    std::array<std::array<uint8_t,4>,256> table{};
+    std::vector<int> indices(W*H);
+    int n=0;
     while(!groups.empty()){
         const Group g=groups.top();groups.pop();
-        const auto n=g.end-g.start;
-        uint8_t rgba[4];
+        ++n;
+        auto &rgba=table[n];auto& c=colors[n];
+        const auto pixelsInGroup=g.end-g.start;
         for(int k=0;k<3;k++)rgba[k]=uint8_t(std::min<int64_t>(255,(g.sum[k]*255+g.sum[3]/2)/g.sum[3]));
-        rgba[3]=uint8_t((g.sum[3]+n/2)/n);
-        for(auto p=g.start;p<g.end;p++)std::memcpy(&pixels[p->offset],rgba,4);
+        rgba[3]=uint8_t((g.sum[3]+pixelsInGroup/2)/pixelsInGroup);
+        for(int k=0;k<4;k++) c[k]=k==3?rgba[3]:(rgba[k]*rgba[3]+127)/255;
+        for(auto p=g.start;p<g.end;p++) indices[p->offset/4]=n;
+    }
+    constexpr int strength=120;
+    for(int i=0;i<W*H;i++) {
+        int best=indices[i];
+        if(!best)continue;
+        const uint8_t* p=pixels.data()+i*4;
+        std::array<int,4> src{(p[0]*p[3]+127)/255,(p[1]*p[3]+127)/255,(p[2]*p[3]+127)/255,p[3]};
+        const int left=i%W?indices[i-1]:0,top=i>=W?indices[i-W]:0;
+        const auto cost=[&](int k){
+            const auto& col=colors[k];
+            auto sq=[](int x){return x*x;};
+            int sum=sq(src[0]-col[0])+sq(src[1]-col[1])+sq(src[2]-col[2])+2*sq(src[3]-col[3]);
+            return sum - strength*((k==left)+(k==top));
+        };
+        int bestCost=cost(best);
+        for(int k=1;k<=n;++k){
+            int v=cost(k);
+            if(v<bestCost){bestCost=v;best=k;}
+        }
+        indices[i]=best;
+        std::memcpy(pixels.data()+4*i,table[best].data(),4);
     }
 }
 

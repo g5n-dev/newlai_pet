@@ -5,10 +5,12 @@
 ## Install from the ZIP
 
 1. [Download the seven calves](../../downloads/native/niulai-pets-33-v3.zip?raw=true) and unzip the archive. Choose a `niulai-*-encore-v2` folder. Each calf has all 33 dances.
-2. Open `~/.codex/pets/` on macOS or Linux, or `%USERPROFILE%\.codex\pets\` on Windows. If you set `CODEX_HOME`, use its `pets` subfolder. If a Kemusan or 32-dance folder already has the same name, move the entire old folder **outside the pets directory** as a backup before copying the new one.
-3. Select a calf whose name ends in **33支舞** in Codex. Move the pointer away and let the pet idle. One loop takes about 95 seconds. Hover to make the calf leap. During a task it rolls its wrists, then dances Kemusan during review.
+2. Open `~/.codex/pets/` on macOS or Linux, or `%USERPROFILE%\.codex\pets\` on Windows. If you set `CODEX_HOME`, use its `pets` subfolder. If a Kemusan, 32-dance or earlier 33-dance folder already has the same name, move the entire old folder **outside the pets directory** as a backup before copying the new one.
+3. Select a calf whose name ends in **33支舞** in Codex. Move the pointer away and let the pet idle. Each loop has 1,252 frames and lasts about 2 minutes 6 seconds. Hover to make the calf leap. During a task it rolls its wrists, then dances Kemusan during review.
 
-**Watch for the basketball at 0:34**. The calf crosses over, jumps, shoots, turns and bumps a shoulder before pushing with both paws. At about **0:43**, the 16-count routine inspired by the chorus of BESTie’s *Love Options* begins. Gaze, dragging and task events can interrupt the loop. To pick either dance immediately or slow it down, open the [dance hall](../README.en.md).
+**Watch for the basketball at 0:34**. The calf crosses over, jumps, shoots, turns and bumps a shoulder before pushing with both paws. From **0:43 to 1:22**, the calf performs an 80-count adaptation of the chorus of BESTie’s *Love Options*. Watch for three taps on each side, a wrist roll, a paw to the ear and a look back. The desktop pack includes the basketball, petals, falling hearts and the stars that flash as the calf opens its eyes. Gaze, dragging and task events can interrupt the loop. To pick a routine immediately or slow it down, open the [dance hall](../README.en.md).
+
+The 33 dances keep their original order. *Love Options* plays once, followed by Seaweed. To roll back, download the previous ZIP and its checksums from the [archive](https://github.com/g5n-dev/newlai_pet/tree/0a479be7917f12bd1385cbd7aa9e16ab106d35d5/downloads/native).
 
 | Drag | Move | Drag | Move |
 | --- | --- | --- | --- |
@@ -24,7 +26,7 @@ The ZIP is ready to use. For optional effects outside the pet frame, run `script
 - Each calf keeps its wrist rolls, Kemusan steps and leap poses from the original sprite sheet. The other routines use head, torso and limb positions fitted to each calf.
 - The directory and ID stay the same as the Kemusan edition. The new `pet.json` declares v3. The 1536 × 3536 sheet needs a desktop client that supports 17 rows and animated WebP backgrounds. Some clients display only the first frame.
 - The first frame contains the entire sheet. Later frames update only the first four idle cells in sync, so switching columns preserves the timing. Other task states and all 16 gaze directions have separate cells.
-- The Mac helper draws the extra light effects outside the frame. It follows the pet’s size and position. Its clock can drift after a task change or restart. Reduce Motion hides these effects.
+- The Mac helper draws extra lights, petals and hearts outside the frame. It follows the pet’s size and position. Its clock can drift after a task change or restart. Reduce Motion hides these effects.
 - Clicks pass through the helper. It reads the selected pet, visibility, size, position and window geometry locally. It takes no screenshots, uploads no files and creates no login item. The pet keeps dancing when you quit the helper.
 
 ## Build from source
@@ -41,9 +43,11 @@ python3 scripts/package_native_dances.py --check
 
 The build leaves installed pets untouched. Rendered frames go to `.pet-runs/direct/normal`, verified sheets and decode reports to `.pet-runs/direct/verified`, and comparison images and Mac launchers to `dist/Pets/原画核对`.
 
+The build also writes the README previews and full routines to `dist/Pets/原画核对`. The short clips cover the first eight counts of Shoulder Bump and both opening eight-counts of Love Options. Review the GIFs and copy the matching files to [docs/previews](../../docs/previews/). The previews and desktop pack use the same source frames and timing.
+
 ## Check, upgrade and restore
 
-After a local build, the installer can upgrade all seven installed Kemusan or 32-dance pets. It checks each folder and file digest, then stops if a pet is missing, a file has changed or the original art differs. Run the first command to preview the changes. Use `--use-current` to select the matching local calf when the installer recognizes your current one.
+After a local build, the installer can upgrade a complete set of seven Kemusan, 32-dance or earlier 916-frame 33-dance pets. It checks each folder and file digest, then stops if a pet is missing, a file has changed or the original art differs. Run the first command to preview the changes. Use `--use-current` to select the matching local calf when the installer recognizes your current one.
 
 ```sh
 python3 scripts/install_native_dances.py

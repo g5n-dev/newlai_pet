@@ -9,8 +9,10 @@ mkdir -p "$contents/MacOS" "$contents/Resources"
 cp "$src/Info.plist" "$contents/Info.plist"
 "${NODE:-node}" --input-type=module <<'JS' > "$contents/Resources/motion.json"
 import {score} from "./stage/native/score.mjs";
+import {sprays,closingHearts} from "./stage/src/lights.js";
 const {durationMs,tracks}=score();
-process.stdout.write(JSON.stringify({durationMs,tracks}));
+const blossoms=sprays.map(s=>({...s,heart:closingHearts(s.beat/4)}));
+process.stdout.write(JSON.stringify({durationMs,tracks,blossoms}));
 JS
 plutil -lint "$contents/Info.plist"
 swiftc -O -target "$(uname -m)-apple-macosx13.0" -framework AppKit -framework CoreGraphics -lsqlite3 \

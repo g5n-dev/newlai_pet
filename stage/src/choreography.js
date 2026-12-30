@@ -1,5 +1,6 @@
-import { TAU, smooth, lerp, fract, keys, pulse, flight } from "./program.js";
-import { hand, foot, shoulder, loveOptions } from "./phrases.js";
+import { TAU, smooth, lerp, fract, keys, pulse, flight, MOVE } from "./program.js";
+import { hand, foot, shoulder } from "./phrases.js";
+import { loveOptions } from "./love-options.js";
 
 const { sin, cos, abs, max } = Math;
 // Positions use a right-handed stage in metres (x right, y up, z toward you).
@@ -7,6 +8,7 @@ const { sin, cos, abs, max } = Math;
 // solves elbows and knees separately, so a planted foot stays on the floor.
 export function pose(id, bar, who = "fangkong") {
   const t = fract(bar), a = t * TAU;
+  const bars=MOVE.get(id)?.bars??1;
   const s = sin(a), c = cos(a), s2 = sin(2*a), c2 = cos(2*a);
   const s4 = sin(4*a), c4 = cos(4*a);
   const hit = (1+c4)/2;
@@ -18,7 +20,7 @@ export function pose(id, bar, who = "fangkong") {
     x: 0, y: 0, z: 0, sway: .06*s, dip: .07*hit, hip: 0, chest: 0,
     lean: 0, yaw: 0, roll: 0, neck: 0, nod: .055*hit, look: .12*s,
     tilt: .065*s, shrug: 0, gaze: 0, smile: .1, blink: 0,
-    arms: [], feet: [], phase: a, prop: null,
+    arms: [], feet: [], phase: a, beat:4*((bar%bars+bars)%bars), prop: null,
   };
   let arms = d => hand(.61*d, -.54, .26, -.5*d, .35);
   let feet = d => foot(.28*d, 0, .04, d*.15);
@@ -97,7 +99,7 @@ export function pose(id, bar, who = "fangkong") {
     case "happy": {
       const j = flight(t*2);
       p.y = .39*j; p.dip = .24*(1-j); p.roll = -.12*s; p.smile = .9;
-      p.tilt = -.21*s; p.blink = .94*tap(.03);
+      p.tilt = -.21*s;
       arms = d => hand(d*(1.06*j-.15), -.18+.96*j, .60-.35*j, -.68*d, 1, "spread");
       feet = d => foot(d*(.26+.24*j), .12*j, -.22*j, d*.35, d*.38*j, .6*j);
       break;
@@ -220,7 +222,7 @@ export function pose(id, bar, who = "fangkong") {
     case "rely": {
       const cheek = smooth(.61-.58*c);
       p.hip = .49*s; p.roll = -.17*s; p.sway = .23*s; p.dip = .11+.12*groove;
-      p.tilt = -.29*s; p.smile = .47; p.blink = .8*tap(.48);
+      p.tilt = -.29*s; p.smile = .47;
       arms = d => hand(.46*d-.14*s, -.27+.65*cheek, .48+.07*cheek,
         d*(.83-.98*cheek), .96, "spread");
       feet = d => foot(.24*d,.15*max(0,d*s2),.24*d*s,.08*d+.18*s);
@@ -265,7 +267,7 @@ export function pose(id, bar, who = "fangkong") {
     case "flat": {
       const flat = keys(t,[0,0,0,1,.86,.98,.27,0],.26);
       p.sway = -.25*flat; p.dip = .09+.29*flat; p.roll = .44*flat;
-      p.tilt = -.24*flat; p.nod = .15*flat; p.blink = tap(.36); p.yaw = .32*s2;
+      p.tilt = -.24*flat; p.nod = .15*flat; p.yaw = .32*s2;
       arms = d => hand(.34*d,.22*d*s2-.07,.72,-1.25*d+.65*s2,0,"fist");
       feet = d => foot(.33*d, d>0 ? .22*flat : 0,.04,.09*d,-.28*flat,0,-.20*flat);
       break;
@@ -292,7 +294,7 @@ export function pose(id, bar, who = "fangkong") {
   // The same downbeat, with different weight and secondary motion per calf.
   if (who === "dozy") { p.nod += .11; p.blink = max(p.blink,.52*tap(.74,.16)); }
   if (who === "groove") { p.hip += .19*s2; p.sway += .06*s2; }
-  if (who === "bw-blank") p.tilt += .18+.07*s;
+  if (who === "bw-blank" && id!=="love-options") p.tilt += .07*s; // Resting tilt is already in the drawing.
   if (who === "fangkong") p.nod -= .09;
   if (who === "highland") { p.dip *= 1.09; p.nod += .08*c2; }
   if (who === "interactive") p.gaze = .86;
@@ -322,6 +324,9 @@ export function reach(p, progress) {
   p.smile = lerp(p.smile,.85,near);
   p.heart = near;
   p.reach = near;
+  p.hike = (p.hike||0)*(1-near);
+  p.chest *= 1-near;
+  if(p.trace) p.trace.weight *= 1-near;
   if (p.ball) {
     // Let go before both palms reach out. A paused manual dive unwinds
     // to the exact same grip and ball position.

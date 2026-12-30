@@ -1,22 +1,24 @@
 import { Scene, PerspectiveCamera, Vector3, WebGLRenderer } from "three";
-import { Fleece } from "./fleece.js";
-import { calf } from "./calf.js";
+import { Rig } from "./rig.js";
+import { Wardrobe } from "./atlas.js";
 import { Basketballs } from "./basketball.js";
 import { PETS, smooth } from "./program.js";
 import { pose, reach } from "./choreography.js";
 
 const { min, max } = Math;
+// Same long lens, reference floor and proportions as native/actor.js.
+const UNIT=60, LENS=1100/UNIT;
 
 export class Theatre {
   constructor(canvas) {
     this.renderer = new WebGLRenderer({canvas, alpha:true, antialias:true, powerPreference:"low-power"});
     this.renderer.setClearColor(0,0);
     this.scene = new Scene();
-    this.camera = new PerspectiveCamera(35,1,.1,50);
-    this.fabric = new Fleece(this.scene);
+    this.camera = new PerspectiveCamera(35,1,6,3000);
+    this.actors=[];
+    this.wardrobe=new Wardrobe();
     this.balls = new Basketballs(this.scene,PETS.length);
-    this.camera.position.set(0,1.95,7.2);
-    this.camera.lookAt(0,1.46,0);
+    this.camera.position.set(0,98,1100);
     this.camera.updateMatrixWorld();
     this.resize(760,420);
   }
@@ -28,7 +30,7 @@ export class Theatre {
     this.width = width; this.height = height; this.apron = apron;
     const pixels = min(scale, 1950/(width*apron), 1460/(height*apron));
     this.renderer.setSize(Math.round(width*apron*pixels),Math.round(height*apron*pixels),false);
-    this.camera.fov = Math.atan(2.055*apron/7.2)*360/Math.PI;
+    this.camera.fov = Math.atan(2.055*apron/LENS)*360/Math.PI;
     this.camera.aspect = width/height;
     this.camera.updateProjectionMatrix();
   }
@@ -42,27 +44,46 @@ export class Theatre {
     const items = [];
     const ratio = this.width/this.height;
     const leap = smooth((pounce-.16)/.26)*smooth((.86-pounce)/.30);
-    const blast = max(leap, lift);
+    const blast = max(leap, lift*(1+.42*(1-lift)));
     const shadows = id==="shadow";
-    const unit = min(1,ratio/(shadows&&!group ? 1.56 : 1.07));
-    this.fabric.reset();
+    const unit = min(1,ratio/(shadows&&!group ? 1.56 : 1.03));
+    for(const rig of this.actors) rig.mesh.visible=false;
     this.balls.reset();
 
     const add = (i, x, y, z, size, lead, delay=0, heading=0) => {
       const pet = PETS[i];
       const movement = pose(id,bar-delay,pet.id);
       if (lead) reach(movement,pounce);
-      // Keep the integer slot for contact shadows. The two echoes have a
-      // different fractional tint so no additional draw pass is needed.
-      this.fabric.actor = items.length + (delay<0 ? .25 : delay>0 ? .5 : 0);
-      const opt = {x,y,z,unit:size,time:time-.2*delay,heading};
-      const scale=size*7.2/(7.2-z);
-      this.fabric.resolution(scale*this.renderer.domElement.height/(4.11*this.apron));
-      const joints = calf(this.fabric,pet,movement,opt);
-      if(movement.ball) this.balls.add(movement.ball,joints.ball,size,heading);
-      items.push({i,lead, joints, movement, center:this.screen(joints.hips),
-        floor:this.screen(new Vector3(x+movement.x*size,y,z)),
-        scale});
+      let rig=this.actors[items.length];
+      if(!rig) {
+        rig=new Rig(true);
+        this.actors.push(rig);
+        this.scene.add(rig.mesh);
+      }
+      const scale=size*LENS/(LENS-z);
+      const heightPx=scale*this.renderer.domElement.height/this.apron;
+      const {mesh}=rig;
+      rig.detail=heightPx<150?.48:heightPx<265?.72:1;
+      rig.bind(pet.id,this.wardrobe.get(pet.id));
+      rig.material.uniforms.tint.value.set(delay<0?.82:1,delay?.91:1,delay>0?.78:1);
+      const local=rig.pose(movement,id,time-.2*delay);
+      mesh.visible=true;
+      mesh.scale.setScalar(size);
+      mesh.position.set(x*UNIT+55*size*movement.x,y*UNIT+55*size*movement.y,z*UNIT+55*size*movement.z);
+      mesh.rotation.y=heading;
+      mesh.updateMatrixWorld();
+      const world=v=>v.applyMatrix4(mesh.matrixWorld);
+      const joints={head:world(local.head),hips:world(local.hips),
+        feet:local.feet.map(world),hands:local.hands.map(world)};
+      if(local.trace) joints.contact=world(local.trace.target);
+      if(local.glint) joints.glint={...local.glint,corner:world(local.glint.corner)};
+      if(local.ball) {
+        joints.ball=world(local.ball);
+        joints.ballFloor=joints.ball.clone().setY(y*UNIT);
+        this.balls.add(movement.ball,joints.ball,52*size,heading);
+      }
+      items.push({i,lead,joints,movement,center:this.screen(joints.hips),
+        floor:this.screen(new Vector3(mesh.position.x,y*UNIT,mesh.position.z)),scale});
     };
     if(group) {
       const gap = min(1.63,ratio*.97), size = gap*.308;
@@ -75,19 +96,19 @@ export class Theatre {
           size*(back?.88:1.04),false,0,-spot*.09);
       }
       if (shadows) for(const d of [-1,1]) add(index,d*gap*.52,.09,-.04,size*.76,false,.065*d);
-      add(index,0,-.105-.28*blast,.36+3.13*blast,size*1.12+.43*blast,true);
+      add(index,0,-.105-.40*blast,.36+7.12*blast,size*1.12+.53*blast,true);
     } else {
       if(shadows) for(const d of [-1,1]) add(index,d*min(1.92,ratio*1.03)*(1+.21*blast),.04,-.72,
         .81*unit,false,d*.086,-d*.13);
       const fit = min(1,ratio/1.28);
-      add(index,0,(1-unit)*.94-.25*leap,blast*3.56*fit,unit,true);
+      add(index,0,(1-unit)*.94-.25*leap,blast*8.36*fit,unit,true);
     }
-    this.fabric.flush();
     this.renderer.render(this.scene,this.camera);
     return items;
   }
   dispose() {
-    this.fabric.dispose();
+    for(const rig of this.actors) rig.dispose();
+    this.wardrobe.dispose();
     this.balls.dispose();
     this.renderer.dispose();
   }

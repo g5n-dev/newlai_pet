@@ -6,16 +6,29 @@
 
 For the original sprite animations and pet downloads, open `index.html` in the repository or use the [full offline gallery](../downloads/niulai-gallery.zip?raw=true). Choose **破框舞厅** beside the Daily and Dance buttons.
 
-## Two 16-count routines
+## Shoulder Bump and Love Options
 
-Choose **推荐** (Highlights) or **经典** (Classics). Select **推山舞** first, then press **→** to switch to **Love Options**. Set the speed to **0.75×** for a closer look at the crossovers and wrist rolls.
+Open **推荐** (Highlights) or **经典** (Classics). Jump to a section while the dance plays, or pause and drag the slider in quarter-beat steps. Choose **0.75×** to follow the wrists and toes.
 
-| Preview | Counts 1–8 | Counts 9–16 |
+**[推山舞 · Shoulder Bump](../docs/previews/highland-shoulder.gif)** · 16 counts at 122 BPM. Highland Curls dribbles four times with two crossovers, gathers the ball and takes a jump shot. The calf lands, turns, bumps one shoulder, switches sides and pushes twice with both paws. The return pass starts the next loop. Append `#live/highland/shoulder` to the local page address to start here.
+
+
+**[BESTie · Love Options](../docs/previews/bw-blank-love-options.gif)** · 80 counts at 123 BPM. This silent adaptation of the chorus lasts about 39 seconds. Two opening eight-counts lead into eight more for the chorus. Left and right refer to the calf. Its right paw is on the left of your screen.
+
+| Counts | Section in the player | What to watch |
 | --- | --- | --- |
-| [推山舞 · Shoulder Bump](../docs/previews/highland-shoulder.gif) | Get low, dribble, cross over twice, gather the ball, jump, shoot and turn. | Hit twice with one shoulder, switch sides, step into two pushes and catch the return pass. |
-| [BESTie · Love Options](../docs/previews/bw-cool-love-options.gif) | Sway, turn the wrists out and back, reach above the horns and bring one paw to the ear. | Point left and right, tap the toes, bring both paws together for a heart and open wide. |
+| 1–8 | 轻轻连点 · Three taps | The right arm stays level. The left paw reaches across, then travels back to the left in three taps. |
+| 9–16 | 换边轻点 · Switch sides | The left arm stays out. The right paw taps back. A small head turn and hip lift go with each toe tap. |
+| 17–24 | 翻腕摆胯 · Wrist rolls | Both paws open beside the face, turn and come back in as the weight shifts. |
+| 25–32 | 交替点步 · Step and tap | The paws and feet trade sides before a diagonal point. |
+| 33–40 | 比高贴耳 · Reach and listen | One paw reaches up twice, comes down to the ear, then the calf points to each side. |
+| 41–48 | 屈膝绕胯 · Dip and sway | The knees soften. Both paws sweep down and the wrists turn out. |
+| 49–56 | 举手展臂 · Reach and open | One paw rises at a time, then both open wide. |
+| 57–64 | 转身回眸 · Look back | The shoulders and waist turn first. The head follows, then the calf changes sides. |
+| 65–72 | 左右斜指 · Diagonal points | One paw points up and out, returns to the cheek and gives the other paw a turn. |
+| 73–80 | 合心收势 · Finish | The paws draw in to the chest, open wide and return to the first pose. |
 
-To start with Highland Curls dribbling, append `#live/highland/shoulder` to the local page address. The original `shoulder` link still works. Try `#live/bw-cool/love-options/group` for all seven calves with Heart Nose in the lead.
+Append `#live/bw-blank/love-options` for Question Mark’s solo or `#live/bw-cool/love-options/group` for the full cast with [Heart Nose](../docs/previews/bw-cool-love-options.gif) in the lead. In Medley, *Love Options* follows Shoulder Bump. Seaweed starts after all 80 counts.
 
 ## Controls
 
@@ -28,9 +41,11 @@ To start with Highland Curls dribbling, append `#live/highland/shoulder` to the 
 | 扑出画框 | P | Crouch, leap toward the viewer and land. Clicking the calf also triggers the leap. |
 | 放大舞台 | F | Enlarge the stage. Press Esc to leave the large view or return to the gallery. |
 
-**串烧** (Medley) plays each 16-count routine once and each four-count dance three times. **自动破框** (Automatic close-ups) brings the shoulder hit or ear gesture forward without interrupting the footwork. Short dances get a close-up and a leap over three repeats.
+**串烧** (Medley) plays Shoulder Bump and Love Options once each and repeats each four-count dance three times. **自动破框** (Automatic close-ups) brings the shoulder hit or ear gesture forward without interrupting the footwork. Short dances get a close-up and a leap over three repeats.
 
-Turn off **舞台特效** to hide the stars and lightning. The basketball stays visible. With reduced motion enabled in the operating system, the stage opens paused with automatic close-ups off.
+In *Love Options*, petals follow each reach and turn while tiny hearts drift down on either side. The calf blinks after each set of three taps. As the eye opens, a gold star flashes at the outer corner. A smaller star follows it up and away.
+
+Turn off **舞台特效** (Stage effects) to hide the petals, hearts, stars and lightning. The basketball stays visible. With reduced motion enabled in the operating system, the stage opens paused with automatic close-ups off.
 
 In the full gallery, **原画** uses the same sheets as the [Kemusan desktop pack](../downloads/encore/niulai-encore-all.zip?raw=true). It has its own medley of nine animations and a 16-direction gaze. The address remembers the lead, dance and group setting, as in `index.html#live/bw-cool/kemu3/group`. Original sprite routines use the `ink-` prefix, as in `index.html#live/highland/ink-running`.
 
@@ -76,7 +91,9 @@ The script checks the archive, manifests and decoded sheets before moving the fo
 
 ## Build and verify
 
-The [program](src/program.js) lists the cast, dances, tempos and categories. The [choreography](src/choreography.js) controls the head, shoulders, hips, wrists and toes. The web player, Mac stage and desktop exports share the [16-count routines](src/phrases.js) and [basketball](src/basketball.js). The [rig](src/calf.js) solves the elbows, knees and hoof contacts. The [materials](src/fleece.js) use instanced meshes for fleece, markings and eyelids.
+The [program](src/program.js) lists the cast, dances, tempos and sections. The [choreography](src/choreography.js) controls the head, shoulders, hips, wrists and toes. The browser, Mac stage and desktop exports share the [basketball](src/basketball.js), [Shoulder Bump](src/phrases.js) and [Love Options](src/love-options.js) routines.
+
+Each calf has its own [landmarks](src/registrations.js) for the face, markings, shoulders and hooves. The [rig](src/rig.js) solves the elbows, knees, hoof contacts and arm overlap. The [offline atlas](atlas.mjs) stores only the areas of the original art used in the dance. The [browser test](../tests/identity.spec.cjs) renders the same poses from the full sheets, compares the two sets of pixels and checks that the paws stay attached during turns.
 
 The [player](src/player.js) keeps motion, camera and lighting on one clock. The drawing surface measures 2.02 times the visible stage in each dimension, leaving room for leaps. The foreground lets clicks through. The [sprite player](src/originals.js) reads cells from the WebP inside the embedded ZIP, so the full gallery only needs one copy.
 
@@ -93,12 +110,15 @@ python3 scripts/build_encore.py --check
 python3 scripts/build_gallery.py --portable
 python3 scripts/build_gallery.py --portable --check
 python3 -m unittest discover -s tests
+node tests/identity.spec.cjs
 node tests/live.spec.cjs
 node tests/gallery.spec.cjs
 ```
 
+To regenerate the [two-dance video](../docs/previews/NewLai-Stage.mp4?raw=true) and [Question Mark’s opening](../docs/previews/NewLai-Blank-Rhythm.mp4?raw=true), install FFmpeg with libx264 and a font that supports Chinese. After building the stage, run `node stage/preview.mjs`. It renders silent 1280 × 720 frames at 30 fps from the dance timeline and writes both videos to `dist/Pets/原画核对` by default.
+
 On the Mac, `scripts/build_stage_mac.sh --check` opens a temporary transparent window, checks menus, edge placement, image decoding, group dances, WebGL pixels and playback timing, then exits. It needs no screen recording.
 
-The generated [live.js](../gallery/live.js) includes the Three.js MIT license. Keep the [project license](../LICENSE) and the source notes packaged with each calf.
+The generated [live.js](../gallery/live.js) includes the MIT licenses for Three.js and fflate. Keep the [project license](../LICENSE) and the source notes packaged with each calf.
 
 [Back to NewLai Ranch](../README.en.md)

@@ -11,9 +11,9 @@ const work=resolve(process.env.NATIVE_BUILD||join(root,".pet-runs/direct"));
 const renders=resolve(process.env.RENDERS||join(work,"normal"));
 const dest=join(work,"verified");
 await mkdir(dest,{recursive:true});
-// Starting palettes for the 916-frame release. Small steps near the
+// Starting palettes for the extended chorus. Small steps near the
 // size limit keep the ball channels and the original fur shading intact.
-const limits={fangkong:178,"bw-blank":242,"bw-cool":228,highland:122,dozy:118,groove:154,interactive:144};
+const limits={fangkong:102,"bw-blank":204,"bw-cool":175,highland:69,dozy:78,groove:103,interactive:103};
 const {frames,tracks,durationMs}=score();
 const hash=bytes=>createHash("sha256").update(bytes).digest("hex");
 const only=process.argv.slice(2);
@@ -36,7 +36,7 @@ for(const pet of selected){
     execFileSync(join(work,"pack"),[dir,out,String(palette),...(originals?["retain-original"]:[])],{stdio:"inherit"});
     const bytes=(await stat(out)).size;
     if(bytes<10000000)break;
-    if(palette>96)palette=Math.max(96,palette-(bytes<10080000?6:bytes<10250000?14:28));
+    if(palette>64)palette=Math.max(64,palette-(bytes<10080000?3:bytes<10250000?6:12));
     else if(originals){originals=false;palette=limits[id];}
     else throw Error("Over size target "+id);
   }
@@ -73,6 +73,8 @@ for(const pet of selected){
     maxRMS:Math.max(...rows.map(r=>r.rms)),edges,components,
     directions:[...drag].map(([row,[id]])=>({row,angle:directions.get(row),id}))};
   console.log(id,report.distinct,"unique",edges.length,"edge contacts",components.length,"components");
+  assert.deepEqual(edges,[],id+" has clipped frames");
+  assert.deepEqual(components,[],id+" has disconnected body parts");
   await writeFile(join(folder,"frames.tsv"),decoded);
   await writeFile(join(folder,"report.json"),JSON.stringify(report,null,2)+"\n");
   await rename(out,join(folder,"spritesheet.webp"));

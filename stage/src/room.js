@@ -1,4 +1,4 @@
-import { PETS, MOVES, MOVE, HIGHLIGHTS, STYLES } from "./program.js";
+import { PETS, MOVES, MOVE, HIGHLIGHTS, STYLES, SECTIONS } from "./program.js";
 import { ORIGINALS, ORIGINAL } from "./originals.js";
 import { Player } from "./player.js";
 
@@ -59,6 +59,11 @@ function roomHTML(embedded,download,originals) {
             <button class="nl-rush" data-cmd="jump">${icon("up")}扑出画框</button>
           </div>
         </div>
+        <div class="nl-timeline" hidden>
+          <select aria-label="跳到动作段落"></select>
+          <input type="range" min="0" step="0.25" aria-label="舞步进度">
+          <span aria-hidden="true"></span>
+        </div>
         <div class="nl-transport">
           <div class="nl-skip">${btn("prev","上一支")}${btn("play","暂停动画","pause")}${btn("next","下一支")}</div>
           <div class="nl-modes">
@@ -94,7 +99,7 @@ function roomHTML(embedded,download,originals) {
     </main>
     <footer class="nl-foot">
       <span>牛来牧场 · 仅供个人非商业使用</span>
-      <span>${download?MOVES.length+" 支舞和破框在舞厅播放。桌宠包内工作摇花手，复核跳科目三。":"点小牛试试扑屏。选择齐舞，当前小牛站中间。"}</span>
+      <span>${download?MOVES.length+" 支舞可以在舞厅点播。桌宠包内工作摇花手，复核跳科目三。":"点小牛试试扑屏。选择齐舞，当前小牛站中间。"}</span>
     </footer>
     <div class="nl-message" role="alert" hidden></div>
   </div>`;
@@ -111,6 +116,8 @@ export function mount(host,{portraits,download,leave,atlases}={}) {
   const moves=all("[data-move]");
   const cells=all("[data-original]");
   const meters=all(".nl-meter i");
+  const timeline=$(".nl-timeline"),section=timeline.querySelector("select");
+  const slider=timeline.querySelector("input"),counter=timeline.querySelector("span");
   const hint=$(".nl-hint");
   const vp=$(".nl-viewport");
   const abort=new AbortController();
@@ -133,13 +140,25 @@ export function mount(host,{portraits,download,leave,atlases}={}) {
     $(".nl-total").textContent=n===4 ? cells.length+" 组" : shown+" 支";
     for (const b of all("[data-filter]")) b.setAttribute("aria-pressed",Number(b.dataset.filter)===n);
   }
-  function onFrame(phase,pop) {
+  function onFrame(phase,pop,state) {
     const beat=Math.floor(phase*4);
     if(beat!==lastBeat) {
       meters.forEach((m,i)=>m.classList.toggle("on",i===beat));
       lastBeat=beat;
     }
     vp.classList.toggle("nl-over",pop);
+    if(!timeline.hidden && state.id===timeline.dataset.track) {
+      const total=4*MOVE.get(state.id).bars;
+      const b=(state.bar*4)%total, index=Math.floor(b*section.length/total);
+      if(section.selectedIndex!==index) section.selectedIndex=index;
+      const value=Math.floor(b*4)/4;
+      if(Number(slider.value)!==value) slider.value=value;
+      const label=(Math.floor(b)+1)+" / "+total+" 拍";
+      if(counter.textContent!==label) {
+        counter.textContent=label;
+        slider.setAttribute("aria-valuetext",section.options[index].text+"，"+label);
+      }
+    }
   }
   function onChange(s) {
     if(!active) return;
@@ -152,6 +171,14 @@ export function mount(host,{portraits,download,leave,atlases}={}) {
     }
     $(".nl-now h2").textContent=move.name;
     $(".nl-cue").textContent=move.cue;
+    const names=SECTIONS[s.id];
+    timeline.hidden=!names;
+    if(names && timeline.dataset.track!==s.id) {
+      timeline.dataset.track=s.id;
+      const length=move.bars*4/names.length;
+      section.replaceChildren(...names.map((name,i)=>new Option(name,i*length)));
+      slider.max=move.bars*4-.25;
+    }
     $(".nl-live span").textContent=pet.name+(s.group?"领舞":"")+(original?" · 原画":"")+(s.mix?" · 串烧":"")+(s.paused?" · 暂停":"");
     $(".nl-live").classList.toggle("stopped",s.paused);
     surface.setAttribute("aria-label",pet.name+(s.group?"领舞，七只小牛齐跳":"跳")+move.name);
@@ -181,7 +208,7 @@ export function mount(host,{portraits,download,leave,atlases}={}) {
     cmd("full").innerHTML=icon(wide?"close":"full");
     cmd("full").title=wide?"退出大舞台":"放大舞台";
     cmd("full").setAttribute("aria-label",cmd("full").title);
-    for(const child of all(".nl-top,.nl-info,.nl-transport,.nl-left>.nl-cast,.nl-library,.nl-foot"))
+    for(const child of all(".nl-top,.nl-info,.nl-timeline,.nl-transport,.nl-left>.nl-cast,.nl-library,.nl-foot"))
       child.inert=wide;
     player?.resize();
     cmd("full").focus({preventScroll:true});
@@ -207,6 +234,11 @@ export function mount(host,{portraits,download,leave,atlases}={}) {
     if (wide) setWide(false);
     else if(leave) leave();
   }
+  const seek=e=>{
+    if(active && player && timeline.dataset.track===player.state.id) player.seek(Number(e.target.value));
+  };
+  slider.addEventListener("input",seek,{signal});
+  section.addEventListener("change",seek,{signal});
   host.addEventListener("click",e=>{
     const el=e.target.closest("button");
     if(!el || !active) return;

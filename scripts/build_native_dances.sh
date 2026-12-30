@@ -19,6 +19,11 @@ clang++ -std=c++17 -O3 -Wall -Wextra stage/native/check.cpp -o "$NATIVE_BUILD/ch
 "$NODE" stage/native/compare.mjs --raw
 "$NODE" stage/native/proof.mjs
 "$NODE" stage/native/proof.mjs interactive
+"$NODE" stage/native/proof.mjs highland shoulder --intro
+"$NODE" stage/native/proof.mjs highland shoulder
+"$NODE" stage/native/proof.mjs bw-blank love-options --intro
+"$NODE" stage/native/proof.mjs bw-blank love-options
+"$NODE" stage/native/proof.mjs bw-cool love-options
 if [ "$(uname -s)" = "Darwin" ]; then
   scripts/build_pet_effects.sh
 fi

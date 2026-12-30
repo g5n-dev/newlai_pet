@@ -25,7 +25,7 @@ export const MOVES = [
   ["laser", "激光雨", 1, 146, "左右斜指，手指划出两道光。", "laser"],
   ["shadow", "影流之主", 1, 123, "领舞扭腰，左右两个分身错拍跟上。", "echo"],
   ["shoulder", "推山舞", 2, 122, "铁山靠 · 交叉运球，收球转身，顶肩再推掌。", "punch", 4],
-  ["love-options", "Love Options", 2, 123, "BESTie · 翻腕摆胯，抬手比高，贴耳回眸。", "heart", 4],
+  ["love-options", "Love Options", 2, 123, "BESTie · 轻轻连点，扭腰点脚，再翻腕贴耳。", "heart", 20],
   ["seaweed", "海草舞", 2, 108, "手举过耳朵，从腰到手一波接一波。", "swing"],
   ["horse", "骑马舞", 2, 132, "交叉握缰，弹两下，再甩一圈。", "jump"],
   ["shuffle", "鬼步舞", 2, 150, "一脚抬膝，另一脚往后滑。", "slide"],
@@ -48,6 +48,12 @@ export const MOVES = [
 ].map(([id, name, category, bpm, cue, effect, bars=1]) => ({ id, name, category, bpm, cue, effect, bars }));
 
 export const MOVE = new Map(MOVES.map(m => [m.id, m]));
+// Equal-length sections for seeking on the longer routines.
+export const SECTIONS = {
+  shoulder:["交叉运球","收球起跳","转身顶肩","双掌推山"],
+  "love-options":["轻轻连点","换边轻点","翻腕摆胯","交替点步","比高贴耳","屈膝绕胯",
+    "举手展臂","转身回眸","左右斜指","合心收势"],
+};
 export const HIGHLIGHTS = [
   "kemu3", "flower", "electric", "shoulder", "love-options", "qinghai",
   "shadow", "shuffle", "seaweed", "horse", "shimmy",

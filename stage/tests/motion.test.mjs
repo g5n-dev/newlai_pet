@@ -1,11 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {Vector3, Vector4} from "three";
-import {PETS,MOVE,MOVES,HIGHLIGHTS} from "../src/program.js";
+import {Texture,Vector3} from "three";
+import {PETS,MOVE,MOVES,HIGHLIGHTS,SECTIONS} from "../src/program.js";
 import {ORIGINALS,frameCell} from "../src/originals.js";
 import {advance,cameraCue} from "../src/player.js";
 import {pose,reach} from "../src/choreography.js";
-import {calf,hinge} from "../src/calf.js";
+import {Rig,hinge} from "../src/rig.js";
 import {readFileSync} from "node:fs";
 
 const catalog=JSON.parse(readFileSync(new URL("../../gallery/collection.json",import.meta.url)));
@@ -35,15 +35,10 @@ test("七个角色与图鉴顺序一致，33 支舞各有动作",()=>{
 });
 
 test("231 种组合的完整循环、扑屏衔接和关节均有效",()=>{
-  const draw={
-    actor:0,occluders:Array.from({length:4},()=>new Vector4()),
-    piece(point,q,r){
-      assert.ok(point.toArray().every(Number.isFinite));
-      assert.ok(r.toArray().every(v=>v>0 && Number.isFinite(v)));
-      near(q.length(),1);
-    }
-  };
+  const rig=new Rig(true);
+  rig.detail=.48;
   for(const pet of PETS) for(const {id,bars} of MOVES) {
+    rig.bind(pet.id,new Texture());
     const body=t=>pose(id,t,pet.id);
     const first=body(.125);
     assert.deepEqual(first,body(bars+.125));
@@ -55,15 +50,20 @@ test("231 种组合的完整循环、扑屏衔接和关节均有效",()=>{
       assert.equal(movement.arms.length,2);
       assert.equal(movement.feet.length,2);
       assert.ok(numbers(movement).every(Number.isFinite));
-      const marks=calf(draw,pet,movement,{unit:.44+.5*(i%16)/16});
+      const marks=rig.pose(movement,id,i/10);
+      assert.ok(rig.n>1000 && rig.i>4000);
+      if(i===0) for(const data of [rig.position,rig.source,rig.tone])
+        assert.ok(data.array.subarray(0,rig.n*data.itemSize).every(Number.isFinite));
       assert.ok(numbers(marks).every(Number.isFinite));
     }
   }
 });
 
 test("推山舞在地面运球四次，交叉换手、双手收球、出手后左右顶肩",()=>{
-  const draw={actor:0,occluders:Array.from({length:4},()=>new Vector4()),piece(){}};
+  const rig=new Rig(true);
+  rig.detail=.48;
   for(const pet of PETS) {
+    rig.bind(pet.id,new Texture());
     const sample=b=>pose("shoulder",b/4,pet.id);
     const contacts=[];
     for(let j=0;j<=16*32;j++) {
@@ -73,76 +73,136 @@ test("推山舞在地面运球四次，交叉换手、双手收球、出手后�
       const floor=y-radius*(1-squash)*scale;
       assert.ok(floor>=-1e-8);
       if(floor<1e-7) contacts.push(b);
-      const {hands,ball}=calf(draw,pet,p);
-      for(const wrist of hands) assert.ok(wrist.distanceTo(ball)>=radius*scale+.095,pet.id+" "+b);
+      const {hands,ball,arms}=rig.pose(p,"shoulder",0);
+      for(const wrist of hands) assert.ok(wrist.distanceTo(ball)/52>=radius*scale+.095,pet.id+" "+b);
+      for(const a of arms) assert.ok(a.wrist.distanceTo(a.start)<51,pet.id+" overreach "+b);
     }
     assert.deepEqual(contacts,[.5,1.5,2.5,3.5]);
     for(const [b,index] of [[0,1],[1,1],[2,0],[3,1],[4,0],[4,1]]) {
       const p=sample(b);
-      const {hands,ball}=calf(draw,pet,p,{x:-.8,unit:.52,heading:.14});
-      near(hands[index].distanceTo(ball)/.52,p.ball.radius+.105,.003);
+      const {hands,ball}=rig.pose(p,"shoulder",0);
+      near(hands[index].distanceTo(ball)/52,p.ball.radius+.105,.003);
     }
     assert.ok(sample(5.6).ball.y>2.5 && sample(5).y>0);
     assert.equal(sample(8).ball,null);
-    assert.ok(sample(8).yaw<-1 && sample(11).yaw>1);
+    assert.ok(sample(8).yaw<-.7 && sample(11).yaw>.7);
+    assert.ok([8,9,11].every(b=>Math.abs(sample(b).yaw)<.9));
     assert.ok(sample(14).arms.every(h=>h.z>.9 && h.grip==="spread"));
     assert.equal(reach(sample(1),.5).ball.scale,0);
   }
 });
 
-test("Love Options 先翻腕和摆胯，再比高、贴耳、左右指和胸前合手",()=>{
-  const at=b=>pose("love-options",b/4);
-  assert.equal(MOVE.get("love-options").bpm,123);
-  assert.ok(at(1).hip*at(3).hip<0);
-  assert.ok(at(0).arms[0].roll*at(1).arms[0].roll<0);
-  assert.ok(at(5).arms[0].y>1.2 && at(5).arms[1].y<0);
-  assert.ok(at(6.5).arms[0].y<.8 && at(6.5).arms[0].y>.5);
-  assert.equal(at(8.5).arms[0].grip,"point");
-  assert.equal(at(10.5).arms[1].grip,"point");
-  assert.ok(at(14).arms.every(h=>Math.abs(h.x)<.2));
-  assert.ok(at(15).arms.every(h=>Math.abs(h.x)>.9));
-});
-
-test("两支十六拍的舞都完整播放，自动特写保留手势和脚步",()=>{
-  for(const id of ["shoulder","love-options"]) {
-    assert.equal(MOVE.get(id).bars,4);
-    assert.ok(HIGHLIGHTS.includes(id));
-    const bars=[0,1,2,3].map(b=>pose(id,b+.25));
-    assert.equal(new Set(bars.map(p=>JSON.stringify(p.arms))).size,4);
-    const cues=Array.from({length:80},(_,j)=>cameraCue(id,j/20));
-    assert.ok(cues.every(c=>c.pounce===0) && cues.some(c=>c.lift>.5));
-    if(id==="shoulder") assert.ok(cues.slice(0,32).every(c=>c.lift===0));
+test("七只小牛的闪光贴住睁开的眼角，暂停、回放和反向拖动不会提前亮",()=>{
+  const rig=new Rig(true);
+  for(const {id} of PETS) {
+    rig.bind(id,new Texture());
+    const at=beat=>rig.pose(pose("love-options",beat/4,id),"love-options",beat*60/123);
+    for(const [peak,side] of [[7,1],[15,-1]]) {
+      const {glint,head}=at(peak+.14);
+      assert.equal(glint.side,side);
+      assert.ok(glint.age>=0 && glint.age<.01);
+      assert.ok(side*(glint.corner.x-head.x)>8);
+      assert.ok(Math.abs(glint.corner.y-head.y)<14);
+      assert.equal(at(peak).glint,undefined);
+      assert.equal(at(peak+.12).glint,undefined);
+      assert.equal(at(peak+.90).glint,undefined);
+      assert.deepEqual(at(peak+.14).glint,glint);
+    }
   }
 });
 
-test("缩小队员时肘部和膝盖同比例，支撑蹄和舞台接触",()=>{
+test("先伸的手保持平直，另一只手从外侧分三拍往回收，换边后动作镜像",()=>{
+  const rig=new Rig(true);
+  for(const {id} of PETS) {
+    rig.bind(id,new Texture());
+    const move=b=>pose("love-options",b/4,id);
+    const at=b=>rig.pose(move(b),"love-options",b*60/123);
+    for(const start of [0,8]) {
+      const d=start===0?-1:1,lead=(d+1)/2;
+      let last=d*at(start+1.25).trace.target.x;
+      assert.ok(last>20);
+      for(let i=8;i<=38;i++) {
+        const {trace,hands,arms}=at(start+i/8);
+        const reach=d*(trace.end.x-trace.start.x);
+        assert.ok(reach>22 && reach<36);
+        assert.equal(trace.end,hands[lead]);
+        assert.ok(arms[lead].extended);
+        assert.ok(trace.end.y>=trace.start.y && trace.end.y<trace.start.y+2);
+        near(trace.elbow.distanceTo(trace.start.clone().lerp(trace.end,.5)),0);
+      }
+      for(const beat of [2,3,4]) {
+        const b=start+beat, down=at(b), up=at(b-.45);
+        const {target}=down.trace;
+        assert.ok(last-d*target.x>7);
+        last=d*target.x;
+        assert.ok(up.trace.target.y-target.y>3);
+        assert.ok(up.head.y-down.head.y>1 && up.head.y-down.head.y<3);
+        const p=move(b),before=move(b-.45);
+        assert.ok(Math.abs(p.tilt)<.1 && Math.abs(p.hike)>.05 && p.chest>.04);
+        assert.ok(p.feet.every(f=>f.lift===0));
+        const toe=beat===3?1-lead:lead;
+        assert.ok(before.feet[toe].lift>.04 && before.feet[toe].lift<.06);
+        assert.equal(before.feet[1-toe].lift,0);
+      }
+      assert.ok(last<0);
+    }
+  }
+});
+
+test("Love Options 的十个八拍各有独立手势和步法",()=>{
+  const at=b=>pose("love-options",b/4);
+  assert.equal(MOVE.get("love-options").bpm,123);
+  assert.equal(MOVE.get("love-options").bars,20);
+  assert.equal(SECTIONS["love-options"].length,10);
+  const parts=SECTIONS["love-options"].map((_,i)=>Array.from({length:32},(_,j)=>at(i*8+j/4)));
+  for(const key of ["arms","feet"]) {
+    const poses=parts.map(part=>part.map(p=>JSON.stringify(p[key])));
+    assert.equal(new Set(poses.map(a=>a.join("|"))).size,10);
+    assert.ok(poses.every(a=>new Set(a).size>=12));
+  }
+  assert.ok(at(18).hip*at(20).hip<0);
+  assert.ok(at(18).arms[0].roll*at(19).arms[0].roll<0);
+  assert.ok(at(32).arms[0].y>.75 && at(32).arms[1].y<0);
+  assert.ok(at(35).arms[0].y<.8 && at(35).arms[0].y>.5);
+  assert.equal(at(37).arms[0].grip,"point");
+  assert.equal(at(39).arms[1].grip,"point");
+  assert.ok(at(41).dip>at(40).dip+.04 && at(43).dip>at(44).dip+.04);
+  assert.ok(at(57).yaw*at(61).yaw<0);
+  assert.ok(at(75).arms.every(h=>Math.abs(h.x)<.34));
+  assert.ok(at(76.5).arms.every(h=>Math.abs(h.x)>.7));
+  assert.deepEqual(at(80),at(0));
+});
+
+test("串烧按实际小节数切换，自动特写保留点臂、投篮和脚步",()=>{
+  for(const id of ["shoulder","love-options"]) {
+    const {bars,bpm}=MOVE.get(id);
+    assert.equal(bars,id==="love-options"?20:4);
+    assert.ok(HIGHLIGHTS.includes(id));
+    const s={paused:false,mix:true,bar:0,time:0,id,rate:1};
+    assert.equal(advance(s,240*bars/bpm-.01),false);
+    assert.equal(advance(s,.02),true);
+    const cues=Array.from({length:20*bars},(_,j)=>cameraCue(id,j/20));
+    assert.ok(cues.every(c=>c.pounce===0) && cues.some(c=>c.lift>.5));
+    assert.ok(cues.slice(0,id==="shoulder"?32:26).every(c=>c.lift===0));
+  }
+});
+
+test("肘部解算保持两节臂长，转脚时真正的蹄底接触地面",()=>{
   const a=new Vector3(0,0,0), b=new Vector3(0,.65,0), pole=new Vector3(1,0,.3);
   const elbow=hinge(a,b,pole,.4);
   near(elbow.distanceTo(a),.4);near(elbow.distanceTo(b),.4);
-  for(const pet of PETS) for(const id of ["kemu3","shuffle","butterfly","crab","flower"]) {
-    const dims=unit=>{
-      const points=[];
-      const draw={actor:0,occluders:Array.from({length:4},()=>new Vector4()),
-        piece(p,q,r){
-          points.push(...p.toArray(),...r.toArray());
-        }};
-      calf(draw,pet,pose(id,.25,pet.id),{unit});
-      return points;
-    };
-    const small=dims(.375),regular=dims(1);
-    regular.forEach((v,i)=>near(v*.375,small[i]));
-    for(const bar of [.07,.226,.42,.55,.72,.88]) {
-      const movement=pose(id,bar,pet.id);
-      const bottoms=[];
-      const draw={actor:0,occluders:Array.from({length:4},()=>new Vector4()),
-        piece(p,q,r,color){
-          if(color!==pet.feet || r.z<.135) return;
-          const up=new Vector3(0,1,0).applyQuaternion(q.clone().invert());
-          bottoms.push(p.y-up.multiply(r).length());
-        }};
-      calf(draw,pet,movement);
-      const count=pet.id==="fangkong" || pet.id==="bw-blank" ? 4 : 3;
-      for(const k of [0,1]) near(Math.min(...bottoms.slice(count*k,count*(k+1))),movement.y+movement.feet[k].lift);
+  const rig=new Rig();
+  for(const pet of PETS) {
+    rig.bind(pet.id,new Texture());
+    for(const id of ["kemu3","shuffle","butterfly","crab","flower","love-options","shoulder"]) {
+      for(const bar of [.07,.226,.42,.55,.72,.88]) {
+        const movement=pose(id,bar,pet.id);
+        const {feet}=rig.pose(movement,id,bar);
+        for(const k of [0,1]) near(feet[k].y,movement.feet[k].lift*58);
+        let low=Infinity;
+        for(let i=0;i<rig.n;i++) low=Math.min(low,rig.position.getY(i));
+        near(low,Math.min(...feet.map(v=>v.y)),.25);
+      }
     }
   }
 });

@@ -60,7 +60,9 @@ jobs:
           unzip -q downloads/native/niulai-pets-33-v3.zip -d "$RUNNER_TEMP/pets"
           node stage/native/browser-check.cjs "$RUNNER_TEMP/pets"
       - name: Test all dance combinations and effects
-        run: node tests/live.spec.cjs
+        run: |
+          node tests/identity.spec.cjs
+          node tests/live.spec.cjs
       - name: Test the gallery, offline downloads and touch controls
         run: node tests/gallery.spec.cjs
 
@@ -77,6 +79,8 @@ jobs:
             /scripts/build_pet_effects.sh
             /stage/package.json
             /stage/src/program.js
+            /stage/src/blink.js
+            /stage/src/lights.js
             /stage/native/score.mjs
             /stage/native/macos/
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
