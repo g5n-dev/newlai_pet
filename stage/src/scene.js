@@ -1,6 +1,7 @@
 import { Scene, PerspectiveCamera, Vector3, WebGLRenderer } from "three";
 import { Fleece } from "./fleece.js";
 import { calf } from "./calf.js";
+import { Basketballs } from "./basketball.js";
 import { PETS, smooth } from "./program.js";
 import { pose, reach } from "./choreography.js";
 
@@ -13,6 +14,7 @@ export class Theatre {
     this.scene = new Scene();
     this.camera = new PerspectiveCamera(35,1,.1,50);
     this.fabric = new Fleece(this.scene);
+    this.balls = new Basketballs(this.scene,PETS.length);
     this.camera.position.set(0,1.95,7.2);
     this.camera.lookAt(0,1.46,0);
     this.camera.updateMatrixWorld();
@@ -44,6 +46,7 @@ export class Theatre {
     const shadows = id==="shadow";
     const unit = min(1,ratio/(shadows&&!group ? 1.56 : 1.07));
     this.fabric.reset();
+    this.balls.reset();
 
     const add = (i, x, y, z, size, lead, delay=0, heading=0) => {
       const pet = PETS[i];
@@ -53,10 +56,13 @@ export class Theatre {
       // different fractional tint so no additional draw pass is needed.
       this.fabric.actor = items.length + (delay<0 ? .25 : delay>0 ? .5 : 0);
       const opt = {x,y,z,unit:size,time:time-.2*delay,heading};
+      const scale=size*7.2/(7.2-z);
+      this.fabric.resolution(scale*this.renderer.domElement.height/(4.11*this.apron));
       const joints = calf(this.fabric,pet,movement,opt);
+      if(movement.ball) this.balls.add(movement.ball,joints.ball,size,heading);
       items.push({i,lead, joints, movement, center:this.screen(joints.hips),
         floor:this.screen(new Vector3(x+movement.x*size,y,z)),
-        scale:size*7.2/(7.2-z)});
+        scale});
     };
     if(group) {
       const gap = min(1.63,ratio*.97), size = gap*.308;
@@ -82,6 +88,7 @@ export class Theatre {
   }
   dispose() {
     this.fabric.dispose();
+    this.balls.dispose();
     this.renderer.dispose();
   }
 }

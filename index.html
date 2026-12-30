@@ -52,7 +52,7 @@
           <button id="daily" aria-pressed="true"><svg><use href="#sun"/></svg>日常版</button>
           <button id="dance-mode" aria-pressed="false"><svg><use href="#dance"/></svg>舞蹈版</button>
         </div>
-        <button id="live-open" hidden><svg><use href="#spark"/></svg>破框舞厅<span>32 支</span></button>
+        <button id="live-open" hidden><svg><use href="#spark"/></svg>破框舞厅<span>33 支</span></button>
       </div>
     </div>
     <noscript>启用 JavaScript 即可预览动作。也可以直接<a href="downloads/niulai-all.zip">下载全部桌宠</a>。</noscript>
@@ -116,7 +116,7 @@
   </main>
   <footer class="wrap">
     <button id="clients-footer" aria-haspopup="dialog" aria-controls="clients"><svg><use href="#monitor"/></svg>客户端下载表<span class="divider">·</span>Codex / ChatGPT / 更多</button>
-    <span>仅供个人非商业使用<span class="divider">·</span><button id="credits-open">使用许可</button></span>
+    <button id="credits-open" aria-haspopup="dialog" aria-controls="credits">关于牧场</button>
   </footer>
   <section hidden id="live" aria-label="牛来舞厅"></section>
   <dialog id="clients" aria-labelledby="clients-title">
@@ -146,7 +146,7 @@
         <p id="prompt-status" role="status"></p>
       </section>
     </div>
-    <p class="client-foot">每只牛先装一版，已有同款就复用。「社区」条目需要对应的第三方桌宠。下载与复制均在本地完成，请遵守随包许可及署名要求。</p>
+    <p class="client-foot">同一只小牛先选一个版本。已有同款时，先确认版本是否合适。「社区」条目需要提前配置对应的桌宠工具。</p>
   </dialog>
   <dialog id="stage" aria-labelledby="stage-title">
     <div class="dialog-head">
@@ -156,7 +156,7 @@
     <p><strong>移到小牛身上</strong>　两版都会蹲下、迎面扑近、歪头再落地。近景的大鼻子和双手直接画进了桌宠的五帧跳跃动作，始终在桌宠画面内。</p>
     <p><strong>发呆和等待</strong>　七只都会轮流抖耳朵。问号脸等你回应时，身子会原地转一圈，脸上的问号留在原位。爱心鼻会指指鼻尖、双手托脸，接着向你张开双掌。红心从鼻尖鼓起来，最后它会害羞地抱住自己。</p>
     <p><strong>舞蹈版</strong>　工作时摇花手，复核时摇肩，等你时扭胯、转圈或红鼻子，左右拖动时跳滑步。遇到招手和受挫状态，还有潜水摇和跺脚抱臂。</p>
-    <p><strong>破框舞厅</strong>　点小牛或「扑出画框」，让它跳到你面前。舞厅能点播 32 支舞。舞厅里的科目三桌宠包工作时摇花手，复核时跳科目三。</p>
+    <p><strong>破框舞厅</strong>　点小牛或「扑出画框」，让它跳到你面前。舞厅能点播 33 支舞。舞厅里的科目三桌宠包工作时摇花手，复核时跳科目三。</p>
     <p>实际播放由客户端状态决定。图鉴和独立舞台可以越过画框，Codex 桌宠在固定格内表演。</p>
   </dialog>
   <dialog id="batch" aria-labelledby="batch-title">
@@ -173,10 +173,11 @@
   </dialog>
   <dialog id="credits" aria-labelledby="credits-title">
     <div class="dialog-head">
-      <h2 id="credits-title">使用许可</h2>
-      <form method="dialog"><button class="circle" aria-label="关闭使用许可" autofocus><svg><use href="#close"/></svg></button></form>
+      <h2 id="credits-title">关于牧场</h2>
+      <form method="dialog"><button class="circle" aria-label="关闭关于牧场" autofocus><svg><use href="#close"/></svg></button></form>
     </div>
-    <p>美术素材仅供个人非商业 Codex 桌宠使用。请保留随包的 LICENSE 和 SOURCE_ATTRIBUTION.md。</p>
+    <p>牛来牧场收录了七只桌宠。切到日常版，看看每只小牛的小习惯。切到舞蹈版，选「全员齐舞」和「串烧」，就能看它们一起跳。打开「破框舞厅」，还能点播推山舞、Love Options 等 33 支立体舞。</p>
+    <p>图鉴里的预览、打包和提示词复制都在本地完成。每只小牛的素材来源和使用范围见安装包内的 <code>SOURCE_ATTRIBUTION.md</code> 和 <code>LICENSE</code>。</p>
   </dialog>
   <dialog id="guide" aria-labelledby="guide-title">
     <div class="dialog-head">

@@ -6,13 +6,13 @@ from pathlib import Path
 
 if __package__:
     from .build_gallery import archive, checksums
-    from .install_native_dances import BUILD, IDS, ROOT, make, pid
+    from .install_native_dances import BUILD, DANCES, IDS, ROOT, make, pid
 else:
     from build_gallery import archive, checksums
-    from install_native_dances import BUILD, IDS, ROOT, make, pid
+    from install_native_dances import BUILD, DANCES, IDS, ROOT, make, pid
 
 OUTPUT = ROOT / "downloads" / "native"
-FILENAME = "niulai-pets-32-v3.zip"
+FILENAME = f"niulai-pets-{DANCES}-v3.zip"
 
 
 def build(verified: Path) -> dict[str, bytes]:
@@ -40,4 +40,4 @@ if __name__ == "__main__":
         if args.check:
             raise SystemExit(f"需要重新打包 {target.name}")
         target.write_bytes(data)
-    print(f"已核对 {FILENAME}，共 {len(IDS)} 只，每只 32 支舞。")
+    print(f"已核对 {FILENAME}，共 {len(IDS)} 只，每只 {DANCES} 支舞。")

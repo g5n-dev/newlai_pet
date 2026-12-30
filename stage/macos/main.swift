@@ -201,7 +201,7 @@ final class Stage: NSObject, NSApplicationDelegate, WKScriptMessageHandler, WKNa
             if hidden { send(["visible": false]) }
             if testing {
                 menuNeedsUpdate(menu)
-                guard pets.count == 7, dances.count == 32, originals.count == 10, panel.ignoresMouseEvents,
+                guard pets.count == 7, dances.count == 33, originals.count == 10, panel.ignoresMouseEvents,
                       !panel.isOpaque, panel.level == .floating, !panel.hasShadow,
                       menu.item(withTitle: "扑出画框") != nil else { return fail("悬浮窗或菜单检查失败") }
                 if let screen = panel.screen {

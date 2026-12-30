@@ -1,14 +1,10 @@
 import { TAU, smooth, lerp, fract, keys, pulse, flight } from "./program.js";
+import { hand, foot, shoulder, loveOptions } from "./phrases.js";
 
 const { sin, cos, abs, max } = Math;
 // Positions use a right-handed stage in metres (x right, y up, z toward you).
 // Arms are targets relative to chest, feet describe ground contacts. The rig
 // solves elbows and knees separately, so a planted foot stays on the floor.
-const hand = (x, y, z, roll = 0, open = .35, grip = "palm", pitch = 0) =>
-  ({ x, y, z, roll, open, grip, pitch });
-const foot = (x, lift = 0, z = 0, yaw = 0, roll = 0, toe = 0, knee = 0) =>
-  ({ x, lift, z, yaw, roll, toe, knee });
-
 export function pose(id, bar, who = "fangkong") {
   const t = fract(bar), a = t * TAU;
   const s = sin(a), c = cos(a), s2 = sin(2*a), c2 = cos(2*a);
@@ -135,17 +131,8 @@ export function pose(id, bar, who = "fangkong") {
         1.7*sin(a-1), .79);
       feet = d => foot(.36*d, .07*max(0,-d*s), d*.05, d*.16+.3*s);
       break;
-    case "shoulder": {
-      const drive = tap(.285,.13), load = tap(.115,.105), bump = tap(.685,.14);
-      const shove = drive+.86*bump;
-      p.x = .33*shove-.14*load; p.sway = .17*shove;
-      p.yaw = -.65-.85*shove+.43*load; p.hip = -.39-.32*shove;
-      p.roll = -.13-.40*shove; p.shrug = .24*shove;
-      p.dip = .13+.19*load-.09*shove; p.tilt = .15+.19*shove; p.look = .17+.28*shove;
-      arms = d => hand(.22*d, -.36+.19*shove, .45+.13*d, -.55*d, .1, "fist");
-      feet = d => foot(.38*d-.27*shove, .14*max(0,-d)*shove, .15*d, -.34+.16*d);
-      break;
-    }
+    case "shoulder": ({arms,feet}=shoulder(p,bar)); break;
+    case "love-options": ({arms,feet}=loveOptions(p,bar)); break;
     case "seaweed":
       p.sway = .23*s; p.hip = .3*s; p.roll = .28*sin(a-.6); p.tilt = .19*sin(a-1.2);
       p.shrug = .1*c; p.dip = .14*groove;
@@ -335,6 +322,12 @@ export function reach(p, progress) {
   p.smile = lerp(p.smile,.85,near);
   p.heart = near;
   p.reach = near;
+  if (p.ball) {
+    // Let go before both palms reach out. A paused manual dive unwinds
+    // to the exact same grip and ball position.
+    p.ball.scale *= 1-smooth(near*1.8);
+    for (const grip of p.ball.grips) grip.weight *= 1-near;
+  }
   p.blink = max(p.blink,.72*tuck);
   p.arms.forEach((h,i) => {
     const d = 2*i-1;

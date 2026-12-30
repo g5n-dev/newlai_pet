@@ -3,7 +3,7 @@ import {execFileSync} from "node:child_process";
 import {createHash} from "node:crypto";
 import {resolve,join} from "node:path";
 import {fileURLToPath} from "node:url";
-import {PETS} from "../src/program.js";
+import {PETS,MOVES} from "../src/program.js";
 import {score,drag,directions} from "./score.mjs";
 import assert from "node:assert/strict";
 const root=fileURLToPath(new URL("../..",import.meta.url));
@@ -11,7 +11,9 @@ const work=resolve(process.env.NATIVE_BUILD||join(root,".pet-runs/direct"));
 const renders=resolve(process.env.RENDERS||join(work,"normal"));
 const dest=join(work,"verified");
 await mkdir(dest,{recursive:true});
-const limits={fangkong:248,"bw-blank":256,"bw-cool":256,highland:152,dozy:148,groove:178,interactive:168};
+// Starting palettes for the 916-frame release. Small steps near the
+// size limit keep the ball channels and the original fur shading intact.
+const limits={fangkong:178,"bw-blank":242,"bw-cool":228,highland:122,dozy:118,groove:154,interactive:144};
 const {frames,tracks,durationMs}=score();
 const hash=bytes=>createHash("sha256").update(bytes).digest("hex");
 const only=process.argv.slice(2);
@@ -26,21 +28,22 @@ for(const pet of selected){
   assert.deepEqual(plan.tracks,tracks);
   assert.equal(plan.durationMs,durationMs);
   assert.equal(plan.metrics.length,frames.length);
-  assert.equal(new Set(tracks.map(t=>t.id)).size,32);
+  assert.deepEqual(tracks.map(t=>t.id),MOVES.map(m=>m.id));
   await mkdir(folder,{recursive:true});
   const out=join(folder,"spritesheet.next.webp");
   let palette=limits[id],originals=id==="fangkong";
   for(;;){
     execFileSync(join(work,"pack"),[dir,out,String(palette),...(originals?["retain-original"]:[])],{stdio:"inherit"});
-    if((await stat(out)).size<10000000)break;
-    if(palette>=126)palette-=28;
+    const bytes=(await stat(out)).size;
+    if(bytes<10000000)break;
+    if(palette>96)palette=Math.max(96,palette-(bytes<10080000?6:bytes<10250000?14:28));
     else if(originals){originals=false;palette=limits[id];}
     else throw Error("Over size target "+id);
   }
   const decoded=execFileSync(join(work,"check"),[dir,out],{encoding:"utf8",stdio:["ignore","pipe","inherit"]});
   const rows=decoded.trim().split("\n").map(line=>{
-    const [n,t,key,max,second,third,edge,rms]=line.split(" ");
-    return {n:+n,t:+t,key,max:+max,second:+second,third:+third,edge:+edge,rms:+rms};
+    const [n,t,key,max,second,third,edge,rms,x,y]=line.split(" ");
+    return {n:+n,t:+t,key,max:+max,second:+second,third:+third,edge:+edge,rms:+rms,x:+x,y:+y};
   });
   assert.equal(rows.length,frames.length);
   const stats=tracks.map(t=>{
@@ -48,14 +51,19 @@ for(const pet of selected){
     assert.ok(distinct>=6,t.id+" has insufficient changes");
     return {...t,distinct,sequence:hash(block.map(f=>f.key).join("-"))};
   });
-  assert.equal(new Set(stats.map(t=>t.sequence)).size,32);
+  assert.equal(new Set(stats.map(t=>t.sequence)).size,MOVES.length);
   const edges=[],components=[];
   rows.forEach((r,i)=>{
     assert.equal(r.n,i);assert.equal(r.t,frames[i].at+frames[i].ms);
     assert.ok(r.rms<9,"Encoding error at "+i);
     const source=frames[i].original;
     if(!source&&r.edge) edges.push([i,r.edge,frames[i].id]);
-    if(!source&&frames[i].id!=="shadow"&&r.second>300) components.push([i,r.second,frames[i].id]);
+    if(!source&&frames[i].id!=="shadow"&&r.second>300) {
+      const {ball}=plan.metrics[i];
+      const airborne=frames[i].id==="shoulder" && ball && r.second<700 &&
+        Math.hypot(r.x-ball.x,r.y-ball.y)<3 && r.third<=300;
+      if(!airborne) components.push([i,r.second,frames[i].id]);
+    }
   });
   const sprite=await readFile(out);
   const source=await readFile(join(root,"pets","niulai-"+id+"-encore-v2","spritesheet.webp"));

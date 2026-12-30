@@ -2,7 +2,7 @@ import AppKit
 
 struct Track:Decodable {
     let id:String
-    let start:Int, end:Int
+    let start:Int, end:Int, bpm:Int
     let effect:String
     let dive:Int?
 }
@@ -13,7 +13,7 @@ struct Program:Decodable {
         guard let url=Bundle.main.url(forResource:"motion",withExtension:"json"),
               let data=try? Data(contentsOf:url),
               let score=try? JSONDecoder().decode(Program.self,from:data),
-              score.tracks.count==32,score.durationMs>0 else{return nil}
+              score.tracks.count==33,score.durationMs>0 else{return nil}
         return score
     }
     func at(_ now:Double,hoverSince:Double?,movingSince:Double?) -> Flash? {
@@ -44,7 +44,18 @@ struct Program:Decodable {
             let p=elapsed.truncatingRemainder(dividingBy:1.678)/1.678
             return Flash(mode:"flower",progress:p,seed:i)
         }
-        let start=item.id=="shoulder" ? 0.37:0.21
+        let beat=elapsed*Double(item.bpm)/60
+        if item.id=="shoulder" {
+            // Floor rings on the four bounces, then impacts on the shoulders and palms.
+            guard let hit=[0.5,1.5,2.5,3.5,5.2,8.0,9.0,11.0,12.5,14.0].last(where:{$0<=beat}),
+                  beat-hit<1 else{return nil}
+            return Flash(mode:hit<4 ? "stomp":"punch",progress:beat-hit,seed:i+Int(hit))
+        }
+        if item.id=="love-options" {
+            guard let hit=[0.0,2.0,4.0,6.0,8.0,10.0,12.0,14.0].last(where:{$0<=beat}) else{return nil}
+            return Flash(mode:"heart",progress:(beat-hit)/2,seed:i+Int(hit))
+        }
+        let start=0.21
         guard elapsed>start,elapsed<start+1.07 else{return nil}
         return Flash(mode:item.effect,progress:(elapsed-start)/1.07,seed:i)
     }

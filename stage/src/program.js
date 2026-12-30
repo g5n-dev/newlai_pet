@@ -24,7 +24,8 @@ export const MOVES = [
   ["tipsy", "醉酒摇", 1, 94, "歪向一边，小碎步把自己接住。", "swing"],
   ["laser", "激光雨", 1, 146, "左右斜指，手指划出两道光。", "laser"],
   ["shadow", "影流之主", 1, 123, "领舞扭腰，左右两个分身错拍跟上。", "echo"],
-  ["shoulder", "铁山靠", 2, 122, "压低，侧身，肩膀猛地顶出去。", "punch"],
+  ["shoulder", "推山舞", 2, 122, "铁山靠 · 交叉运球，收球转身，顶肩再推掌。", "punch", 4],
+  ["love-options", "Love Options", 2, 123, "BESTie · 翻腕摆胯，抬手比高，贴耳回眸。", "heart", 4],
   ["seaweed", "海草舞", 2, 108, "手举过耳朵，从腰到手一波接一波。", "swing"],
   ["horse", "骑马舞", 2, 132, "交叉握缰，弹两下，再甩一圈。", "jump"],
   ["shuffle", "鬼步舞", 2, 150, "一脚抬膝，另一脚往后滑。", "slide"],
@@ -44,11 +45,11 @@ export const MOVES = [
   ["flat", "爆胎摇", 3, 124, "手握方向盘，一边忽然瘪下去。", "stomp"],
   ["jiatong", "嘉桐摇", 3, 116, "一手藏到背后，另一手随胯画弧。", "spin"],
   ["guoma", "果妈摇", 3, 126, "小拳头交替敲拍，肩和胸反着动。", "punch"],
-].map(([id, name, category, bpm, cue, effect]) => ({ id, name, category, bpm, cue, effect }));
+].map(([id, name, category, bpm, cue, effect, bars=1]) => ({ id, name, category, bpm, cue, effect, bars }));
 
 export const MOVE = new Map(MOVES.map(m => [m.id, m]));
 export const HIGHLIGHTS = [
-  "kemu3", "flower", "electric", "shoulder", "qinghai",
+  "kemu3", "flower", "electric", "shoulder", "love-options", "qinghai",
   "shadow", "shuffle", "seaweed", "horse", "shimmy",
 ];
 

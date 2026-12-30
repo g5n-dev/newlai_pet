@@ -2,7 +2,7 @@ import { MOVES, smooth } from "../src/program.js";
 
 // Each routine gets a complete four-beat phrase. The signature moves receive
 // an encore, and the dives each have their own pickup instead of hiding a beat.
-const repeats = new Set(["kemu3","flower","electric","shadow","shuffle","horse","shoulder"]);
+const repeats = new Set(["kemu3","flower","electric","shadow","shuffle","horse"]);
 const fly = new Set(["flower","happy","shoulder","shimmy","island","shrimp","guoma"]);
 const close = new Set(["kemu3","electric","caucasus","laser","seaweed","chick","xuka","taxi"]);
 export const width = 192, height = 208, columns = 8, rows = 17;
@@ -20,7 +20,7 @@ export const drag=new Map([
   [12,["electric",[0,.125,.25,.375]]],
   [13,["horse",[.54,.65,.78,.9]]],
   [14,["taxi",[.05,.26,.39,.62]]],
-  [15,["shoulder",[.11,.26,.33,.46]]],
+  [15,["shoulder",[1.875,2,2.15,2.375]]],
   [16,["laser",[.125,.25,.625,.75]]],
 ]);
 
@@ -41,7 +41,7 @@ export function score(fps=10) {
   original(0,[0,1,2,3,4,5],1.35,"idle");
   for (const [k,m] of MOVES.entries()) {
     const {id,bpm,name,effect} = m;
-    const start=cursor, first=frames.length, bars=repeats.has(id)?2:1;
+    const start=cursor, first=frames.length, bars=repeats.has(id)?2:m.bars;
     const barSec=240/bpm;
     // Count in whole beats to keep the toe rolls and hand accents on the grid.
     const samples=Math.max(id==="flower"||id==="chick"?24:16,Math.round(fps*barSec/4)*4);
@@ -52,7 +52,9 @@ export function score(fps=10) {
         original(id==="kemu3"?8:7,cols,barSec,id,i);
         continue;
       }
-      cut(barSec,samples,t=>({
+      // Even subdivisions capture the instant each crossover hits the floor.
+      const count=id==="shoulder" ? Math.max(i===0?32:24,samples) : samples;
+      cut(barSec,count,t=>({
         id,bar:i+t,effect,pounce:0,
         lift:close.has(id) && i===bars-1 ? .61*smooth((t-.39)/.24)*smooth((.98-t)/.23):0,
         next,transition:i===bars-1 && !fly.has(id) ? smooth((t-.915)/.14):0,

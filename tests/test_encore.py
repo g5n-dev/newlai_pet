@@ -20,7 +20,7 @@ except ImportError:
 class EncoreTest(unittest.TestCase):
     def test_native_dance_archive(self):
         folder = ROOT / "downloads/native"
-        filename = "niulai-pets-32-v3.zip"
+        filename = "niulai-pets-33-v3.zip"
         data = (folder / filename).read_bytes()
         self.assertEqual(
             (folder / "SHA256SUMS").read_bytes(), checksums({filename: data})
@@ -47,11 +47,15 @@ class EncoreTest(unittest.TestCase):
                 self.assertEqual(manifest["id"], name)
                 self.assertEqual(manifest["spriteVersionNumber"], 3)
                 self.assertEqual(manifest["frameCounts"], [4] * 9 + [8, 8] + [4] * 6)
-                self.assertIn("32支舞", manifest["displayName"])
+                self.assertIn("33支舞", manifest["displayName"])
+                self.assertLess(len(files["spritesheet.webp"]), 10_000_000)
+                notes = files["README.md"].decode()
+                self.assertIn("推山舞、Love Options", notes)
+                self.assertIn("BESTie", notes)
                 if Image is not None:
                     with Image.open(io.BytesIO(files["spritesheet.webp"])) as sheet:
                         self.assertEqual(sheet.size, (1536, 3536))
-                        self.assertEqual(sheet.n_frames, 772)
+                        self.assertEqual(sheet.n_frames, 916)
                         self.assertTrue(sheet.is_animated)
             self.assertCountEqual(z.namelist(), expected)
 

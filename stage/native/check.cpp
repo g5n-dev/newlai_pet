@@ -96,26 +96,31 @@ int main(int argc,char**argv)try{
                 }
             }
         }
-        std::vector<int> queue(W*H),sizes;
+        std::vector<int> queue(W*H);
+        // The ball may be airborne. Report the centre of the second
+        // component so the caller can distinguish it from a detached limb.
+        std::vector<std::array<int,3>> sizes;
         for(int j=0;j<W*H;j++){
             if(!alpha[j])continue;
-            int end=1;
+            int end=1,sx=0,sy=0;
             alpha[j]=0;queue[0]=j;
             for(int i=0;i<end;i++){
                 const int x=queue[i]%W,y=queue[i]/W;
+                sx+=x;sy+=y;
                 for(int yy=std::max(0,y-1);yy<=std::min(y+1,H-1);yy++)
                  for(int xx=std::max(0,x-1);xx<=std::min(x+1,W-1);xx++){
                     const int k=yy*W+xx;
                     if(alpha[k]){alpha[k]=0;queue[end++]=k;}
                  }
             }
-            sizes.push_back(end);
+            sizes.push_back({end,sx/end,sy/end});
         }
         std::sort(sizes.rbegin(),sizes.rend());sizes.resize(4);
-        expect(sizes[0]>750,"missing dancer");
+        expect(sizes[0][0]>750,"missing dancer");
         auto rms=std::sqrt(err/(4*active));
         worst=std::max(worst,rms);
-        std::cout<<n<<" "<<ms<<" "<<key<<" "<<sizes[0]<<" "<<sizes[1]<<" "<<sizes[2]<<" "<<clip<<" "<<rms<<"\n";
+        std::cout<<n<<" "<<ms<<" "<<key<<" "<<sizes[0][0]<<" "<<sizes[1][0]<<" "<<sizes[2][0]<<" "
+                 <<clip<<" "<<rms<<" "<<sizes[1][1]<<" "<<sizes[1][2]<<"\n";
         WebPFree(bitmap);
         n++;
     }while(WebPDemuxNextFrame(&f));
