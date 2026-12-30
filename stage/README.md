@@ -59,6 +59,8 @@ python3 scripts/install_encore.py --install-root "${CODEX_HOME:-$HOME/.codex}/pe
 
 ```bash
 npm --prefix stage ci
+export NODE_PATH="$PWD/stage/node_modules"
+stage/node_modules/.bin/playwright install --only-shell chromium
 npm --prefix stage run build
 npm --prefix stage run check
 npm --prefix stage test

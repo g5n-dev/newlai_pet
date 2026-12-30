@@ -8,6 +8,11 @@
     "check": "node build.mjs --check",
     "test": "node --test tests/*.test.mjs"
   },
-  "dependencies": { "three": "0.182.0" },
-  "devDependencies": { "esbuild": "0.27.3" }
+  "dependencies": {
+    "three": "0.182.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.27.3",
+    "playwright": "1.62.1"
+  }
 }

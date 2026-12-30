@@ -1,6 +1,7 @@
 <div align="center">
   <img src="gallery/brand.svg" alt="" width="56">
   <h1>牛来牧场</h1>
+  <a href="https://github.com/g5n-dev/newlai_pet/actions/workflows/pet-validation.yml"><img src="https://github.com/g5n-dev/newlai_pet/actions/workflows/pet-validation.yml/badge.svg?branch=main" alt="Pets CI 主分支测试状态"></a>
   <p><strong>今天，谁陪你上班？</strong><br>七只会抖耳朵、跳舞、歪头扑向你的 Codex 桌宠</p>
   <p>
     <a href="downloads/niulai-fangkong-dance-v2.zip?raw=true"><img src="pets/niulai-fangkong-dance-v2/previews/jumping.gif" width="26%" alt="放空版歪头扑屏"></a>

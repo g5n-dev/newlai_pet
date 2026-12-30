@@ -35,6 +35,8 @@
 
 ## 构建与测试
 
+[Pets CI](https://github.com/g5n-dev/newlai_pet/actions/workflows/pet-validation.yml) 在每次推送后并行检查图集与安装包、舞步与浏览器播放、macOS 越框特效。点击仓库首页的状态徽章可查看运行记录。检查失败时对应提交会显示失败，仍可直接向 `main` 推送修复。
+
 从仓库根目录运行以下命令。构建下载包只依赖 Python 标准库，建议使用 Python 3.10 或更高版本。各版本已经随仓库提供，无需重画角色。
 
 ```bash
@@ -49,7 +51,7 @@ python3 -m unittest discover -s tests
 - `dist/niulai-stage.html` 是只含 32 支立体舞的轻量离线版。完整图鉴有额外的「原画」分类和 [科目三组合包](../downloads/encore/niulai-encore-all.zip)。
 - 安装 Pillow 后会额外检查实际图集、每个动作的帧数、两版的共用行、爱心鼻的红色面积与手势位置。
 
-浏览器测试使用 Node.js、Playwright 和 Chromium。运行 `node tests/gallery.spec.cjs`，会检查两版的 254 种非空下载组合、客户端下载、提示词与剪贴板回退、十六向注视、单次扑屏、齐舞、串烧、触控及九种窗口宽度。可通过 `CHROME_PATH` 指定浏览器，通过 `GALLERY_TEST_URL` 加测静态站点。
+浏览器测试使用 Node.js、Playwright 和 Chromium。按[播放器的构建步骤](../stage/README.md#开发与核对)安装依赖后，运行 `node tests/gallery.spec.cjs`，会检查两版的 254 种非空下载组合、客户端下载、提示词与剪贴板回退、十六向注视、单次扑屏、齐舞、串烧、触控及九种窗口宽度。可通过 `CHROME_PATH` 指定浏览器，通过 `GALLERY_TEST_URL` 加测静态站点。
 
 ## 维护客户端下载表
 

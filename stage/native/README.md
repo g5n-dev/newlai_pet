@@ -29,7 +29,6 @@
 
 ```sh
 npm ci --prefix stage
-npm install --prefix stage --no-save --package-lock=false playwright
 node --test stage/tests/*.test.mjs
 scripts/build_native_dances.sh
 python3 scripts/package_native_dances.py

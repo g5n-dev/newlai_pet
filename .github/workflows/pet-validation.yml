@@ -1,0 +1,86 @@
+name: Pets CI
+
+# Check every push independently. No path filters or cancellation of earlier pushes.
+on: push
+
+permissions:
+  contents: read
+
+jobs:
+  packages:
+    name: 图集与安装包
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Install Pillow with WebP support
+        run: |
+          python -m pip install --only-binary=:all: Pillow==13.0.0
+          python -c 'from PIL import features; features.check("webp") or exit("WebP unavailable")'
+      - name: Test committed packages, artwork and installation
+        run: python -m unittest discover -s tests -v
+      - name: Verify compatibility frames and reproduce the encore set
+        run: |
+          python scripts/export_v1.py --check
+          python scripts/build_encore.py --check
+
+  playback:
+    name: 舞步与浏览器播放
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      NODE_PATH: ${{ github.workspace }}/stage/node_modules
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: stage/package-lock.json
+      - name: Test the choreography and check the published JavaScript
+        run: |
+          npm ci --prefix stage
+          npm --prefix stage test
+          npm --prefix stage run check
+      - name: Build offline pages without changing tracked files
+        run: |
+          python3 scripts/build_gallery.py --portable
+          git diff --exit-code --stat
+      - name: Install Chromium
+        run: stage/node_modules/.bin/playwright install --with-deps --only-shell chromium
+      - name: Test animated pets and gaze from the published v3 ZIP
+        run: |
+          unzip -q downloads/native/niulai-pets-32-v3.zip -d "$RUNNER_TEMP/pets"
+          node stage/native/browser-check.cjs "$RUNNER_TEMP/pets"
+      - name: Test 224 dance combinations and effects
+        run: node tests/live.spec.cjs
+      - name: Test the gallery, offline downloads and touch controls
+        run: node tests/gallery.spec.cjs
+
+  effects:
+    name: macOS 越框特效
+    runs-on: macos-15
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/build_pet_effects.sh
+            /stage/package.json
+            /stage/src/program.js
+            /stage/native/score.mjs
+            /stage/native/macos/
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+      - name: Build, verify the signature and test the overlay without launching it
+        run: scripts/build_pet_effects.sh
